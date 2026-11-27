@@ -256,7 +256,7 @@
 }
 @media (min-width: 1024px) {
   .about {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(620px, 48%));
     grid-template-rows: 1fr auto auto auto 1fr;
     grid-template-areas: '. img' 'head img' 'text img' 'btn img' '. img';
     column-gap: 64px;
@@ -541,17 +541,19 @@
   }
   .music__art {
     flex: none;
-    width: 500px;
+    width: min(500px, 42%);
     gap: 12px;
   }
   .music__panel {
-    height: 390px;
+    height: auto;
+    aspect-ratio: 500 / 390;
     padding: 0;
     background: #000;
   }
   .music__panel img {
-    width: 240px;
-    height: 300px;
+    width: auto;
+    height: 76.9%;
+    aspect-ratio: 4 / 5;
   }
   .music__cap {
     display: block;
@@ -709,13 +711,15 @@
     height: auto;
     aspect-ratio: 592 / 372;
   }
-  .fashion__img--a img {
+  .fashion__img--a img,
+  .fashion__img--b img {
     position: absolute;
-    left: 0;
-    top: 0.05%;
-    max-width: none;
+    inset: 0;
     width: 100%;
-    height: 118.48%;
+    height: 100%;
+  }
+  .fashion__img--a img {
+    object-position: 50% 0%;
   }
   .fashion__img--b {
     height: auto;
@@ -735,7 +739,7 @@
 }
 @media (min-width: 1024px) {
   .fashion {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 592px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(592px, 46%));
     grid-template-rows: 1fr auto auto auto 1fr;
     grid-template-areas: '. imgs' 'head imgs' 'tag imgs' 'note imgs' '. imgs';
     column-gap: 64px;
