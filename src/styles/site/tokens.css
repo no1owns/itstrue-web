@@ -1,11 +1,12 @@
 /* It's True Entertainments: design tokens read from the Figma file
    (bvX57yxJtz0jk28wVliaT5, variables on nodes 320:112, 324:448, 513:xxxx),
-   2026-11-27. Names follow the Figma variables. The "raised" token
-   (VariableID:250:5) is not used by the homepage and is not defined here yet. */
+   2026-11-27. Names follow the Figma variables (collection "ITE / CURRENT
+   Website Gold", VariableID:250:3 to :10). */
 :root {
   /* colour */
   --ground: #101011;
   --surface: #1c1c1e;
+  --surface-raised: #272729; /* VariableID:250:5 */
   --ink-ivory: #f4eee3;
   --gold-primary: #e2bb72;
   --on-gold: #101011;

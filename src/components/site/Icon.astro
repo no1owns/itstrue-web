@@ -1,9 +1,8 @@
 ---
 // Stroke icons from the Figma icon set (508:3389 arrow, 558:1562 chevron,
 // 107:119 close, 508:3668 Instagram, 508:3672 TikTok), drawn in currentColor.
-// "arrow-right" is the Figma arrow-up-right path (508:3389) turned 45 degrees
-// to point right: the file has no dedicated right arrow. Stroke 2.6 instead of
-// 1.8 so it holds up at button size.
+// "arrow-right" is the dedicated Figma component ITE / Icons / Arrow-right
+// (107:105): 48 px grid, 4.6 rounded stroke, 24 px recommended size.
 interface Props {
   name: 'arrow-up-right' | 'arrow-right' | 'chevron' | 'close' | 'instagram' | 'tiktok' | 'menu';
   size?: number;
@@ -12,7 +11,7 @@ interface Props {
 const { name, size, class: className } = Astro.props;
 const defaults = {
   'arrow-up-right': 32,
-  'arrow-right': 20,
+  'arrow-right': 24,
   chevron: 12,
   close: 48,
   instagram: 24,
@@ -20,16 +19,16 @@ const defaults = {
   menu: 24,
 };
 const s = size ?? defaults[name];
-const box = { 'arrow-up-right': 32, 'arrow-right': 32, chevron: 12, close: 48, instagram: 24, tiktok: 24, menu: 24 }[
+const box = { 'arrow-up-right': 32, 'arrow-right': 48, chevron: 12, close: 48, instagram: 24, tiktok: 24, menu: 24 }[
   name
 ];
 ---
 
 <svg
   class:list={['ico', className]}
-  width={name === 'arrow-right' ? Math.round((s * 38) / 32) : s}
+  width={s}
   height={s}
-  viewBox={name === 'arrow-right' ? '-3 0 38 32' : `0 0 ${box} ${box}`}
+  viewBox={`0 0 ${box} ${box}`}
   fill="none"
   stroke="currentColor"
   stroke-linecap="round"
@@ -38,9 +37,7 @@ const box = { 'arrow-up-right': 32, 'arrow-right': 32, chevron: 12, close: 48, i
   focusable="false"
 >
   {name === 'arrow-up-right' && <path d="M3 29L29 3M28 12L29 3L20 4" stroke-width="1.8" stroke-linecap="square" />}
-  {name === 'arrow-right' && (
-    <path d="M-2.38 16H34.38M27.31 21.66L34.38 16L27.31 10.34" stroke-width="2.6" stroke-linecap="square" />
-  )}
+  {name === 'arrow-right' && <path d="M6 24H41M28 38L41 24L28 10" stroke-width="4.6" />}
   {name === 'chevron' && <path d="M2 4L6 8L10 4" stroke-width="1.4" />}
   {name === 'close' && <path d="M10 10L38 38M38 10L10 38" stroke-width="4.6" />}
   {name === 'instagram' && (

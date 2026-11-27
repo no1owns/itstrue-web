@@ -47,8 +47,6 @@ const jobs = [
     widths: [480, 960],
     opts: { quality: 90, alphaQuality: 95 },
   },
-  // Parent logo, wide raster (review artwork, black ground, screen-blended)
-  { name: 'logo-wide', src: 'dl/d_nav_logo.png', widths: [640], opts: { quality: 92 }, flat: true },
 ];
 
 const report = [];

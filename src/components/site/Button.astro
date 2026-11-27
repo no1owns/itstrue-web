@@ -14,5 +14,5 @@ const { href, variant = 'primary', arrow = false, block = false, class: classNam
 
 <a class:list={['btn', `btn--${variant}`, block && 'btn--block', className]} href={href}>
   <slot />
-  {arrow && <Icon class="btn__arrow" name="arrow-right" />}
+  {arrow && <Icon class="btn__arrow" name="arrow-right" size={18} />}
 </a>
