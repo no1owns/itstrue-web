@@ -1,0 +1,96 @@
+# Figma verification and confirmed specification (2026-11-27)
+
+Source of truth: Figma file `bvX57yxJtz0jk28wVliaT5`. Read through the Figma connector after edit access was granted on 2026-11-27 (the earlier blocker recorded in [BASELINE.md](BASELINE.md) is resolved). Everything below was read from the file, not taken from the handoff text or the earlier homepage reference.
+
+## 1. Page register
+
+Every node ID in the handoff register resolves, with the sizes below (width × height in px). "Tablet hero" is the 768 px hero specimen for the page.
+
+| Page               | Route (handoff)                   | Desktop 1440      | Mobile 390        | Tablet hero 768  |
+| ------------------ | --------------------------------- | ----------------- | ----------------- | ---------------- |
+| Home               | `/`                               | `508:3734` × 7506 | `526:429` × 9601  | none (adapted)   |
+| About              | `/about/`                         | `344:98` × 3351   | `533:1005` × 4291 | `566:1903` × 481 |
+| Moneytakers        | `/music/`                         | `350:382` × 4887  | `533:1080` × 5444 | `566:1918` × 438 |
+| Fashion            | `/shop/` (lookbook only)          | `350:465` × 5279  | `533:1198` × 5257 | `566:1934` × 532 |
+| TwinWay Podcast    | `/podcasts/`                      | `346:156` × 2171  | `533:1303` × 2890 | `566:1950` × 448 |
+| Acting             | proposed `/acting/`               | `346:210` × 3476  | `533:1368` × 4864 | `566:1965` × 503 |
+| Dance & Tap        | proposed `/dance/`                | `346:265` × 3022  | `533:1446` × 3847 | `566:1987` × 457 |
+| Modeling           | proposed `/modeling/`             | `350:565` × 3553  | `533:1531` × 3815 | `566:2002` × 451 |
+| Our Work           | `/entertainment/` or `/our-work/` | `347:281` × 2779  | `533:1604` × 4474 | `566:2022` × 484 |
+| Services & Booking | `/book/`                          | `347:362` × 2614  | `533:1702` × 3808 | `566:2044` × 433 |
+| Events & Press     | `/events/`                        | `350:623` × 4797  | `533:1785` × 5385 | `566:2059` × 569 |
+
+Shared nodes read in full: navigation `320:112` (desktop) and `320:119` (mobile, as used in `526:430`), expanded mobile menu `324:448`, dropdowns `558:1571` and `558:1576`, footer `508:3681` (read through its instance `508:4010`) and `513:1489`, buttons `251:133` and `251:135`, booking CTA `361:562`, interaction states `575:110` and `575:190`, motion `575:318`. Not yet read, because they belong to interior pages: tablet specimens `566:2096`–`566:2310`, CTA masters `361:569`–`365:590` and `508:3659`.
+
+Homepage section order and heights (px), desktop / mobile:
+
+| Section                        | Desktop node | Height | Mobile node | Height |
+| ------------------------------ | ------------ | ------ | ----------- | ------ |
+| 01 Hero (with navigation)      | `508:3735`   | 860    | `526:430`   | 790    |
+| 02 About                       | `508:3750`   | 728    | `526:442`   | 843    |
+| 03 Our Work (nine disciplines) | `508:3761`   | 836    | `526:452`   | 1424   |
+| 04 Moneytakers                 | `508:3833`   | 763    | `526:575`   | 860    |
+| 05 TwinWay Podcast             | `508:3873`   | 596    | `526:617`   | 700    |
+| 06 Fashion                     | `508:3890`   | 834    | `526:624`   | 842    |
+| 07 Trap Tap Twins              | `508:3902`   | 790    | `526:633`   | 840    |
+| 08 Services & Booking          | `508:3926`   | 609    | `526:654`   | 1012   |
+| 09 Follow the Twins            | `508:3950`   | 602    | `526:685`   | 688    |
+| 10 Closing CTA                 | `508:4003`   | 492    | `526:731`   | 358    |
+| 11 Footer                      | `508:4010`   | 396    | `526:739`   | 1244   |
+
+## 2. Design tokens
+
+Variables read from the navigation, mobile menu and section nodes:
+
+| Figma variable           | Value     | Use                                          | CSS custom property        |
+| ------------------------ | --------- | -------------------------------------------- | -------------------------- |
+| `ground`                 | `#101011` | page background, hero, alternate sections    | `--ground`                 |
+| `surface`                | `#1c1c1e` | alternate sections, dropdowns, feature panel | `--surface`                |
+| `ink-ivory`              | `#f4eee3` | text, headlines, secondary button border     | `--ink-ivory`              |
+| `gold-primary`           | `#e2bb72` | primary button, eyebrows, numbers, icons     | `--gold-primary`           |
+| `on-gold`                | `#101011` | text on gold                                 | `--on-gold`                |
+| `support-muted-proposal` | `#bdb8ae` | secondary text                               | `--support-muted-proposal` |
+| `border-proposal`        | `#5b554b` | rules, tile and panel borders                | `--border-proposal`        |
+
+Control states (interaction specification `575:110`), not variables: primary hover `#ebc47d`, primary pressed `#b08038`, focus ring `#f5ede3` (3 px), error `#ff736e`.
+
+**Open:** the handoff lists a `raised` variable (`VariableID:250:5`). No node used by the homepage returns it, so it is not defined yet. Add it when the first interior page that uses it is built.
+
+The old lime palette and the earlier reference tokens are not used by the new homepage. `src/styles/itstrue/tokens.css` still serves the existing homepage at `/`.
+
+## 3. Typography
+
+| Role                          | Family / weight           | Sizes (desktop → mobile), line height                                                                                                           |
+| ----------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Navigation, buttons           | Anton Regular, uppercase  | nav links 16; button labels 20 (line 1.08); mobile header 16; mobile menu 24                                                                    |
+| Hero headline                 | Abril Fatface Regular     | 83 / 0.94 → 58 / 0.91                                                                                                                           |
+| Section headlines             | Abril Fatface Regular     | About 64, Our Work 104, Moneytakers 84, TwinWay 54, Fashion 104, Trap Tap 82, Services 62, Follow 76, CTA 112 (line 106.4) → 42 / 1.0 on mobile |
+| Row, pathway, platform titles | Abril Fatface Regular     | 27 / 1.05 (platform rows 34 / 1.05)                                                                                                             |
+| Body and lede                 | Space Grotesk Regular     | lede 22 → 17 (1.4 on mobile); second paragraph 20 → 17; hero lede 21 / 1.35 → 16 / 1.25; rows 17; pathways 18; footer 16; legal 14              |
+| Eyebrows, numbers, metadata   | Space Mono Bold / Regular | eyebrow 14 → 12 (bold); numbers 15; links 15; tile name 20 (bold); fact labels 13 → 12; caption 13                                              |
+
+Anton was not in the repository. Added: Anton Regular, Latin subset, WOFF2, from `@fontsource/anton` 5.3.0 (SIL Open Font License; licence text in `src/assets/fonts/anton-OFL-LICENSE.txt`). Abril Fatface, Space Grotesk and Space Mono were already self-hosted.
+
+Layout: content width 1312 px inside 64 px gutters at 1440; 20 px gutters on mobile; section padding 88 px desktop and 48 px mobile.
+
+## 4. Shared component specification (as built)
+
+- **Header, desktop** (`320:112`): 90 px high, 64 px side padding, logo box 161.28 × 73.8, links 28 px apart, dropdown triggers with a 12 px chevron, gold button 200 × 48.
+- **Dropdowns** (`558:1571`, `558:1576`): 270 px wide, `surface` fill, 1 px `border-proposal`, 16 / 20 px padding, 16 px between items. Open by click or Enter/Space, Escape closes and returns focus to the trigger, `aria-expanded` is kept in step, a click outside or focus leaving the group closes it. Hover is not required. Closed panels are `visibility: hidden`, so nothing in them is focusable.
+- **Header, mobile** (`320:119`): 72 px high, 18 px padding, `BOOK` (gold) and `MENU` (ivory), 48 px touch targets.
+- **Mobile menu** (`324:448`): native modal `<dialog>` filling the viewport: own scroll, background scroll locked, focus kept inside, Escape and the close button close it, links close it, focus returns to `MENU`, safe-area padding. Ten links in the Figma order and the gold action.
+- **Buttons** (`251:133`, `251:135`): 56 px high; primary gold, secondary ivory 1.5 px outline; hover, pressed and focus follow `575:110`. Full width on mobile, 246 px minimum on desktop.
+- **Footer** (`508:3681`, `513:1489`): brand column 340 px with logo, description and Instagram/TikTok; Explore, Brands and Book columns; rule; legal line. Mobile stacks with 44 px link rows.
+- **Cards and rows:** discipline row, platform row, social channel tile, services pathway, feature panel and project fact, all built to the measurements in the homepage nodes.
+- **Motion** (`575:318`): 120 / 180 / 240 / 420 / 600 ms and `cubic-bezier(0.22, 1, 0.36, 1)` are tokens. Hero entrance 600 ms (opacity .65 → 1, 12 px), section reveal 420 ms (opacity .7 → 1, 12 px, 60 ms stagger capped at 180 ms), menus 240 ms (6 px). Reduced motion removes entrances and the reveal. Content is visible without script.
+
+## 5. Differences from the written handoff, and open decisions
+
+1. **Hero smoke.** The Figma hero is a WebGPU "Clouds" shader fill (static, `isAnimated: false`). The connector instructs that shaders are implemented at runtime, verbatim. Because WebGPU is not universal and the shader is static, the module is kept verbatim in `tools/hero-smoke/clouds.mjs` and the exact parameters from the file are baked into a WebP texture by `tools/hero-smoke/bake.cjs` (run in headless Chromium with WebGPU). The baked pixels were compared with Figma's own render and match. **Decision needed:** keep the baked texture (about 8 KB desktop, 2 KB mobile, works everywhere), or load `@figma/expressive-components` and run the shader in the browser with the baked image as the fallback.
+2. **Parent logo.** Figma's brush-script "It's True ENTERTAINMENTS" lockup is the new header and footer logo. Figma marks it as review artwork: a raster with a black background (blended with `mix-blend-mode: screen`), final master, rights and owner approval pending. The SVG traces on the board are 2–3 MB with a baked white background and are not used. The plural lettering is correct. **Needed:** a clean transparent master and rights confirmation.
+3. **Withdrawn photo in the design.** Board original 47 (node `533:1564`, a mobile Modeling frame) is byte-identical to `public/photos/113567A6-….jpeg`, which the handoff marks withdrawn. It is not on the homepage and must not be published until the design lead confirms. See [withdrawn-images-removal.md](withdrawn-images-removal.md).
+4. **Fashion image crop.** On the desktop frame (`508:3633`) Figma stretches the styling image about 11.7 % vertically (image box 592 × 440.7 inside a 592 × 372 window, source aspect 1.5). The build reproduces that crop on tablet and desktop so the frame matches; mobile (`513:2004`) is an undistorted crop. **Please confirm** the stretch is intended; if not, the fix is one CSS rule.
+5. **Navigation targets.** The interior pages are not built. Every link points to the matching homepage section (`src/data/site.ts`, `FINAL_ROUTES = false`) so nothing leads to the old placeholder pages. Flip the constant when the interior pages are approved.
+6. **Tablet.** There is no tablet frame for the homepage ("adapt"). 768–1279 px is an adaptation of the mobile and desktop compositions; the exact 1440 composition applies from 1280 px.
+7. **Unverified owner copy** (carried over, not confirmed): the musical's date, age cap and description, the Baltimore address, both phone numbers, every social handle and streaming link, the Moneytakers artwork and the TwinWay illustration (rights).
+8. **Booking.** "Request a quote" opens an email. There is no form backend, and no success state is faked.

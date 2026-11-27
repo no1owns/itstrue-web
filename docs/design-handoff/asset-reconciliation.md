@@ -1,0 +1,60 @@
+# Export board reconciliation (2026-11-27)
+
+The Figma export board (`580:2299`) holds **87 configured exports**: 50 numbered board originals, 14 crop variants and 23 identity exports. The 50 board originals were downloaded as the original uploaded bytes (not re-rendered), checked against the sizes printed on the board, and compared with the repository. Full per-file record: [asset-reconciliation.csv](asset-reconciliation.csv) (hash, size, alpha, repository match, homepage use, optimized files, notes).
+
+## Results
+
+| Check                                                        | Result                                                                                                                                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Board originals downloaded and size-checked                  | 50 of 50. 47 match the size printed on the board; 3 board labels have width and height swapped (board 27, 45, 46: labelled 1080 × 1616, the files are 1616 × 1080) |
+| Byte-identical to a file already in the repository           | 14 (board 3, 11, 13, 15, 17, 27, 28, 39, 45, 46, 47, 48, 49, 50)                                                                                                   |
+| Visual match only (re-encoded or resized copy in repository) | 11 (for example board 7 is a higher-resolution, transparent version of the Moneytakers logo already used)                                                          |
+| No repository counterpart                                    | 25 (new to the repository)                                                                                                                                         |
+| With real transparency                                       | 4 (board 1, 7, 26, 40). None of the 107 repository images has alpha                                                                                                |
+| Flagged                                                      | board 47, see below                                                                                                                                                |
+
+The three mismatching labels (board 27, 45, 46) are marked `DIMENSION MISMATCH` in the CSV. The files are correct; the board text needs fixing.
+
+### Flag: board 47 is a withdrawn photograph
+
+Board original 47 (`03781314`, node `533:1564`, 1536 × 1024) is byte-identical to `public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg`, the image the handoff marks withdrawn. It is not used on the homepage. The design lead needs to confirm a replacement for the frame that uses it before that interior page is built.
+
+### Identity exports (23)
+
+| Group              | Files                                                                                                                       | Source nodes                                                                                                                                            | Status                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Parent logo vector | `parent-logo-wide`, `-square`, `-stacked` (`.svg`)                                                                          | `321:4`, `321:40`, `321:76`                                                                                                                             | Not used: 2–3 MB traces with a baked white background                                   |
+| Parent logo raster | `parent-logo-wide-raster.png` (used), `-square`, `-stacked`                                                                 | `302:73`, `302:75`, `302:77`                                                                                                                            | Review artwork, black ground, blended with `screen`; master and rights pending          |
+| Fashion emblem     | `fashion-bread-emblem.png` (plus raw bread layers)                                                                          | `344:77`                                                                                                                                                | Not on the homepage                                                                     |
+| Brush strokes      | `brush-ivory.svg`, `brush-gold.svg`                                                                                         | `329:529`, `329:532`                                                                                                                                    | Not on the homepage                                                                     |
+| Icons (SVG)        | arrow, Instagram, TikTok, YouTube, menu, close, play, pause, external arrow, plus, check, tap shoe, film clapper, handshake | `508:3389`, `508:3668`, `508:3672`, `508:3676`, `107:126`, `107:119`, `107:91`, `107:98`, `107:112`, `107:133`, `107:140`, `186:10`, `186:22`, `186:34` | Arrow, Instagram, TikTok, chevron and close are drawn in `currentColor` in `Icon.astro` |
+
+The 14 crop variants (nodes `526:433`, `533:1229`–`533:1260`, `574:1642`) are interior-page crops of board originals and are exported when those pages are built.
+
+## Homepage images as shipped
+
+Optimized with `tools/images/build.mjs` (sharp, WebP, widths never larger than the source, quality noted in the script). All are in `public/images/site/`, 1.1 MB in total, 0 failed requests.
+
+| Use                       | Source                                           | Files                                                                 | Largest | Alpha             |
+| ------------------------- | ------------------------------------------------ | --------------------------------------------------------------------- | ------- | ----------------- |
+| Hero portrait (ALP05149)  | board 1 (`bb490f04`), 1264 × 848                 | `hero-portrait-640/960/1264.webp`                                     | 73 KB   | yes               |
+| Hero smoke                | baked from the Figma shader (`tools/hero-smoke`) | `hero-smoke-desktop-1440/2880.webp`, `hero-smoke-mobile-390/780.webp` | 22 KB   | no                |
+| About portrait (ALP05122) | board 15 (`0248dd00`), 1616 × 1080               | `about-portrait-640/960/1280.webp`                                    | 47 KB   | no                |
+| TwinWay artwork           | board 9 (`a1a31d59`), 1500 × 761                 | `podcast-artwork-640/960/1280.webp`                                   | 82 KB   | no                |
+| Fashion styling           | `public/images/home/pk_sdb-9538.jpg`, 1400 × 933 | `fashion-styling-640/960/1280.webp`                                   | 93 KB   | no                |
+| Fashion jogger edit       | `public/images/home/pk_sdb-9550.jpg`, 1400 × 933 | `fashion-joggers-640/960/1280.webp`                                   | 67 KB   | no                |
+| Closing CTA texture       | board 2 (`1f3b72de`), 1254 × 1254                | `cta-texture-640/960/1254.webp`                                       | 15 KB   | no                |
+| Moneytakers mark          | board 7 (`8982ee63`), 1122 × 1402                | `moneytakers-mark-480/960.webp`                                       | 141 KB  | yes               |
+| Parent logo (wide)        | `302:73` raster export, 1250 × 398               | `logo-wide-640.webp`                                                  | 28 KB   | no (black ground) |
+
+The two fashion images were not on the export board; they are the same pixels as the existing `pk_sdb-9538.jpg` and `pk_sdb-9550.jpg` (verified identical). The earlier handoff noted that the provenance of `9538` is unconfirmed.
+
+Rights: none of these files has a written rights record. The design lead confirmed rights on 2026-10-31 for the earlier hero composite and portraits; that confirmation was not independently verified and does not cover the new TwinWay illustration, the closing texture or the Moneytakers master. Record rights holder and credit for each in `src/content/media/` before launch.
+
+## How to rebuild the images
+
+```bash
+SOURCE_DIR=/path/to/exports node tools/images/build.mjs
+```
+
+`SOURCE_DIR` must hold the originals under the names used in the script. The smoke texture is regenerated with `tools/hero-smoke/bake.cjs` (see [homepage-implementation.md](homepage-implementation.md)).

@@ -8,36 +8,25 @@ Recorded before any implementation work, as step 0 of `02_IMPLEMENTATION_QA.md`.
 - Baseline build: `npm ci` then `BASE_PATH=/itstrue-web npm run build` succeeds. 16 pages, published output 1.3 MB. The step that leaves unused media out of the build removes 99 files (all of `public/photos` and `public/videos`).
 - Stack: Astro 7, TypeScript, self-hosted fonts, base path from `src/lib/paths.ts` (`url()` / `asset()`), GitHub Pages via GitHub Actions. Pages are `noindex` until `SITE_LIVE=true`.
 
-## Figma access: BLOCKED
+## Figma access: resolved (2026-11-27)
 
-The Figma connector authenticates (the account is recognised and belongs to two teams), but **every read of the design file is refused** with "you don't have edit access to this file":
+The blocker recorded on 2026-11-27 (every read refused with "you don't have edit access to this file") is resolved: the design lead granted edit access and the file is now read through the connector. Nothing was substituted while it was blocked.
 
-| Call                                         | Result  |
-| -------------------------------------------- | ------- |
-| `create_session` (file)                      | refused |
-| `get_metadata` (page list)                   | refused |
-| `get_screenshot` (home desktop, `508:3734`)  | refused |
-| `get_variable_defs` (`508:3734`)             | refused |
-| `download_assets` (export board, `580:2299`) | refused |
+What was verified or confirmed after access was granted is recorded in:
 
-The connector needs the connected account to have an editor seat on the file. The account holds a view-only seat on one team and a full seat on another, and the file is evidently not available to it with edit rights. Figma's own REST API (`api.figma.com`) is also not reachable from the build environment, so there is no second route.
+- [figma-verification.md](figma-verification.md): page register, design tokens, typography, shared components, interaction and motion specification, and the open design decisions.
+- [asset-reconciliation.md](asset-reconciliation.md) and [asset-reconciliation.csv](asset-reconciliation.csv): the 87 configured exports against the repository.
+- [homepage-implementation.md](homepage-implementation.md): the rebuilt homepage at `/home-preview/`, its measurements against Figma and its test evidence. The existing homepage at `/` is unchanged.
+- [withdrawn-images-removal.md](withdrawn-images-removal.md): the safest way to remove the two withdrawn images from the public repository and its history (not executed).
 
-**Consequences.** Without the file nothing below can be done without guessing, which the handoff forbids:
+The original record of the consequences follows.
+
+**Consequences while blocked.** Without the file nothing below could be done without guessing, which the handoff forbids:
 
 - inspecting the desktop, tablet and mobile layouts
 - reading the current variables (`VariableID:250:3` to `:10`)
 - exporting the 87 configured assets
 - implementing the homepage to match
-
-Nothing has been substituted. No design values, assets or layouts were taken from the archive frame, candidate artwork or the earlier homepage reference.
-
-**Needed from the design lead, either one:**
-
-1. Give the account connected to Figma **edit access** to the file (or move or duplicate the file into the team where that account has a full seat). Then the work resumes through the connector.
-2. Provide manual exports instead:
-   - the 87 export-board assets, PNG originals and SVG vectors, named as on the board
-   - a screenshot of each page frame at 1440 / 768 / 390
-   - the variables as JSON or a screenshot of the variables panel
 
 ## Route map (existing → handoff register)
 
