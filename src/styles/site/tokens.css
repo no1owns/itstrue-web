@@ -1,0 +1,50 @@
+/* It's True Entertainments: design tokens read from the Figma file
+   (bvX57yxJtz0jk28wVliaT5, variables on nodes 320:112, 324:448, 513:xxxx),
+   2026-11-27. Names follow the Figma variables. The "raised" token
+   (VariableID:250:5) is not used by the homepage and is not defined here yet. */
+:root {
+  /* colour */
+  --ground: #101011;
+  --surface: #1c1c1e;
+  --ink-ivory: #f4eee3;
+  --gold-primary: #e2bb72;
+  --on-gold: #101011;
+  --support-muted-proposal: #bdb8ae;
+  --border-proposal: #5b554b;
+  /* control states (Figma interaction specification 575:110) */
+  --gold-hover: #ebc47d;
+  --gold-pressed: #b08038;
+  --focus-ring: #f5ede3;
+  --error: #ff736e;
+
+  /* type */
+  --font-display: 'Abril Fatface', Georgia, serif;
+  --font-button: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* motion (Figma 575:318): 120 / 180 / 240 / 420 / 600 ms */
+  --t-micro: 120ms;
+  --t-fast: 180ms;
+  --t-std: 240ms;
+  --t-reveal: 420ms;
+  --t-hero: 600ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* layout */
+  --gutter: 20px;
+  --section-y: 48px;
+  --max: 1440px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-y: 64px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 64px;
+    --section-y: 88px;
+  }
+}

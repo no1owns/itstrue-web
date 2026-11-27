@@ -3,3 +3,4 @@ dist/
 node_modules/
 package-lock.json
 docs/asset-inventory.csv
+tools/hero-smoke/clouds.mjs
