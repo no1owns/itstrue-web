@@ -1,0 +1,74 @@
+---
+// Editorial collage hero (Figma 498:729 desktop, 533:1611 mobile, 566:2022
+// tablet). From 1280 px the five photographs and the two headline lines sit in
+// the 1440 composition; below that a 2 x 2 mosaic accompanies the copy and the
+// anchor portrait is left out, as in the mobile and tablet frames.
+import Img from '../Img.astro';
+---
+
+<section class="collage" aria-labelledby="work-h1">
+  <div class="collage__stage">
+    <div class="collage__copy">
+      <p class="eyebrow collage__eyebrow">It’s True Entertainments</p>
+      <h1 class="collage__title" id="work-h1">
+        <span class="display collage__l1">One vision.</span>
+        <span class="display collage__l2">Many forms.</span>
+      </h1>
+      <p class="collage__lede">
+        A multidisciplinary creative company spanning music, performance, fashion, media and production.
+      </p>
+    </div>
+    <Img
+      class="collage__ph collage__anchor"
+      name="about-portrait"
+      widths={[640, 960, 1280]}
+      width={1280}
+      height={855}
+      sizes="640px"
+      alt="Twin Chino and Twin Casso in black clothing against a dark backdrop"
+      loading="eager"
+    />
+    <div class="collage__mosaic">
+      <Img
+        class="collage__ph collage__dance"
+        name="ow-dance"
+        widths={[455, 910]}
+        width={910}
+        height={512}
+        sizes="(min-width: 1280px) 280px, 180px"
+        alt="Two dancers performing on a stage"
+        loading="eager"
+      />
+      <Img
+        class="collage__ph collage__carpet"
+        name="ow-redcarpet"
+        widths={[540]}
+        width={540}
+        height={405}
+        sizes="(min-width: 1280px) 288px, 180px"
+        alt="Two men in dark suits at a red carpet event in front of a sponsor backdrop"
+        loading="eager"
+      />
+      <Img
+        class="collage__ph collage__radio"
+        name="ow-radio"
+        widths={[404]}
+        width={404}
+        height={540}
+        sizes="(min-width: 1280px) 200px, 180px"
+        alt="Two men posing in front of a radio station logo"
+        loading="eager"
+      />
+      <Img
+        class="collage__ph collage__video"
+        name="poster-money-takers"
+        widths={[455, 910]}
+        width={910}
+        height={512}
+        sizes="(min-width: 1280px) 376px, 180px"
+        alt="Two men standing in a parking lot, a still from a music video"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>

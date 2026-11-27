@@ -1,74 +1,45 @@
 ---
-import { url } from '../lib/paths';
-import { getEntry } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
-import Section from '../components/content/Section.astro';
-import EmptyState from '../components/layout/EmptyState.astro';
-import EventCard from '../components/cards/EventCard.astro';
-import MediaEmbed from '../components/media/MediaEmbed.astro';
-import Testimonials from '../components/content/Testimonials.astro';
-import { getEvents, getTestimonials } from '../lib/content';
-import { getMediaForPage } from '../lib/media';
-
-const division = await getEntry('divisions', 'entertainment');
-const name = division?.data.name ?? 'Entertainment';
-const { upcoming } = await getEvents();
-const media = await getMediaForPage('entertainment');
-const testimonials = await getTestimonials();
+// Our Work (Figma 347:281 desktop, 533:1604 mobile, 566:2022 tablet hero).
+// The route stays /entertainment/ so existing links keep working; /our-work/ is
+// the recommended final route (see docs/design-handoff/interior-implementation.md).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CollageHero from '../components/site/interior/CollageHero.astro';
+import DisciplineCard from '../components/site/interior/DisciplineCard.astro';
+import CtaBand from '../components/site/interior/CtaBand.astro';
+import { disciplines } from '../data/interior';
+import { brand } from '../data/home';
 ---
 
-<BaseLayout title={name} description={division?.data.description}>
-  <PageHeader title={name} intro={division?.data.tagline}>
-    <div class="actions">
-      <a class="button" href={url('/book/')}>
-        Book a performance
-      </a>
-      <a class="button button--ghost" href={url('/epk/')}>
-        Press kit
-      </a>
-    </div>
-  </PageHeader>
-
-  {media.length > 0 && (
-    <Section id="live" title="Live">
-      <div class="media">
-        {media.map((m) => (
-          <MediaEmbed id={m.id} />
-        ))}
-      </div>
-    </Section>
-  )}
-
-  <Section id="upcoming" title="Upcoming" more={{ href: url('/events/'), label: 'All events, including past shows' }}>
-    {upcoming.length ? (
-      <ul class="grid">
-        {upcoming.map((e) => (
-          <li>
-            <EventCard event={e} />
-          </li>
+<SiteLayout
+  title={`Our Work | ${brand.name}`}
+  description="A multidisciplinary creative company spanning music, performance, fashion, media and production, from Twin Chino and Twin Casso."
+>
+  <CollageHero />
+  <section class="sec disc" aria-labelledby="disc-h">
+    <div class="wrap disc__inner">
+      <p class="eyebrow">Explore our work</p>
+      <h2 class="display disc__title reveal" id="disc-h">
+        The creative world.
+      </h2>
+      <ul class="disc__grid">
+        {disciplines.map((item, i) => (
+          <DisciplineCard item={item} index={i} />
         ))}
       </ul>
-    ) : (
-      <EmptyState message="No upcoming dates announced." />
-    )}
-  </Section>
-
-  {testimonials.length > 0 && (
-    <Section id="testimonials" title="What promoters say">
-      <Testimonials items={testimonials} />
-    </Section>
-  )}
-</BaseLayout>
-
-<style>
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .media {
-    display: grid;
-    gap: var(--space-5);
-  }
-</style>
+    </div>
+  </section>
+  <CtaBand
+    id="cta-h"
+    variant="film"
+    page="work"
+    lines={['Make something', 'true.']}
+    lede="Explore a discipline or bring the twins to your next project."
+    photo={{
+      name: 'about-portrait',
+      widths: [640, 960, 1280],
+      width: 1280,
+      height: 855,
+      alt: 'Twin Chino and Twin Casso in black clothing against a dark backdrop',
+    }}
+  />
+</SiteLayout>

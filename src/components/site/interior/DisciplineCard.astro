@@ -1,0 +1,25 @@
+---
+// ITE / Web / Content / Editorial Card (Figma 319:74 desktop, 537:1511 mobile).
+// The whole card is one link (stretched from the action) so the link has a
+// short accessible name: "Explore Music" / "Inquire about Acting".
+import Icon from '../Icon.astro';
+import type { Discipline } from '../../../data/interior';
+
+interface Props {
+  item: Discipline;
+  index?: number;
+}
+const { item, index = 0 } = Astro.props;
+const label = item.action === 'Explore' ? item.title : `about ${item.title}`;
+---
+
+<li class="dcard reveal" style={`--i:${index % 3}`}>
+  <p class="dcard__eyebrow">Discipline</p>
+  <h3 class="dcard__title">{item.title}</h3>
+  <p class="dcard__text">{item.text}</p>
+  <a class="dcard__link" href={item.href}>
+    <span>{item.action}</span>
+    <span class="vh"> {label}</span>
+    <Icon class="dcard__arrow" name="arrow-up-right" size={18} />
+  </a>
+</li>
