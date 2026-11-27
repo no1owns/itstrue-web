@@ -22,7 +22,7 @@ Responsive behaviour: below 768 px the mobile composition; 768–1023 px an adap
 
 Interactions: dropdowns by click and keyboard (Escape, focus restore, `aria-expanded`); full-screen mobile menu as a modal `<dialog>`; button hover, pressed and focus states from `575:110`; entrance and reveal motion from `575:318`, off under `prefers-reduced-motion` and absent without script. Nothing autoplays.
 
-Navigation: the interior pages do not exist, so each link goes to the matching homepage section. Flip `FINAL_ROUTES` in `src/data/site.ts` to point them at the real routes.
+Navigation (updated 2026-11-27, interior batch 01): About, Our Work and Moneytakers now go to their real pages (`/about/`, `/entertainment/`, `/music/`); every other link still goes to the matching homepage-preview section, written as an absolute path so it also works from interior pages. See [interior-implementation.md](interior-implementation.md). `FINAL_ROUTES` stays `false` until every interior page is approved.
 
 | Link                                  | Interim target | Final route (register)                      |
 | ------------------------------------- | -------------- | ------------------------------------------- |

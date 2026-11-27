@@ -68,3 +68,25 @@ SOURCE_DIR=/path/to/exports node tools/images/build.mjs
 ```
 
 `SOURCE_DIR` must hold the originals under the names used in the script. The smoke texture is regenerated with `tools/hero-smoke/bake.cjs` (see [homepage-implementation.md](homepage-implementation.md)).
+
+## Interior images as shipped (batch 01)
+
+Built with `tools/images/build.mjs` (same rules as above). All in `public/images/site/`. The CSV's `homepage_use` and `optimized_files` columns now record these. Hashes are SHA-1 of the Figma-served file.
+
+| Use                                                     | Source (hash8)                                                                                                | Files                                                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| About hero portrait (ALP05153)                          | board 3 (`448a25d6`), 1616 × 1080                                                                             | `about-hero-640/960/1280/1616.webp`                                                   |
+| Twin Chino (AR505079, Color adjust baked)               | Figma-served `fa704913` (1080 × 1616), shader baked with `tools/color-adjust`                                 | `twin-chino-480/640/1080.webp`                                                        |
+| Twin Casso (ALP05118)                                   | `3673f473`, EXIF orientation applied                                                                          | `twin-casso-480/640/1080.webp`                                                        |
+| About closing CTA photo (ALP05128)                      | `5ad65ac0`                                                                                                    | `cta-photo-duo-640/960/1280.webp`                                                     |
+| Film-burn CTA texture                                   | board 4 (`c2c4f0fb`)                                                                                          | `cta-film-640/960/1254.webp`                                                          |
+| Our Work collage: dance, red carpet, radio, video still | `8b11b041`, `52e88e04`, `32e74bc2`, `cf0afbf3`                                                                | `ow-dance-455/910`, `ow-redcarpet-540`, `ow-radio-404`, `poster-money-takers-455/910` |
+| Our Work anchor portrait and CTA photo                  | `0248dd00` (already shipped as `about-portrait`)                                                              | `about-portrait-640/960/1280.webp`                                                    |
+| Moneytakers hero background                             | board 6 (`b108e8b5`), 1672 × 941                                                                              | `mt-hero-960/1672.webp`                                                               |
+| Printed texture (page, hero layer, CTA)                 | board 5 (`311175b8`)                                                                                          | `mt-print-960.webp`                                                                   |
+| Moneytakers artist portrait (B&W)                       | `4528886d`                                                                                                    | `mt-artists-640/960/1280.webp`                                                        |
+| Nine cover artworks                                     | `20a85460` `b58e91a0` `0cbc9e1c` `7d268ee0` `758e824a` `ea7bdf28` `3c55445b` `38543bb9` `3fe3cb77`, 632 × 632 | `cover-*-340/632.webp`                                                                |
+| Video poster S.H.I.T.                                   | board 49 (`a6845943`), 568 × 320                                                                              | `poster-shit-568.webp`                                                                |
+| Moneytakers mark                                        | board 7, already shipped                                                                                      | `moneytakers-mark-480/960.webp`                                                       |
+
+The covers are the artwork exactly as shown in Figma; ownership classifications (owned, licensed, third-party) are not recorded here and were not invented. Cover `ea7bdf28` (Patwah) and the Chino portrait are not on the 50-item board; they were downloaded from the Figma frames. The two withdrawn photographs are not used (the guard passes).
