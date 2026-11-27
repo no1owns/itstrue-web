@@ -1,0 +1,17 @@
+{
+  "note": "Photographs withdrawn by the design lead. Their presence in the repository is not authorization to reuse them. Do not remove entries.",
+  "files": [
+    {
+      "name": "113567A6-D519-4172-B6FD-682AD4781B0C.jpeg",
+      "sha256": "76b67c916dae4acf14ad1db60f82059468bae3da1c41c6061b4a50ad88ff0b96",
+      "bytes": 733418,
+      "figma": "export board original 47 (03781314), node 533:1564"
+    },
+    {
+      "name": "IMG_9399.jpeg",
+      "sha256": "ebdf2a117ab101910216dd31a08fdd90247d28bcdbe6fa18faea3a5d602f95c6",
+      "bytes": 534850
+    }
+  ],
+  "legacyPaths": ["public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg", "public/photos/IMG_9399.jpeg"]
+}

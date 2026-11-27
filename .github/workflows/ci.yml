@@ -46,5 +46,8 @@ jobs:
       - name: Internal links
         run: npm run check:links
 
+      - name: Withdrawn photographs are not used or published
+        run: npm run check:withdrawn
+
       - name: Accessibility (axe, WCAG 2.2 AA)
         run: npm run check:a11y
