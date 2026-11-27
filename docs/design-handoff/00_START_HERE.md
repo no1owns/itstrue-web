@@ -1,4 +1,5 @@
 # It's True Entertainments | Website implementation
+
 Current handoff: November 27, 2026.
 Repository: existing Astro project. Main is the development/staging branch, and GitHub Pages at https://no1owns.github.io/itstrue-web/ is the public preview. Direct non-force commits to main are permitted. Refresh main before each batch; preserve concurrent changes. Do not add a custom domain or change hosting without instruction.
 Read 01_DESIGN_SPEC.md, 02_IMPLEMENTATION_QA.md and 03_CLAUDE_CODE_PROMPT.md before changing code.
