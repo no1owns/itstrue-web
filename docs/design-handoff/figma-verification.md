@@ -84,22 +84,23 @@ Layout: content width 1312 px inside 64 px gutters at 1440; 20 px gutters on mob
 - **Cards and rows:** discipline row, platform row, social channel tile, services pathway, feature panel and project fact, all built to the measurements in the homepage nodes.
 - **Motion** (`575:318`): 120 / 180 / 240 / 420 / 600 ms and `cubic-bezier(0.22, 1, 0.36, 1)` are tokens. Hero entrance 600 ms (opacity .65 → 1, 12 px), section reveal 420 ms (opacity .7 → 1, 12 px, 60 ms stagger capped at 180 ms), menus 240 ms (6 px). Reduced motion removes entrances and the reveal. Content is visible without script.
 
-## 5. Decisions and open items (updated 2026-11-27, design review round 2)
+## 5. Decisions and open items (updated 2026-11-27, round 3)
 
 Decided by the design lead on 2026-11-27:
 
-1. **Hero smoke: static texture.** Keep the texture baked from the Figma "Clouds" shader. No live WebGPU shader is needed. The shader module (`tools/hero-smoke/clouds.mjs`) and the baking script stay in the repository. The baked texture matches Figma's own render (mean difference 1.3 of 255 over the smoke-only area at 1440) and renders at desktop and mobile.
-2. **Fashion photography: natural proportions.** The ~11.7 % vertical stretch on the desktop frame is removed. The styling image is now an undistorted `object-fit: cover` crop, top-aligned, in the unchanged 592 × 372 container; mobile was already undistorted. Before and after screenshots at 1440 were supplied with the review.
-3. **Tablet: the adapted layout is the working version** for 768–1279 px. Checked at 768, 1024 and 1279; see [homepage-implementation.md](homepage-implementation.md) for what was fixed and what is flagged.
-4. **Withdrawn Modeling photograph: removed from the design.** Figma node `533:1564` (board original 47, `03781314`) and the nested desktop fill `I362:580;361:673;341:9` now hold a labelled placeholder (see [asset-reconciliation.md](asset-reconciliation.md)). The Events & Press frames still contain the same photograph (`I511:1624;511:1442`, `533:1844`) and are awaiting a decision.
-5. **Asset rights approved by the design lead** on 2026-11-27 for all selected website assets (not independently verified by Claude Code). Two withdrawn photographs stay excluded, and a check in CI stops them being reintroduced.
-6. **Parent logo stays provisional.** The preferred identity is the Option 2/B family with the requested lettering refinement. The brush-script microphone lockup remains on the preview as provisional artwork and is not redesigned or replaced here. Final clean wide, square, stacked and compact exports will come from the Figma workstream and then replace the raster (which relies on `mix-blend-mode: screen` and is not a transparent master). The traced SVGs (2–3 MB, baked white background) are not used. The favicon is a separate design task and is not replaced.
+1. **Hero smoke: static texture.** Baked from the Figma "Clouds" shader; no live WebGPU shader. The shader module (`tools/hero-smoke/clouds.mjs`) and baking script stay in the repository. The texture matches Figma's own render (mean difference 1.3 of 255 over the smoke-only area at 1440).
+2. **Fashion photography: natural proportions.** The ~11.7 % vertical stretch on the desktop frame is removed (undistorted cover crop in the same container).
+3. **Tablet: the adapted layout is the working version** for 768 to 1279 px; round 3 improved the hero and About proportions and the Our Work grid.
+4. **Withdrawn photographs: removed from the design.** Board original 47 (`03781314`) and its source `113567A6-….jpeg`, plus `IMG_9399.jpeg`, are removed from every Figma layout, component, review board and the production board, and replaced by labelled placeholders. See [asset-reconciliation.md](asset-reconciliation.md).
+5. **Media rights and publication approval are cleared** by the design lead (2026-11-27) for all selected media. This was not independently verified by Claude Code. The withdrawn photographs are not reinstated.
+6. **Favicon: approved set implemented** from the favicon board (`591:230`), including the dedicated native 16 px optimized PNG.
+7. **Parent logo: approved lockups from the production asset board** (`580:2705`, `580:2744`, `580:2783`) are used; the preview uses the wide lockup, rendered to a transparent WebP because the SVGs are about 3 MB. The board has no compact lockup. The Option 2/B family with the lettering refinement remains the preferred direction, and final clean exports will come from the Figma workstream.
+8. **Raised token:** `VariableID:250:5` is `surface-raised`, `#272729`.
+9. **Right arrow:** the dedicated component `107:105` is used at 18 px in buttons (see [homepage-implementation.md](homepage-implementation.md) for the suitability findings).
 
 Still open:
 
-- **Right-arrow icon.** The Figma icon set has an up-right arrow (`508:3389`, `107:112`) but no right arrow. Button arrows now use that vector turned 45° (`Icon.astro`, name `arrow-right`) at a heavier stroke (2.6 instead of 1.8) so it holds up at button size. Supply a dedicated right-arrow icon if the design needs one.
-- **`raised` colour token** (`VariableID:250:5`), needed by interior pages.
-- **Facts and operations** still need confirmation by Julian (list in [homepage-implementation.md](homepage-implementation.md)).
-- **Events & Press frames** and the withdrawn photograph (above).
-- **Navigation targets:** `FINAL_ROUTES` stays disabled; links go to homepage sections until the interior pages are built and reviewed.
+- **Facts and operations** the owner has to confirm (event details, public address, booking contacts and routing, social and streaming links). They do not block the layouts.
+- **Navigation targets:** `FINAL_ROUTES` stays disabled until the interior pages are built and reviewed; links go to homepage sections.
 - **Booking:** the quote action opens an email. No inquiry form is presented as working until submissions are tested against a working backend or approved service.
+- **Replacement photographs** for the placeholders (Modeling, Events & Press, Partner jacket) and new copy for the Events caption.

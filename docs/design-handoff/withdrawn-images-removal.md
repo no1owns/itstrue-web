@@ -4,16 +4,16 @@
 
 ## Facts
 
-| Item              | Detail                                                                                                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository        | `no1owns/itstrue-web`, **public**                                                                                                                              |
-| Files             | `public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg` (733,418 bytes) and `public/photos/IMG_9399.jpeg` (534,850 bytes)                                    |
-| SHA-256           | `76b67c916dae4acf14ad1db60f82059468bae3da1c41c6061b4a50ad88ff0b96` and `ebdf2a117ab101910216dd31a08fdd90247d28bcdbe6fa18faea3a5d602f95c6`                      |
-| Added in          | commit `0d1fcae` ("photos", 2026-10-26), the only commit that touches either path. Every later commit descends from it (32 commits in the repository in total) |
-| On the website?   | No. The build removes unused photos (`scripts/prune-unused-media.mjs`), so neither file is published. They are still viewable and downloadable on GitHub       |
-| Other copies      | The Figma export board original 47 (`03781314`) is byte-identical to the first file. Figma is separate from GitHub, but the design uses it (frame `533:1564`)  |
-| Pull requests     | PR #1, #2 and #3 are merged. GitHub keeps `refs/pull/<n>/head` for each, and those refs keep the old commits reachable by SHA after a force-push               |
-| Branches and tags | Only `main` (local and remote). No tags                                                                                                                        |
+| Item              | Detail                                                                                                                                                                                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository        | `no1owns/itstrue-web`, **public**                                                                                                                                                                                                                                     |
+| Files             | `public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg` (733,418 bytes) and `public/photos/IMG_9399.jpeg` (534,850 bytes)                                                                                                                                           |
+| SHA-256           | `76b67c916dae4acf14ad1db60f82059468bae3da1c41c6061b4a50ad88ff0b96` and `ebdf2a117ab101910216dd31a08fdd90247d28bcdbe6fa18faea3a5d602f95c6`                                                                                                                             |
+| Added in          | commit `0d1fcae` ("photos", 2026-10-26), the only commit that touches either path. Every later commit descends from it (32 commits in the repository in total)                                                                                                        |
+| On the website?   | No. The build removes unused photos (`scripts/prune-unused-media.mjs`), so neither file is published. They are still viewable and downloadable on GitHub                                                                                                              |
+| Other copies      | The Figma export board original 47 (`03781314`) is byte-identical to the first file. Figma is separate from GitHub. It was removed from every Figma layout, component and the production board on 2026-11-27 (see [asset-reconciliation.md](asset-reconciliation.md)) |
+| Pull requests     | PR #1, #2 and #3 are merged. GitHub keeps `refs/pull/<n>/head` for each, and those refs keep the old commits reachable by SHA after a force-push                                                                                                                      |
+| Branches and tags | Only `main` (local and remote). No tags                                                                                                                                                                                                                               |
 
 Taking the files out of the website, or deleting them in a new commit, does not remove them from GitHub: the old commit, every clone and every fork still contain them.
 
@@ -86,7 +86,7 @@ Ask GitHub Support to remove cached views and run garbage collection, giving the
 - Replace the two files with approved images, with a rights record for each (`src/content/media/`).
 - Keep raw owner photos and videos out of the public repository altogether: a private repository, private storage, or Git LFS in a private repository. Only optimized, approved web images belong here.
 - Add a CI check that fails if either SHA-256 above (or any file listed as withdrawn) appears in the tree.
-- Decide what to do about board original 47 in Figma: replace the image in the design so nothing built from it can bring the photo back.
+- Board original 47 and both photographs are already removed from Figma (2026-11-27), so nothing built from the design can bring them back.
 
 ## What cannot be undone
 

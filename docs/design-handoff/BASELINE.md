@@ -49,7 +49,7 @@ Existing paths and redirects are to be preserved.
 
 - Show `placeholder-show`, episodes `placeholder-episode-1` and `-2`, release `placeholder-release`, event `placeholder-event` (dated 2027-06-01), products `placeholder-product-1` and `-2`, talent `placeholder-member`.
 - Homepage items that are owner-supplied and **unverified**: the musical's date, age cap and description, the Baltimore address, both phone numbers, every social handle and streaming link, "New York roots and a Baltimore foundation". The Nov 28 event in the handoff is unverified and must not be shown as confirmed.
-- Rights and credits for third-party media remain a separate gate.
+- Media rights and publication approval were cleared by the design lead on 2026-11-27 and are no longer gates (see [asset-reconciliation.md](asset-reconciliation.md)). Facts and operations the owner has to confirm remain separate.
 
 ## Existing assets (`repo-asset-baseline.csv`)
 

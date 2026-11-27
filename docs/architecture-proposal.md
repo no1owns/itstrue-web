@@ -320,6 +320,8 @@ Common setup:
 
 ### Legal and rights
 
+_Status 2026-11-27: usage rights and publication approval for the selected media are cleared by the design lead. The items below remain the general checklist for any new media._
+
 - Usage rights for every photo/video (photographer credits, model releases where relevant)
 - Clearance for any music used in site videos or hero loops
 - Privacy policy and terms (client's legal responsibility; we provide placeholders flagged for review)

@@ -1,6 +1,6 @@
 # Open items: dependencies and decisions
 
-Updated 2026-10-25. What's needed before each part of the site can move from placeholder to real content. Items move to the decisions table in [architecture-proposal.md](architecture-proposal.md) once settled.
+Updated 2026-10-25; launch dependencies updated 2026-11-27 (see the last section). What's needed before each part of the site can move from placeholder to real content. Items move to the decisions table in [architecture-proposal.md](architecture-proposal.md) once settled.
 
 ## Decisions
 
@@ -19,22 +19,22 @@ Updated 2026-10-25. What's needed before each part of the site can move from pla
 
 ## Content and assets needed
 
-| Area         | Needed                                                                                                        | Status                             |
-| ------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Brand        | Logo files (SVG), wordmark, colors, fonts and licenses, guidelines                                            | Not received                       |
-| Positioning  | Approved homepage statement and company description                                                           | Placeholder shown                  |
-| About        | Approved short and long bios, years active, milestones, notable venues                                        | Placeholder shown                  |
-| Live         | Approval to feature "Different (Live) at Warehouse Live, Houston" (YouTube)                                   | Received, rights pending           |
-| Live         | Additional live clips, performance photos with photographer credits                                           | Not received                       |
-| Social       | Instagram reel from the proposal: confirm what it shows and whether to use it                                 | Received, rights pending           |
-| Social       | Official social profile URLs                                                                                  | Not received                       |
-| Podcasts     | Show list with names, descriptions, hosts, artwork; Spotify/Apple/YouTube links per show; episode metadata    | Placeholder shown                  |
-| Music        | Artists/projects, releases with artwork and streaming links, credits; whether production services are offered | Placeholder shown                  |
-| Events       | Upcoming and past dates with venues and ticket links                                                          | Placeholder shown                  |
-| Booking      | Booking inbox, expected response time, target booking focus (festivals, private, corporate…)                  | Not received                       |
-| EPK          | Short bio, long bio, press photos, official logo, stage plot, tech rider                                      | Not received                       |
-| Testimonials | Quotes from promoters, clients or venues, with the speaker's permission                                       | Not received; none will be written |
-| Shop         | Product list, images, store URLs                                                                              | Placeholder shown                  |
+| Area         | Needed                                                                                                        | Status                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Brand        | Logo files (SVG), wordmark, colors, fonts and licenses, guidelines                                            | Not received                        |
+| Positioning  | Approved homepage statement and company description                                                           | Placeholder shown                   |
+| About        | Approved short and long bios, years active, milestones, notable venues                                        | Placeholder shown                   |
+| Live         | Approval to feature "Different (Live) at Warehouse Live, Houston" (YouTube)                                   | Received; rights cleared 2026-11-27 |
+| Live         | Additional live clips, performance photos with photographer credits                                           | Not received                        |
+| Social       | Instagram reel from the proposal: confirm what it shows and whether to use it                                 | Received; rights cleared 2026-11-27 |
+| Social       | Official social profile URLs                                                                                  | Not received                        |
+| Podcasts     | Show list with names, descriptions, hosts, artwork; Spotify/Apple/YouTube links per show; episode metadata    | Placeholder shown                   |
+| Music        | Artists/projects, releases with artwork and streaming links, credits; whether production services are offered | Placeholder shown                   |
+| Events       | Upcoming and past dates with venues and ticket links                                                          | Placeholder shown                   |
+| Booking      | Booking inbox, expected response time, target booking focus (festivals, private, corporate…)                  | Not received                        |
+| EPK          | Short bio, long bio, press photos, official logo, stage plot, tech rider                                      | Not received                        |
+| Testimonials | Quotes from promoters, clients or venues, with the speaker's permission                                       | Not received; none will be written  |
+| Shop         | Product list, images, store URLs                                                                              | Placeholder shown                   |
 
 ## Access (later, through secure channels, never in chat or the repository)
 
@@ -42,3 +42,23 @@ Updated 2026-10-25. What's needed before each part of the site can move from pla
 - Commerce platform account
 - Domain registrar / DNS (only at cutover)
 - Analytics account
+
+## Launch dependencies (updated 2026-11-27)
+
+**Cleared by the design lead on 2026-11-27, no longer blockers:**
+
+- Usage rights for all selected website media (imagery, fashion concepts, TwinWay and Moneytakers artwork, textures, icons and graphics)
+- Publication approval for the selected imagery and fashion concepts
+
+The two withdrawn photographs stay excluded; see [design-handoff/withdrawn-images-removal.md](design-handoff/withdrawn-images-removal.md). In the media records under `src/content/media/` the `rights` field still reads `pending` until the design lead says whether each item is owned, licensed or third-party-credit. That is a data-entry step, not a dependency.
+
+**Still owed by the owner (does not block the approved layouts):**
+
+| Item                                                                                                                                | Where it shows                       |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Event details: the TRAP TAP TWINS date, eligibility, location and status, plus any event dates, venues, appearances or affiliations | Trap Tap Twins section               |
+| Confirmation of the public Baltimore address and whether to show it                                                                 | Footer                               |
+| Booking phone numbers, email and routing (spelling `Itstrueentertaiment@gmail.com` kept as supplied)                                | Services, footer                     |
+| Verified social handles and streaming destinations                                                                                  | Moneytakers, TwinWay, Follow, footer |
+
+Unchanged elsewhere in this file: form service, commerce platform, domain and DNS, analytics, CMS and press-kit decisions.

@@ -20,16 +20,16 @@ Interior pages (`/podcasts/`, `/music/` and the rest) still use the earlier neut
 
 `home.css` contains only the rules from the handoff's reference stylesheet that match the built homepage (291 of 845), in their original order. It's about 28 KB, down from 234 KB. Anton and both texture images were unused and are not shipped.
 
-## Images and rights
+## Images and approvals
 
-| File                                         | Use                                                   | Status                                                                     |
-| -------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------- |
-| `hero_smoke_1440.jpg`, `hero_smoke_2880.jpg` | Hero composite (srcset), byte-identical to the export | Rights confirmed by the design lead 2026-10-31, not independently verified |
-| `home-duo-smiling-ALP05122.jpg`              | About portrait                                        | Same; only 420 px wide, larger master needed                               |
-| `podcast-duo-conversational-ALP05153.jpg`    | TwinWay portrait                                      | Same; only 420 px wide, larger master needed                               |
-| `pk_sdb-9538.jpg`, `pk_sdb-9550.jpg`         | Spend DaT Bread concept images                        | Same; provenance of 9538 unconfirmed                                       |
-| `pk_sdb-wordmark.jpg`                        | Spend DaT Bread wordmark crop                         | OK for owner preview; clean master needed                                  |
-| `brand-moneytakers-logo-B036E93D.jpg`        | Moneytakers logo, unaltered                           | OK for owner preview; master needed                                        |
+| File                                         | Use                                                   | Status                                                                               |
+| -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `hero_smoke_1440.jpg`, `hero_smoke_2880.jpg` | Hero composite (srcset), byte-identical to the export | Rights verified and approved by the design lead (2026-10-31, reconfirmed 2026-11-27) |
+| `home-duo-smiling-ALP05122.jpg`              | About portrait                                        | Same; the new preview uses the 1616 px original                                      |
+| `podcast-duo-conversational-ALP05153.jpg`    | TwinWay portrait                                      | Same                                                                                 |
+| `pk_sdb-9538.jpg`, `pk_sdb-9550.jpg`         | Spend DaT Bread concept images                        | Same                                                                                 |
+| `pk_sdb-wordmark.jpg`                        | Spend DaT Bread wordmark crop                         | Same                                                                                 |
+| `brand-moneytakers-logo-B036E93D.jpg`        | Moneytakers logo, unaltered                           | Same                                                                                 |
 
 The parent mark is the design lead's **provisional** trace. The owner raster that spells "Entertainment" (singular) is not used.
 
@@ -69,11 +69,13 @@ One footer line was added: "Pre-launch preview for owner review. Not the final w
 
 ## Before any full launch
 
-- a written rights record for every image
 - larger portrait masters
 - a corrected plural parent logo master and the final logo decision
 - owner confirmation of the musical's date, age cap and description, the Baltimore address, both phone numbers, every social handle, and the "New York roots and a Baltimore foundation" line
 - a booking backend or inbox, a privacy page, the domain and email routing
 - sign-off on Spend DaT Bread's relationship to the parent identity
-- a favicon for the new brand
 - analytics decision, backups, and testing on real iOS and Android devices, Safari, Firefox and screen readers
+
+## Update 2026-11-27
+
+Media rights and publication approval for the selected imagery are cleared by the design lead and are no longer launch blockers (see [design-handoff/asset-reconciliation.md](design-handoff/asset-reconciliation.md)). The approved favicon set is now used site-wide. The rebuilt homepage is at `/home-preview/`: [design-handoff/homepage-implementation.md](design-handoff/homepage-implementation.md).

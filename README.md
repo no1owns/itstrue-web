@@ -8,7 +8,7 @@ Website for It's True Entertainments, a multifaceted entertainment business: pod
 
 ## Docs
 
-- [Homepage owner-review preview](docs/homepage-preview.md): structure, image rights, navigation decisions, launch blockers
+- [Homepage owner-review preview](docs/homepage-preview.md): structure, images, navigation decisions, launch dependencies
 - [Architecture proposal and decisions](docs/architecture-proposal.md)
 - [Open items: dependencies and decisions](docs/open-items.md)
 - [Content guide](docs/content-guide.md): how to add shows, episodes, releases, events, products and media
