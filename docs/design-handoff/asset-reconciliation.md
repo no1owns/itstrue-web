@@ -11,13 +11,15 @@ The Figma export board (`580:2299`) holds **87 configured exports**: 50 numbered
 | Visual match only (re-encoded or resized copy in repository) | 11 (for example board 7 is a higher-resolution, transparent version of the Moneytakers logo already used)                                                          |
 | No repository counterpart                                    | 25 (new to the repository)                                                                                                                                         |
 | With real transparency                                       | 4 (board 1, 7, 26, 40). None of the 107 repository images has alpha                                                                                                |
-| Flagged                                                      | board 47, see below                                                                                                                                                |
+| Flagged                                                      | board 47 (withdrawn), see below                                                                                                                                    |
 
 The three mismatching labels (board 27, 45, 46) are marked `DIMENSION MISMATCH` in the CSV. The files are correct; the board text needs fixing.
 
 ### Flag: board 47 is a withdrawn photograph
 
-Board original 47 (`03781314`, node `533:1564`, 1536 × 1024) is byte-identical to `public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg`, the image the handoff marks withdrawn. It is not used on the homepage. The design lead needs to confirm a replacement for the frame that uses it before that interior page is built.
+Board original 47 (`03781314`, 1536 × 1024) is byte-identical to `public/photos/113567A6-D519-4172-B6FD-682AD4781B0C.jpeg`, the image withdrawn by the design lead. It is not used on the homepage and is not in any website export.
+
+On 2026-11-27 it was removed from the active Modeling design in Figma: node `533:1564` (mobile, "Modeling / Beyond the frame") and the nested fill `I362:580;361:673;341:9` (desktop, "Modeling service / swap with selected streetwear or formalwear") now show a solid placeholder labelled "PLACEHOLDER, Modeling photograph to be selected" (label nodes `585:1644` and `585:1645`). The tablet Modeling frame has no copy of it. **Still containing the withdrawn photograph, awaiting a decision:** the Events & Press frames, nodes `I511:1624;511:1442` (desktop) and `533:1844` (mobile), both named "ITE / Photo Source / 113567A6-… · radio setting".
 
 ### Identity exports (23)
 
@@ -49,7 +51,13 @@ Optimized with `tools/images/build.mjs` (sharp, WebP, widths never larger than t
 
 The two fashion images were not on the export board; they are the same pixels as the existing `pk_sdb-9538.jpg` and `pk_sdb-9550.jpg` (verified identical). The earlier handoff noted that the provenance of `9538` is unconfirmed.
 
-Rights: none of these files has a written rights record. The design lead confirmed rights on 2026-10-31 for the earlier hero composite and portraits; that confirmation was not independently verified and does not cover the new TwinWay illustration, the closing texture or the Moneytakers master. Record rights holder and credit for each in `src/content/media/` before launch.
+### Rights and approval status
+
+On 2026-11-27 the design lead confirmed that all selected website assets are approved for website use and that their usage rights have been verified. This covers the TwinWay Podcast illustration and imagery, the Moneytakers logo and selected artwork, the closing CTA texture, the selected homepage and interior photography, the fashion photography, garment concepts and editorial graphics, and the selected icons, graphic elements and other website visuals. This is the design lead's confirmation; it was not independently verified by Claude Code, and the artwork's original appearance and any established attribution requirements are preserved. These assets need no further rights-clearance review before implementation. The earlier 2026-10-31 confirmation for the first homepage composite is superseded by this one.
+
+**Exceptions, still excluded:** the two withdrawn photographs, `113567A6-D519-4172-B6FD-682AD4781B0C.jpeg` (board original 47) and `IMG_9399.jpeg`. Their presence in the repository is not authorization to reuse them. `scripts/check-withdrawn.mjs` (part of `npm run validate` and CI) fails the build if either photograph, by hash or by name, is referenced by source, content, styles, scripts or built pages, or appears anywhere but its two legacy paths in `public/photos` (which are never published).
+
+Not covered by this approval: factual claims and operational behaviour (see "Awaiting Julian's confirmation" in [homepage-implementation.md](homepage-implementation.md)), and the parent logo artwork, which stays provisional (see [figma-verification.md](figma-verification.md)).
 
 ## How to rebuild the images
 

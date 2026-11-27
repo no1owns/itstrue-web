@@ -54,7 +54,7 @@ Section heights in px, 1440 and 390 wide (implementation, Figma, difference). Ev
 | Footer         | 401.0      | 396        | 5.0  | 1250.0    | 1244      | 6.0  |
 | Whole page     | 7517       | 7506       | 11   | 9621      | 9601      | 20   |
 
-Side-by-side screenshots (implementation left, Figma right) were compared section by section at 1440 and 390. Known visual differences: the arrow in the hero buttons is a text arrow from a fallback font (Figma's glyph is slightly longer); mobile touch targets for text links are enlarged without changing the layout; the Moneytakers logo is the transparent master on a black panel.
+Side-by-side screenshots (implementation left, Figma right) were compared section by section at 1440 and 390. Known visual differences: the hero button arrow is now the shared vector icon (the Figma arrow turned to point right) instead of Figma's text glyph; mobile touch targets for text links are enlarged without changing the layout; the Moneytakers logo is the transparent master on a black panel.
 
 ## Evidence
 
@@ -82,13 +82,65 @@ SOURCE_DIR=... node tools/images/build.mjs
 
 The output is deterministic (a second bake was byte-identical) and was compared with Figma's own render. See the decision in [figma-verification.md](figma-verification.md), section 5, item 1.
 
-## Decisions needed from the design lead before interior pages
+## Refinement round 2 (2026-11-27)
 
-1. Hero smoke: keep the baked texture, or run the shader in the browser with the baked image as fallback?
-2. Parent logo: supply a transparent master and confirm rights (the raster on a black ground is review artwork).
-3. Fashion styling image: is the 11.7 % vertical stretch on the desktop frame intended?
-4. Board original 47 (withdrawn photograph) in the Modeling mobile frame: replace it.
-5. Rights record for the TwinWay illustration, the closing texture and the Moneytakers master.
-6. Confirmation of the owner-supplied facts shown on the page (musical date and details, address, phone numbers, handles and streaming links).
-7. The `raised` colour token, needed by interior pages.
-8. Tablet: approve the adapted 768–1279 px layout, or supply a tablet frame.
+Decisions are recorded in [figma-verification.md](figma-verification.md), section 5. Changes made:
+
+| Change                | Detail                                                                                                                                                                                                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero smoke            | Static baked texture kept; no code change. Tools and shader source retained.                                                                                                                                                                                                                    |
+| Fashion image         | Desktop and tablet crop is undistorted (`object-fit: cover`, top-aligned); the stretch rule is removed.                                                                                                                                                                                         |
+| Button arrows         | The text glyph is replaced by the shared stroke icon set (`Icon.astro`, `arrow-right`, derived from the Figma arrow). Decorative (`aria-hidden`), so button names are plain text.                                                                                                               |
+| Tablet                | At 1024 px the About heading broke mid-word and the Moneytakers column was narrow. Image columns are now proportional (`min(620px, 48%)`, `min(592px, 46%)`, `min(500px, 42%)`); 1440 is unchanged.                                                                                             |
+| Withdrawn photographs | `scripts/check-withdrawn.mjs` and `scripts/withdrawn-media.json`, run by `npm run validate` and CI. Fails on either photograph (by hash or file name) in source, content, styles, scripts, docs-free paths or built output. Verified with a deliberate copy of the photograph, which it caught. |
+| Figma                 | Modeling frames: withdrawn photograph replaced by a labelled placeholder.                                                                                                                                                                                                                       |
+
+Not changed, as instructed: `/`, the parent logo, the favicon, `FINAL_ROUTES` (still `false`), the interior pages, the domain and hosting, and Git history.
+
+## Tablet review (768, 1024, 1279 px)
+
+Checked navigation, typography, image cropping and spacing. Navigation is the mobile header up to 1023 px and the desktop header with dropdowns from 1024 px; nothing wraps or overlaps at 1024 or 1279. Headline sizes scale smoothly and stay at or below the Figma sizes. No horizontal overflow at any width.
+
+Flagged for design refinement (none blocks this batch):
+
+1. At 768–1279 px the hero art is a short banner (the desktop composition at 1440 × 574 scaled down), so the portrait is smaller than on mobile. A taller crop for tablet would help.
+2. At 768 px the About portrait spans the full width (about 700 × 470) and dominates the section.
+3. At 768 px the Our Work list is two columns with nine items, which leaves an empty cell beside item nine.
+4. At 1024 px the Our Work description sits bottom-aligned beside a very large headline; the headline could step down one size.
+5. The phone and email links inside the Services paragraph are inline text, below the 44 px touch-target guideline on mobile (they meet the WCAG 2.2 inline-link exception).
+
+## Evidence (round 2)
+
+| Check                                             | Result                                                                                                                                                                                                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run validate` (adds `check:withdrawn`)       | Run before the commit; see the CI result in the review message                                                                                                                                                                                               |
+| Widths 320, 375, 390, 768, 1024, 1279, 1440, 1920 | No horizontal overflow; all 11 images load and none is distorted (rendered aspect within 1 % of natural, or an explicit cover/contain crop) at every width                                                                                                   |
+| Keyboard                                          | Skip link is the first Tab stop; header links, dropdown triggers and actions follow in order; focus outline 3 px; dropdown open, Escape, focus restore, outside click; closed panels not focusable                                                           |
+| Mobile menu                                       | Opens as a modal dialog, focus trapped across 16 Tab presses, Escape closes, focus returns to Menu, scroll lock removed, closes after navigation, all targets at least 48 px                                                                                 |
+| Reduced motion                                    | Hero entrance removed, every reveal block fully visible and untransformed from the start, no smooth scrolling. With motion allowed, blocks start at 0.7 opacity and settle to 1 on entering the viewport. With JavaScript disabled, content is fully visible |
+| Icons                                             | 23 SVGs on the page, all from the shared stroke set (arrow up-right, arrow right, chevron, close, Instagram, TikTok), `aria-hidden`, `currentColor`; no emoji or text arrow glyphs in page text                                                              |
+| Names and spelling                                | Company name always ends in "Entertainments"; owner email kept exactly as `Itstrueentertaiment@gmail.com`                                                                                                                                                    |
+| Withdrawn photographs                             | Not referenced by the homepage, its components, styles or build output; the check guards future imports                                                                                                                                                      |
+
+Still to test, outside this environment: real iOS and Android devices (menu dialog, safe areas, scroll lock), Safari and Firefox (dialog, `:focus-visible`, `object-fit`, `100cqw` hero scaling), and a screen-reader pass (VoiceOver, NVDA, TalkBack) of the dropdowns, mobile menu and link text.
+
+## Awaiting Julian's confirmation (factual and operational)
+
+Asset rights are approved; these are separate gates. Shown on the page as owner-supplied and not verified:
+
+| Item                                                                                                                                                                      | Where it appears                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| TRAP TAP TWINS: "Planned mid-July 2027", "Venue to be announced", auditions "To be announced", youth and young adults up to age 21, the description, the "Planned" status | Trap Tap Twins section               |
+| Baltimore business address (23 E North Ave, Baltimore, MD 21202) and whether to show it publicly                                                                          | Footer                               |
+| Booking phone numbers (443-977-2750, 443-801-7422) and email routing (`Itstrueentertaiment@gmail.com`, spelling kept exactly)                                             | Services, footer                     |
+| Social handles and streaming destinations (Instagram, TikTok, YouTube, Apple Music, Spotify)                                                                              | Moneytakers, TwinWay, Follow, footer |
+| "New York roots and a Baltimore foundation"                                                                                                                               | About                                |
+| Any event dates, venues, appearances or affiliations                                                                                                                      | None are shown; none were invented   |
+
+No events, podcast episodes, releases, credits, pricing, inventory or checkout are shown or implied. The quote action opens an email only.
+
+## Outstanding items
+
+- **Design:** supply a dedicated right-arrow icon (or approve the turned arrow); the `raised` token; the tablet refinements above; a decision on the withdrawn photograph in the Events & Press frames; the final logo exports and, separately, the favicon.
+- **Technical:** none blocking. Real-device and cross-browser testing as listed above.
+- **Asset export:** final clean parent-logo exports (wide, square, stacked, compact) from the Figma workstream.
