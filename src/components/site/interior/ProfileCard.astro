@@ -1,0 +1,28 @@
+---
+// Profile / TWIN CHINO and TWIN CASSO (Figma 344:122, 344:127; mobile 533:1026).
+// One portrait, the brother's stage name and his legal name with a shared role line.
+import Img from '../Img.astro';
+
+interface Props {
+  name: string;
+  line: string;
+  image: string;
+  alt: string;
+  index?: number;
+}
+const { name, line, image, alt, index = 0 } = Astro.props;
+---
+
+<li class="profile reveal" style={`--i:${index}`}>
+  <Img
+    class="profile__img"
+    name={image}
+    widths={[480, 640, 1080]}
+    width={1080}
+    height={1616}
+    sizes="(min-width: 1024px) 620px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+    alt={alt}
+  />
+  <h3 class="display profile__name">{name}</h3>
+  <p class="profile__line">{line}</p>
+</li>

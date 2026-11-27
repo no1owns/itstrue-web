@@ -1,0 +1,38 @@
+---
+// Brotherhood portrait hero (Figma 502:952 desktop, 533:1013 mobile, 566:1903
+// tablet). From 1280 px the 1440 composition is reproduced in container units;
+// below that the copy and portrait sit side by side (tablet) or stack (phone).
+import Img from '../Img.astro';
+import Button from '../Button.astro';
+import { nav } from '../../../data/site';
+---
+
+<section class="pghero" aria-labelledby="about-h1">
+  <div class="pghero__stage">
+    <div class="pghero__copy">
+      <p class="eyebrow pghero__eyebrow">About / The twins</p>
+      <h1 class="display pghero__title" id="about-h1">
+        <span>Twin way.</span>
+        <span>No other way.</span>
+      </h1>
+      <p class="pghero__lede">
+        Twin Chino and Twin Casso are the identical twin brothers behind It’s True Entertainments. New York roots. A
+        Baltimore foundation. One shared creative journey.
+      </p>
+      <Button class="pghero__btn" href={nav.book.href} block>
+        Book the twins
+      </Button>
+    </div>
+    <Img
+      class="pghero__img"
+      name="about-hero"
+      widths={[640, 960, 1280, 1616]}
+      width={1616}
+      height={1080}
+      sizes="(min-width: 1280px) 72.8vw, (min-width: 768px) 52vw, calc(100vw - 40px)"
+      alt="Twin Chino and Twin Casso in black clothing against a dark curtain, looking toward each other"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</section>

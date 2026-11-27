@@ -1,0 +1,20 @@
+---
+// ITE / Web / Section / Editorial Intro (Figma 319:87, About 533:1020).
+interface Props {
+  eyebrow: string;
+  heading: string;
+  text: string;
+  id: string;
+}
+const { eyebrow, heading, text, id } = Astro.props;
+---
+
+<section class="sec intro" aria-labelledby={id}>
+  <div class="wrap intro__inner reveal">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="display intro__title" id={id}>
+      {heading}
+    </h2>
+    <p class="intro__text">{text}</p>
+  </div>
+</section>

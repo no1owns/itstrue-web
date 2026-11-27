@@ -1,56 +1,61 @@
 ---
-import { asset, url } from '../lib/paths';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
-import Section from '../components/content/Section.astro';
-import TempLabel from '../components/content/TempLabel.astro';
-import EmptyState from '../components/layout/EmptyState.astro';
-import { site } from '../lib/site';
-import { getVisible } from '../lib/content';
-
-const talent = await getVisible('talent');
+// About the Twins (Figma 344:98 desktop, 533:1005 mobile, 566:1903 tablet hero).
+// Built from the shared interior components; replaces the earlier placeholder.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AboutHero from '../components/site/interior/AboutHero.astro';
+import EditorialIntro from '../components/site/interior/EditorialIntro.astro';
+import ProfileCard from '../components/site/interior/ProfileCard.astro';
+import CtaBand from '../components/site/interior/CtaBand.astro';
+import { brand } from '../data/home';
 ---
 
-<BaseLayout title="About">
-  <PageHeader title={`About ${site.name}`} intro={site.description}>
-    <p>
-      <a href={url('/contact/')}>Contact us</a>
-    </p>
-  </PageHeader>
-
-  <Section id="team" title="The team">
-    {talent.length ? (
-      <ul class="grid">
-        {talent.map((t) => (
-          <li class="person">
-            {t.data.photo && <img src={asset(t.data.photo.src)} alt={t.data.photo.alt} loading="lazy" />}
-            {t.data.placeholder && <TempLabel />}
-            <h3>{t.data.name}</h3>
-            {t.data.role && <p class="muted">{t.data.role}</p>}
-            {t.data.shortBio && <p>{t.data.shortBio}</p>}
-          </li>
-        ))}
+<SiteLayout
+  title={`About the Twins | ${brand.name}`}
+  description="Twin Chino and Twin Casso are the identical twin brothers behind It’s True Entertainments: New York roots, a Baltimore foundation and one shared creative journey."
+>
+  <AboutHero />
+  <EditorialIntro
+    id="story-h"
+    eyebrow="Our story"
+    heading="One shared creative journey."
+    text="Their work spans recording, screen performance, fashion, tap, hip-hop dance, production and conversation. Through It’s True Entertainments, they bring these disciplines together."
+  />
+  <section class="sec portraits" aria-labelledby="portraits-h">
+    <div class="wrap">
+      <p class="eyebrow">Two distinct personalities</p>
+      <h2 class="vh" id="portraits-h">
+        Twin Chino and Twin Casso
+      </h2>
+      <ul class="profiles">
+        <ProfileCard
+          index={0}
+          name="Twin Chino"
+          line="Julius Dorsey / Artist, performer and creative entrepreneur."
+          image="twin-chino"
+          alt="Portrait of Twin Chino, with long locs, in a black zip-shoulder top against a dark curtain"
+        />
+        <ProfileCard
+          index={1}
+          name="Twin Casso"
+          line="Julian Dorsey / Artist, performer and creative entrepreneur."
+          image="twin-casso"
+          alt="Portrait of Twin Casso, smiling, with long locs, in a black turtleneck with a shoulder bag"
+        />
       </ul>
-    ) : (
-      <EmptyState message="Team profiles will be added once approved." />
-    )}
-  </Section>
-</BaseLayout>
-
-<style>
-  .person {
-    display: grid;
-    gap: var(--space-1);
-    justify-items: start;
-    align-content: start;
-  }
-  .person img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    margin-bottom: var(--space-2);
-    border-radius: var(--radius);
-  }
-  .person h3 {
-    margin: 0;
-  }
-</style>
+    </div>
+  </section>
+  <CtaBand
+    id="cta-h"
+    variant="film"
+    page="about"
+    lines={['Bring the', 'Twin way.']}
+    lede="For performances, casting, modeling, hosting, production and brand partnerships."
+    photo={{
+      name: 'cta-photo-duo',
+      widths: [640, 960, 1280],
+      width: 1280,
+      height: 855,
+      alt: 'Twin Chino and Twin Casso side by side in black clothing against a dark curtain',
+    }}
+  />
+</SiteLayout>
