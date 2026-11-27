@@ -1,0 +1,58 @@
+---
+// Music / Cinematic hero (Figma 350:390 desktop, 533:1087 mobile, 566:1918
+// tablet). From 1280 px: full-bleed image under a left-to-right shade, the
+// copy at the left and the supplied Moneytakers mark at the right. Below that
+// the image and mark sit in a framed panel beside (tablet) or under (phone)
+// the copy.
+import Img from '../Img.astro';
+import Button from '../Button.astro';
+---
+
+<section class="mhero" aria-labelledby="mt-h1">
+  <div class="mhero__stage">
+    <div class="mhero__art" aria-hidden="true">
+      <Img
+        class="mhero__bg"
+        name="mt-hero"
+        widths={[960, 1672]}
+        width={1672}
+        height={941}
+        sizes="(min-width: 1280px) 116vw, (min-width: 768px) 47vw, calc(100vw - 40px)"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Img
+        class="mhero__dodge"
+        name="mt-print"
+        widths={[960]}
+        width={960}
+        height={960}
+        sizes="100vw"
+        alt=""
+        loading="lazy"
+      />
+      <span class="mhero__shade"></span>
+    </div>
+    <div class="mhero__copy">
+      <p class="eyebrow mhero__eyebrow">Moneytakers / Music</p>
+      <h1 class="display mhero__title" id="mt-h1">
+        Moneytakers
+      </h1>
+      <p class="mhero__lede">Explore the catalog, music videos and the next chapter.</p>
+      <Button class="mhero__btn" href="#catalog" block>
+        Explore the catalog
+      </Button>
+    </div>
+    <Img
+      class="mhero__mark"
+      name="moneytakers-mark"
+      widths={[480, 960]}
+      width={960}
+      height={1200}
+      sizes="200px"
+      alt="Moneytakers logo"
+      loading="eager"
+    />
+  </div>
+</section>

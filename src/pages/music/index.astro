@@ -1,37 +1,125 @@
 ---
-import { url } from '../../lib/paths';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/layout/PageHeader.astro';
-import EmptyState from '../../components/layout/EmptyState.astro';
-import ReleaseCard from '../../components/cards/ReleaseCard.astro';
-import { getEntry } from 'astro:content';
-import { getReleases } from '../../lib/content';
-
-const division = await getEntry('divisions', 'music');
-const releases = await getReleases();
+// Moneytakers / Music (Figma 350:382 desktop, 533:1080 mobile, 566:1918 tablet hero).
+// Catalog entries link to the official Apple Music pages; nothing is embedded
+// and nothing plays automatically.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CinematicHero from '../../components/site/interior/CinematicHero.astro';
+import ReleaseCard from '../../components/site/interior/ReleaseCard.astro';
+import VideoCard from '../../components/site/interior/VideoCard.astro';
+import ExclusiveTracks from '../../components/site/interior/ExclusiveTracks.astro';
+import CtaBand from '../../components/site/interior/CtaBand.astro';
+import Img from '../../components/site/Img.astro';
+import Button from '../../components/site/Button.astro';
+import Icon from '../../components/site/Icon.astro';
+import { releases, listenOn, videos, videosPage } from '../../data/interior';
+import { channels } from '../../data/home';
+import { url, asset } from '../../lib/paths';
 ---
 
-<BaseLayout title={division?.data.name ?? 'Music'} description={division?.data.description}>
-  <PageHeader title={division?.data.name ?? 'Music'} intro={division?.data.tagline} />
-
-  <section class="section wrap" aria-labelledby="releases-heading">
-    <h2 id="releases-heading">Releases</h2>
-    {releases.length ? (
-      <ul class="grid">
-        {releases.map((r) => (
+<SiteLayout
+  title="Moneytakers | It’s True Entertainments"
+  description="Moneytakers is the music duo of Twin Chino and Twin Casso. Explore the catalog, music videos and the next chapter."
+>
+  <CinematicHero />
+  <div class="flow" style={`--tile:url(${asset('/images/site/mt-print-960.webp')})`}>
+    <section class="wrap artists" aria-labelledby="artists-h">
+      <div class="artists__copy reveal">
+        <p class="eyebrow">The artists</p>
+        <h2 class="display artists__title" id="artists-h">
+          <span>Two brothers.</span>
+          <span>One sound.</span>
+        </h2>
+        <p class="artists__text">
+          Moneytakers is the music duo of Twin Chino and Twin Casso. With New York roots and a Baltimore foundation, the
+          brothers bring their shared creative journey to music, performance and production.
+        </p>
+        <ul class="tlinks">
           <li>
-            <ReleaseCard release={r} />
+            <a class="tlink" href={url('/about/')}>
+              Meet the twins <Icon name="arrow-up-right" size={12} />
+            </a>
           </li>
+          <li>
+            <a class="tlink" href={channels.moneytakers.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram <Icon name="arrow-up-right" size={12} />
+              <span class="vh"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="tlink" href={channels.moneytakers.tiktok} target="_blank" rel="noopener noreferrer">
+              TikTok <Icon name="arrow-up-right" size={12} />
+              <span class="vh"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="artists__photo reveal">
+        <Img
+          name="mt-artists"
+          widths={[640, 960, 1280]}
+          width={1280}
+          height={855}
+          sizes="(min-width: 1280px) 584px, (min-width: 768px) 46vw, calc(100vw - 40px)"
+          alt="Black and white portrait of Twin Chino and Twin Casso, looking toward each other"
+        />
+      </div>
+    </section>
+
+    <section class="wrap catalog" id="catalog" aria-labelledby="catalog-h">
+      <p class="eyebrow">Existing catalog</p>
+      <h2 class="display catalog__title reveal" id="catalog-h">
+        The music. The story.
+      </h2>
+      <ul class="catalog__grid">
+        {releases.map((r, i) => (
+          <ReleaseCard release={r} index={i} />
         ))}
       </ul>
-    ) : (
-      <EmptyState message="No releases published yet." />
-    )}
-  </section>
+      <a class="tlink catalog__all" href={channels.moneytakers.appleMusic} target="_blank" rel="noopener noreferrer">
+        Explore full discography <Icon name="arrow-up-right" size={12} />
+        <span class="vh"> on Apple Music (opens in a new tab)</span>
+      </a>
+      <div class="listen">
+        <p class="eyebrow listen__label" id="listen-h">
+          Listen on
+        </p>
+        <ul class="listen__list" aria-labelledby="listen-h">
+          {listenOn.map((p) => (
+            <li>
+              <Button href={p.href} external block>
+                {p.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-  <section class="section wrap" aria-label="Production">
-    <a class="button button--ghost" href={url('/book/?type=music-production')}>
-      Music production inquiries
-    </a>
-  </section>
-</BaseLayout>
+    <div class="wrap">
+      <ExclusiveTracks />
+    </div>
+
+    <section class="wrap videos" aria-labelledby="videos-h">
+      <p class="eyebrow">Music videos</p>
+      <h2 class="display videos__title reveal" id="videos-h">
+        Watch the visuals.
+      </h2>
+      <ul class="videos__grid">
+        {videos.map((v, i) => (
+          <VideoCard href={videosPage} poster={v.poster} title={v.title} label={v.label} alt={v.alt} index={i} />
+        ))}
+      </ul>
+      <a class="tlink" href={videosPage} target="_blank" rel="noopener noreferrer">
+        Watch more on YouTube <Icon name="arrow-up-right" size={12} />
+        <span class="vh"> (opens in a new tab)</span>
+      </a>
+    </section>
+  </div>
+  <CtaBand
+    id="cta-h"
+    variant="print"
+    page="music"
+    lines={['Bring the Twin Way.']}
+    lede="Performances, creative projects and brand partnerships."
+  />
+</SiteLayout>

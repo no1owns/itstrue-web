@@ -1,0 +1,31 @@
+---
+// Release / <title> (Figma 358:3710 and siblings, mobile gallery item 537:1459):
+// cover artwork, title, year and the official Apple Music page for that release.
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import type { Release } from '../../../data/interior';
+
+interface Props {
+  release: Release;
+  index?: number;
+}
+const { release, index = 0 } = Astro.props;
+---
+
+<li class="release reveal" style={`--i:${index % 3}`}>
+  <Img
+    class="release__cover"
+    name={release.cover}
+    widths={[340, 632]}
+    width={632}
+    height={632}
+    sizes="(min-width: 1024px) 424px, (min-width: 768px) 30vw, 169px"
+    alt={`${release.title} cover artwork`}
+  />
+  <h3 class="release__title">{release.title}</h3>
+  <p class="release__year">{release.year}</p>
+  <a class="release__link" href={release.appleMusic} target="_blank" rel="noopener noreferrer">
+    Apple Music <Icon name="arrow-up-right" size={12} />
+    <span class="vh">: {release.title} (opens in a new tab)</span>
+  </a>
+</li>

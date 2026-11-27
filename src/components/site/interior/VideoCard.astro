@@ -1,0 +1,45 @@
+---
+// Video feature (Figma 511:1429 / 511:1432; mobile 533:1148). The poster is the
+// supplied still; there is no embedded player and no autoplay. Until verified
+// per-video links exist, the card opens the official YouTube videos page.
+import Img from '../Img.astro';
+import PlayBadge from './PlayBadge.astro';
+
+interface Props {
+  href: string;
+  poster: { name: string; widths: number[]; width: number; height: number };
+  title: string[];
+  label: string;
+  alt: string;
+  index?: number;
+}
+const { href, poster, title, label, alt, index = 0 } = Astro.props;
+---
+
+<li class="vid reveal" style={`--i:${index}`}>
+  <a class="vid__link" href={href} target="_blank" rel="noopener noreferrer">
+    <span class="vid__frame">
+      <Img
+        class="vid__poster"
+        name={poster.name}
+        widths={poster.widths}
+        width={poster.width}
+        height={poster.height}
+        sizes="(min-width: 1024px) 644px, (min-width: 768px) 46vw, calc(100vw - 40px)"
+        alt={alt}
+      />
+      <span class="vid__shade"></span>
+      <PlayBadge class="vid__play" size={64} />
+    </span>
+    <span class="vid__over">
+      <span class="vid__eyebrow">Moneytakers / Music video</span>
+      <span class="vid__title">
+        {title.map((t) => (
+          <span>{t}</span>
+        ))}
+      </span>
+    </span>
+    <span class="vid__label">{label}</span>
+    <span class="vh">: watch on YouTube (opens in a new tab)</span>
+  </a>
+</li>
