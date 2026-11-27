@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// Checks the interior pages (About, Our Work, Moneytakers) and the navigation
+// that leads to them in the built site (dist/), in Chromium:
+//  - every nav, menu and footer link resolves: the three implemented pages at
+//    their routes, everything else to an existing section of the homepage preview
+//  - one h1 per page, no empty alt on content images, no autoplay, no embeds
+//  - no horizontal overflow from 320 to 1920 px, no console errors
+//  - header dropdown opens by keyboard on an interior page; mobile menu opens
+//    and Escape closes it
+// Run after `npm run build`, with the same BASE_PATH the build used.
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const dist = path.resolve('dist');
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const types = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+};
+const server = createServer(async (req, res) => {
+  const fullPath = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (base && !fullPath.startsWith(base)) return res.writeHead(404).end();
+  const urlPath = fullPath.slice(base.length) || '/';
+  for (const candidate of [urlPath, path.join(urlPath, 'index.html')]) {
+    const file = path.join(dist, candidate);
+    try {
+      if (file.startsWith(dist) && (await stat(file)).isFile()) {
+        res.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' });
+        return res.end(await readFile(file));
+      }
+    } catch {
+      // next candidate
+    }
+  }
+  res.writeHead(404).end();
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+
+const live = { about: `${base}/about/`, work: `${base}/entertainment/`, music: `${base}/music/` };
+const preview = `${base}/home-preview/`;
+const pages = [live.about, live.work, live.music];
+const problems = [];
+const fail = (msg) => problems.push(msg);
+
+const browser = await chromium.launch(
+  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined,
+);
+
+// ids on the homepage preview, for the interim links
+const homeCtx = await browser.newContext();
+const homePage = await homeCtx.newPage();
+await homePage.goto(origin + preview);
+const homeIds = new Set(await homePage.$$eval('[id]', (els) => els.map((e) => e.id)));
+await homeCtx.close();
+
+const widths = [320, 375, 390, 768, 1024, 1279, 1280, 1440, 1920];
+for (const width of widths) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  for (const route of [...pages, preview]) {
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.route(
+      (u) => u.origin !== origin,
+      (r) => r.abort(),
+    );
+    await page.goto(origin + route);
+    const tag = `${route} @${width}`;
+    if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth))
+      fail(`${tag}: page scrolls horizontally`);
+    if (errors.length) fail(`${tag}: console errors: ${errors.join(' | ')}`);
+
+    if (width === 1440 || width === 390) {
+      // links: header, mobile menu (hidden but present), footer, page content
+      const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
+      for (const href of hrefs) {
+        if (/^(https:|mailto:|tel:)/.test(href)) continue;
+        if (
+          /\/(acting|dance|modeling|shop|book|contact|epk|events|podcasts)\//.test(href) ||
+          /music\/releases/.test(href)
+        )
+          fail(`${tag}: link to an unfinished or legacy page: ${href}`);
+        if (href.startsWith('#')) {
+          if (!(await page.$(href))) fail(`${tag}: in-page anchor ${href} has no target`);
+        } else if (href.startsWith(preview + '#')) {
+          if (!homeIds.has(href.slice(preview.length + 1)))
+            fail(`${tag}: ${href} has no target on the homepage preview`);
+        }
+      }
+      if (route !== preview) {
+        for (const key of ['about', 'work', 'music']) {
+          const n = await page.$$eval(`a[href="${live[key]}"]`, (as) => as.length);
+          if (!n && key !== (route === live.about ? 'about' : route === live.work ? 'work' : 'music') && n === 0)
+            fail(`${tag}: no link to ${live[key]}`);
+        }
+      }
+    }
+    if (route !== preview && (width === 1440 || width === 390)) {
+      const h1 = await page.$$eval('h1', (hs) => hs.length);
+      if (h1 !== 1) fail(`${tag}: ${h1} h1 elements`);
+      const noAlt = await page.$$eval('img:not([alt])', (is) => is.length);
+      if (noAlt) fail(`${tag}: ${noAlt} images without alt`);
+      const media = await page.$$eval('iframe, video, audio[autoplay], [autoplay]', (e) => e.length);
+      if (media) fail(`${tag}: embeds or autoplay media`);
+      const audioPreload = await page.$$eval('audio:not([preload="none"])', (e) => e.length);
+      if (audioPreload) fail(`${tag}: audio without preload="none"`);
+      const extNoRel = await page.$$eval('a[target="_blank"]:not([rel~="noopener"])', (e) => e.length);
+      if (extNoRel) fail(`${tag}: ${extNoRel} new-tab links without rel="noopener"`);
+    }
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// interaction on an interior page: desktop dropdown by keyboard, mobile menu
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(origin + live.music);
+  const trigger = page.locator('[data-dd]').first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  if ((await trigger.getAttribute('aria-expanded')) !== 'true')
+    fail('music: Our Work dropdown does not open with Enter');
+  const first = await page.locator('#dd-work a').first().getAttribute('href');
+  if (first !== live.work) fail(`music: first Our Work item is ${first}, expected ${live.work}`);
+  await page.keyboard.press('Escape');
+  if ((await trigger.getAttribute('aria-expanded')) !== 'false') fail('music: Escape does not close the dropdown');
+  await ctx.close();
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mp = await mctx.newPage();
+  await mp.goto(origin + live.about);
+  await mp.locator('[data-menu-open]').click();
+  if (!(await mp.locator('#site-menu').evaluate((d) => d.open))) fail('about: mobile menu does not open');
+  const labels = await mp.$$eval('#site-menu .menu__list a', (as) =>
+    Object.fromEntries(as.map((a) => [a.textContent.trim(), a.getAttribute('href')])),
+  );
+  if (labels['About'] !== live.about || labels['Our Work'] !== live.work || labels['Moneytakers'] !== live.music)
+    fail(`about: mobile menu routes are wrong: ${JSON.stringify(labels)}`);
+  await mp.keyboard.press('Escape');
+  if (await mp.locator('#site-menu').evaluate((d) => d.open)) fail('about: Escape does not close the mobile menu');
+  await mctx.close();
+}
+
+await browser.close();
+server.close();
+if (problems.length) {
+  console.error(`Interior page problems (${problems.length}):\n  ${problems.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`Interior pages OK (${pages.length} pages × ${widths.length} widths, navigation and interaction).`);

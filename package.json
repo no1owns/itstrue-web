@@ -21,7 +21,8 @@
     "check:favicons": "node scripts/check-favicons.mjs",
     "inventory": "node scripts/asset-inventory.mjs",
     "inventory:check": "node scripts/asset-inventory.mjs --check",
-    "validate": "npm run lint && npm run format:check && npm run check && npm run inventory:check && npm run build && npm run check:links && npm run check:withdrawn && npm run check:favicons && npm run check:a11y"
+    "validate": "npm run lint && npm run format:check && npm run check && npm run inventory:check && npm run build && npm run check:links && npm run check:withdrawn && npm run check:favicons && npm run check:interior && npm run check:a11y",
+    "check:interior": "node scripts/check-interior.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
