@@ -1,0 +1,42 @@
+---
+// 06 / It's True clothing, Spend Dat Bread (Figma 508:3890, 526:624).
+// Concept imagery only: the collection is in development.
+import Img from '../Img.astro';
+---
+
+<section class="sec" id="fashion" aria-labelledby="fashion-h">
+  <div class="wrap fashion reveal">
+    <div class="fashion__head">
+      <p class="eyebrow">It’s True / Clothing</p>
+      <h2 class="display" id="fashion-h">
+        Spend Dat
+        <br class="br-lg" /> Bread
+      </h2>
+      <p class="lede">Discover the developing clothing collection and the creative identity behind the brand.</p>
+    </div>
+    <div class="fashion__imgs">
+      <div class="fashion__img fashion__img--a">
+        <Img
+          name="fashion-styling"
+          widths={[640, 960, 1280]}
+          width={1280}
+          height={853}
+          sizes="(min-width: 1024px) 592px, calc(100vw - 40px)"
+          alt="Concept image of two men walking in front of a stone building, one in a denim jacket, one in brown"
+        />
+      </div>
+      <div class="fashion__img fashion__img--b">
+        <Img
+          name="fashion-joggers"
+          widths={[640, 960, 1280]}
+          width={1280}
+          height={853}
+          sizes="(min-width: 1024px) 510px, calc(100vw - 40px)"
+          alt="Concept image of three joggers in black, oatmeal and burgundy"
+        />
+      </div>
+    </div>
+    <p class="fashion__tag">Collection in development</p>
+    <p class="fashion__note">Concept imagery. Collection in development.</p>
+  </div>
+</section>

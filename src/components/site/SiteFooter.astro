@@ -1,0 +1,64 @@
+---
+// Footer, Figma 508:3681 (desktop) and 513:1489 (mobile).
+import Icon from './Icon.astro';
+import { footerExplore, footerBrands } from '../../data/site';
+import { brand, channels } from '../../data/home';
+import { asset } from '../../lib/paths';
+
+const logo = asset('/images/site/logo-wide-640.webp');
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="f-top">
+      <div class="f-brand">
+        <span class="f-logo">
+          <img src={logo} width="640" height="204" alt="It’s True Entertainments" loading="lazy" />
+        </span>
+        <p>The creative home of Twin Chino and Twin Casso. Music, acting, fashion modeling, tap, dance and media.</p>
+        <div class="f-social">
+          <a href={channels.twins.instagram.url} target="_blank" rel="noopener noreferrer">
+            <Icon name="instagram" />
+            <span class="vh">The Twins on Instagram (opens in a new tab)</span>
+          </a>
+          <a href={channels.twins.tiktok.url} target="_blank" rel="noopener noreferrer">
+            <Icon name="tiktok" />
+            <span class="vh">The Twins on TikTok (opens in a new tab)</span>
+          </a>
+          <a class="f-all" href="#follow">
+            All channels
+          </a>
+        </div>
+      </div>
+
+      <div class="f-cols">
+        <nav class="f-col" aria-labelledby="f-explore">
+          <h2 id="f-explore">Explore</h2>
+          {footerExplore.map((l) => (
+            <a href={l.href}>{l.label}</a>
+          ))}
+        </nav>
+        <nav class="f-col" aria-labelledby="f-brands">
+          <h2 id="f-brands">Brands</h2>
+          {footerBrands.map((l) => (
+            <a href={l.href}>{l.label}</a>
+          ))}
+        </nav>
+        <div class="f-col">
+          <h2>Book</h2>
+          {brand.phones.map((p) => (
+            <a href={p.href}>{p.label}</a>
+          ))}
+          <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          <span>{brand.address}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-rule"></div>
+    <div class="f-legal">
+      <p>© It’s True Entertainments</p>
+      <p>Twin way, no other way.</p>
+    </div>
+  </div>
+</footer>

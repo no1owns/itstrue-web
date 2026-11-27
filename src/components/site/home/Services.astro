@@ -1,0 +1,53 @@
+---
+// 08 / Services & booking (Figma 508:3926, 526:654). Every request is a quote
+// request; there is no form backend yet, so the action opens an email.
+import Button from '../Button.astro';
+import { brand } from '../../../data/home';
+
+const paths = [
+  { title: 'Perform & appear', text: 'Music and tap performance, hosting and on-air appearances, media interviews.' },
+  { title: 'Screen & style', text: 'Acting and casting, modeling and runway, brand partnerships.' },
+  {
+    title: 'Create & develop',
+    text: 'Production and engineering, artist development and management inquiries.',
+  },
+];
+const mailto = `mailto:${brand.email}?subject=${encodeURIComponent('Quote request')}`;
+---
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap svc">
+    <div class="svc__head reveal">
+      <div>
+        <p class="eyebrow">Services &amp; booking</p>
+        <h2 class="display" id="svc-h">
+          Bring the twin way
+          <br class="br-lg" /> to your next project
+        </h2>
+      </div>
+      <p class="lede">
+        Tell us what you have in mind and we will reply with a quote. Every request is a quote request; rates are not
+        published.
+      </p>
+    </div>
+    <ul class="paths">
+      {paths.map((p, i) => (
+        <li class="path reveal" style={`--i:${i}`}>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="svc__rule"></div>
+    <div class="svc__quote">
+      <Button href={mailto} block>
+        Request a quote
+      </Button>
+      <p>
+        Or call <a href={brand.phones[0].href}>{brand.phones[0].label}</a> or{' '}
+        <a href={brand.phones[1].href}>{brand.phones[1].label}</a>, or email{' '}
+        <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+      </p>
+    </div>
+  </div>
+</section>

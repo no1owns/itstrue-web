@@ -1,0 +1,79 @@
+---
+// 04 / Moneytakers, stream the catalog (Figma 508:3833, 526:575).
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { channels } from '../../../data/home';
+
+const c = channels.moneytakers;
+const platforms = [
+  { label: 'Apple Music', href: c.appleMusic },
+  { label: 'Spotify', href: c.spotify },
+  { label: 'YouTube', href: c.youtube },
+];
+const social = [
+  { label: 'Instagram', href: c.instagram },
+  { label: 'TikTok', href: c.tiktok },
+];
+---
+
+<section class="sec" id="music" aria-labelledby="music-h">
+  <div class="wrap music reveal">
+    <div class="music__intro">
+      <div class="sec__head">
+        <p class="eyebrow">Moneytakers</p>
+        <h2 class="display" id="music-h">
+          Stream the
+          <br class="br-lg" /> catalog
+        </h2>
+        <p class="lede">Explore the Moneytakers catalog on your favorite streaming platforms.</p>
+      </div>
+      <ul class="platform-list">
+        {platforms.map((p) => (
+          <li>
+            <a class="platform" href={p.href} target="_blank" rel="noopener noreferrer">
+              <span>{p.label}</span>
+              <Icon name="arrow-up-right" />
+              <span class="vh">(opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="music__socialD">
+        <div class="chans">
+          {social.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+              <Icon name="arrow-up-right" size={16} />
+              <span class="vh">(Moneytakers, opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="music__art">
+      <div class="music__panel">
+        <Img
+          name="moneytakers-mark"
+          widths={[480, 960]}
+          width={960}
+          height={1200}
+          sizes="240px"
+          alt="Moneytakers logo"
+        />
+      </div>
+      <p class="music__cap" aria-hidden="true">
+        Moneytakers
+      </p>
+      <div class="music__social">
+        <div class="chans">
+          {social.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+              <span class="vh">(Moneytakers, opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

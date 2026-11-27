@@ -1,0 +1,73 @@
+---
+// 09 / Follow the Twins (Figma 508:3950, 526:685). Handles are owner-supplied.
+import Icon from '../Icon.astro';
+import { channels } from '../../../data/home';
+
+const tiles = [
+  { icon: 'instagram', name: 'Instagram', ...channels.twins.instagram, sr: 'The Twins on Instagram' },
+  { icon: 'tiktok', name: 'TikTok', ...channels.twins.tiktok, sr: 'The Twins on TikTok' },
+] as const;
+const m = channels.moneytakers;
+const t = channels.twinway;
+const props = [
+  {
+    title: 'Moneytakers',
+    links: [
+      { label: 'Instagram', href: m.instagram },
+      { label: 'TikTok', href: m.tiktok },
+      { label: 'YouTube', href: m.youtube },
+    ],
+  },
+  {
+    title: 'TwinWay Podcast',
+    links: [
+      { label: 'Instagram', href: t.instagram },
+      { label: 'YouTube', href: t.youtube },
+    ],
+  },
+];
+---
+
+<section class="sec sec--surface" id="follow" aria-labelledby="follow-h">
+  <div class="wrap follow">
+    <div class="follow__head reveal">
+      <div>
+        <p class="eyebrow">Stay close</p>
+        <h2 class="display" id="follow-h">
+          Follow the
+          <br class="br-lg" /> twins
+        </h2>
+      </div>
+      <p class="lede">New work, appearances and conversations first appear on the twins’ own channels.</p>
+    </div>
+    <div class="tiles">
+      {tiles.map((tile) => (
+        <a class="tile" href={tile.url} target="_blank" rel="noopener noreferrer">
+          <Icon class="tile__icon" name={tile.icon} size={28} />
+          <span class="tile__text">
+            <span class="tile__name">{tile.name}</span>
+            <span class="tile__handle">{tile.handle}</span>
+          </span>
+          <Icon name="arrow-up-right" size={24} />
+          <span class="vh">{tile.sr} (opens in a new tab)</span>
+        </a>
+      ))}
+    </div>
+    <div class="props">
+      {props.map((p) => (
+        <div class="prop">
+          <h3>{p.title}</h3>
+          <div class="chans">
+            {p.links.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+                <Icon name="arrow-up-right" size={16} />
+                <span class="vh">({p.title}, opens in a new tab)</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

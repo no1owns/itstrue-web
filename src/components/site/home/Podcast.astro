@@ -1,0 +1,50 @@
+---
+// 05 / TwinWay Podcast (Figma 508:3873, 526:617).
+import Img from '../Img.astro';
+import Icon from '../Icon.astro';
+import { channels } from '../../../data/home';
+
+const c = channels.twinway;
+const links = [
+  { label: 'YouTube', href: c.youtube },
+  { label: 'Instagram', href: c.instagram },
+];
+---
+
+<section class="sec sec--surface" id="podcast" aria-labelledby="pod-h">
+  <div class="wrap pod reveal">
+    <div class="pod__art">
+      <Img
+        name="podcast-artwork"
+        widths={[640, 960, 1280]}
+        width={1280}
+        height={649}
+        sizes="(min-width: 1024px) 985px, 150vw"
+        alt="Illustrated artwork of Twin Chino and Twin Casso with microphones beneath a crown"
+      />
+    </div>
+    <div class="pod__copy">
+      <div class="sec__head">
+        <p class="eyebrow">TwinWay Podcast</p>
+        <h2 class="display" id="pod-h">
+          Two brothers.
+          <br class="br-lg" /> Two perspectives.
+          <br class="br-lg" /> One truth.
+        </h2>
+        <p class="lede">
+          TwinWay Podcast brings Twin Chino and Twin Casso together for candid conversations with artists,
+          entrepreneurs, entertainers and community voices.
+        </p>
+      </div>
+      <div class="chans chans--bold">
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}
+            <Icon name="arrow-up-right" size={16} />
+            <span class="vh">(TwinWay Podcast, opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

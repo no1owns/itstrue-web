@@ -1,0 +1,53 @@
+---
+// 03 / Our Work, nine-discipline index (Figma 508:3761, 526:452).
+import { nav } from '../../../data/site';
+
+const [, acting, dance, modeling] = nav.work.items;
+const [music, podcast, fashion] = nav.brands.items;
+const services = nav.book.href;
+const rows = [
+  { title: 'Acting', desc: 'Screen work and casting inquiries.', href: acting.href },
+  { title: 'Modeling', desc: 'Two distinct personalities. One unmistakable presence.', href: modeling.href },
+  { title: 'Dance & Tap', desc: 'Tap and hip-hop performance, choreography and workshops.', href: dance.href },
+  { title: 'Music', desc: 'Explore the Moneytakers catalog.', href: music.href },
+  { title: 'Podcast & Radio', desc: 'TwinWay Podcast. Candid conversations.', href: podcast.href },
+  { title: 'Fashion', desc: 'It’s True. Spend Dat Bread.', href: fashion.href },
+  { title: 'Production & Engineering', desc: 'Production and engineering for artists.', href: services },
+  { title: 'Hosting', desc: 'Hosting and on-air appearances.', href: services },
+  { title: 'Brand Partnerships', desc: 'Ambassador and brand collaborations.', href: services },
+];
+---
+
+<section class="sec sec--surface" id="work" aria-labelledby="work-h">
+  <div class="wrap work">
+    <div class="work__head reveal">
+      <div>
+        <p class="eyebrow">Our work</p>
+        <h2 class="display" id="work-h">
+          Our
+          <br class="br-lg" /> work
+        </h2>
+      </div>
+      <p class="lede">
+        Acting, modeling, dance, music, media, fashion and production under one company. Choose a discipline to explore.
+      </p>
+    </div>
+    <ul class="work__list">
+      {rows.map((r, i) => (
+        <li class="reveal" style={`--i:${i % 3}`}>
+          <a class="row" href={r.href}>
+            <span class="row__inner">
+              <span class="row__no" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="row__body">
+                <h3 class="row__title">{r.title}</h3>
+                <span class="row__desc">{r.desc}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

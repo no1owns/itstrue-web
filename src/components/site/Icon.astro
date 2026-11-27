@@ -1,0 +1,56 @@
+---
+// Stroke icons from the Figma icon set (508:3389 arrow, 558:1562 chevron,
+// 107:119 close, 508:3668 Instagram, 508:3672 TikTok), drawn in currentColor.
+interface Props {
+  name: 'arrow-up-right' | 'chevron' | 'close' | 'instagram' | 'tiktok' | 'menu';
+  size?: number;
+  class?: string;
+}
+const { name, size, class: className } = Astro.props;
+const defaults = { 'arrow-up-right': 32, chevron: 12, close: 48, instagram: 24, tiktok: 24, menu: 24 };
+const s = size ?? defaults[name];
+const box = { 'arrow-up-right': 32, chevron: 12, close: 48, instagram: 24, tiktok: 24, menu: 24 }[name];
+---
+
+<svg
+  class:list={['ico', className]}
+  width={s}
+  height={s}
+  viewBox={`0 0 ${box} ${box}`}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'arrow-up-right' && <path d="M3 29L29 3M28 12L29 3L20 4" stroke-width="1.8" stroke-linecap="square" />}
+  {name === 'chevron' && <path d="M2 4L6 8L10 4" stroke-width="1.4" />}
+  {name === 'close' && <path d="M10 10L38 38M38 10L10 38" stroke-width="4.6" />}
+  {name === 'instagram' && (
+    <>
+      <path
+        d="M8.5 3.5H15.5C18.2614 3.5 20.5 5.73858 20.5 8.5V15.5C20.5 18.2614 18.2614 20.5 15.5 20.5H8.5C5.73858 20.5 3.5 18.2614 3.5 15.5V8.5C3.5 5.73858 5.73858 3.5 8.5 3.5Z"
+        stroke-width="2"
+      />
+      <path
+        d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"
+        stroke-width="2"
+      />
+      <path
+        d="M17.2 7.4C17.5314 7.4 17.8 7.13137 17.8 6.8C17.8 6.46863 17.5314 6.2 17.2 6.2C16.8686 6.2 16.6 6.46863 16.6 6.8C16.6 7.13137 16.8686 7.4 17.2 7.4Z"
+        fill="currentColor"
+        stroke-width="2"
+      />
+    </>
+  )}
+  {name === 'tiktok' && (
+    <>
+      <path
+        d="M14 3.5V14.7C14 15.412 13.7889 16.108 13.3933 16.7001C12.9977 17.2921 12.4355 17.7535 11.7777 18.026C11.1198 18.2984 10.396 18.3697 9.69767 18.2308C8.99934 18.0919 8.35788 17.7491 7.85442 17.2456C7.35095 16.7421 7.00808 16.1007 6.86917 15.4023C6.73027 14.704 6.80156 13.9802 7.07403 13.3223C7.34651 12.6645 7.80793 12.1023 8.39995 11.7067C8.99196 11.3111 9.68799 11.1 10.4 11.1"
+        stroke-width="2"
+      />
+      <path d="M14 3.5C14.4 6.1 16.1 7.7 19 7.9" stroke-width="2" />
+    </>
+  )}
+</svg>

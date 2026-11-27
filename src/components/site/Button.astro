@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  /** Show the → after the label (hero actions). */
+  arrow?: boolean;
+  block?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', arrow = false, block = false, class: className } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`, block && 'btn--block', className]} href={href}>
+  <slot />
+  {arrow && (
+    <span class="btn__arrow" aria-hidden="true">
+      →
+    </span>
+  )}
+</a>

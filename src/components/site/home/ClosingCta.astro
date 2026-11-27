@@ -1,0 +1,23 @@
+---
+// 10 / Booking CTA, atmospheric signature (Figma 508:4003 / 361:562, 526:731).
+import Img from '../Img.astro';
+import Button from '../Button.astro';
+import { nav } from '../../../data/site';
+---
+
+<section class="cta" id="book" aria-labelledby="cta-h">
+  <Img class="cta__bg" name="cta-texture" widths={[640, 960, 1254]} width={1254} height={1254} sizes="100vw" alt="" />
+  <div class="wrap cta__inner">
+    <div class="cta__text reveal">
+      <p class="eyebrow">Book the twins</p>
+      <h2 class="display cta__title" id="cta-h">
+        <span>Twin way,</span>
+        <span>no other way.</span>
+      </h2>
+      <p class="cta__lede">Performances, creative projects and brand partnerships.</p>
+    </div>
+    <Button href={nav.book.href} block>
+      Book the twins
+    </Button>
+  </div>
+</section>

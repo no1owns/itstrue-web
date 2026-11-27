@@ -1,0 +1,77 @@
+---
+// Layout for the new It's True Entertainments site (Figma file
+// bvX57yxJtz0jk28wVliaT5). Separate from ItsTrueLayout so the existing
+// homepage at "/" stays untouched until the new one is approved.
+// Pre-launch: always noindex, nofollow; no canonical, analytics or cookies.
+import '../styles/site/fonts.css';
+import '../styles/site/tokens.css';
+import '../styles/site/base.css';
+import '../styles/site/components.css';
+import '../styles/site/home.css';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { brand } from '../data/home';
+import { url } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Where the logo links to. */
+  home?: string;
+}
+const { title, description, home = url('/home-preview/') } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101011" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <script is:inline>
+      document.documentElement.className = 'js';
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      // Optional editorial entrance (Figma 575:318): content is visible from
+      // the start; this only lets it settle in once, and is skipped entirely
+      // when reduced motion is requested.
+      const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>

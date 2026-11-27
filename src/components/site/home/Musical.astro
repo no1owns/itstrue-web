@@ -1,0 +1,44 @@
+---
+// 07 / Trap Tap Twins musical feature (Figma 508:3902, 526:633).
+// Details are owner-supplied and unverified; see docs/design-handoff/BASELINE.md.
+import Button from '../Button.astro';
+
+const facts = [
+  ['When', 'Planned mid-July 2027'],
+  ['Where', 'Venue to be announced'],
+  ['Auditions', 'To be announced'],
+  ['Who', 'Youth and young adults up to age 21'],
+];
+---
+
+<section class="sec" id="musical" aria-labelledby="musical-h">
+  <div class="wrap">
+    <div class="musical reveal">
+      <p class="eyebrow">The musical · mid-July 2027</p>
+      <h2 class="display" id="musical-h">
+        Trap Tap Twins
+      </h2>
+      <p class="musical__sub">NY to B-More</p>
+      <p class="musical__text">
+        From New York roots to Baltimore dreams, TRAP TAP TWINS: NY to B-More brings a story of brotherhood, ambition
+        and creative expression to the stage. A youth-focused hip-hop musical combining acting, singing, tap and hip-hop
+        dance, featuring young performers up to age 21.
+      </p>
+      <div class="musical__rule"></div>
+      <dl class="facts">
+        {facts.map(([k, v]) => (
+          <div class="fact">
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="musical__action">
+        <Button href="#follow" block>
+          Follow for updates
+        </Button>
+        <span class="musical__status">Planned</span>
+      </div>
+    </div>
+  </div>
+</section>

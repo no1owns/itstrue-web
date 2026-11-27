@@ -1,0 +1,148 @@
+---
+// Header: desktop navigation with click/keyboard dropdowns (Figma 320:112,
+// 558:1571, 558:1576) and the mobile header + full-screen menu (320:119, 324:448).
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { nav, mobileMenu } from '../../data/site';
+import { asset } from '../../lib/paths';
+
+interface Props {
+  /** URL of the page the logo returns to. */
+  home: string;
+}
+const { home } = Astro.props;
+const logo = asset('/images/site/logo-wide-640.webp');
+---
+
+<header class="site-header">
+  <a class="brand" href={home}>
+    <img src={logo} width="640" height="204" alt="It’s True Entertainments, home" />
+  </a>
+
+  <nav class="nav-d" aria-label="Primary">
+    <ul class="nav-d__list">
+      <li>
+        <a class="nav-link" href={nav.about.href}>
+          {nav.about.label}
+        </a>
+      </li>
+      {[
+        { id: 'dd-work', ...nav.work },
+        { id: 'dd-brands', ...nav.brands },
+      ].map((group) => (
+        <li class="has-dd">
+          <button type="button" class="dd-trigger" aria-expanded="false" aria-controls={group.id} data-dd>
+            {group.label}
+            <Icon name="chevron" />
+          </button>
+          <ul class="dd" id={group.id}>
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+      <li>
+        <a class="nav-link" href={nav.events.href}>
+          {nav.events.label}
+        </a>
+      </li>
+      <li>
+        <Button href={nav.book.href}>{nav.book.label}</Button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="nav-m">
+    <a href={nav.book.href}>Book</a>
+    <button type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" data-menu-open>
+      Menu
+    </button>
+  </div>
+</header>
+
+<dialog class="menu" id="site-menu" aria-label="Menu">
+  <div class="menu__top">
+    <a class="brand" href={home}>
+      <img src={logo} width="640" height="204" alt="It’s True Entertainments, home" />
+    </a>
+    <button type="button" class="menu__close" data-menu-close aria-label="Close menu">
+      <Icon name="close" />
+    </button>
+  </div>
+  <nav aria-label="Menu">
+    <ul class="menu__list">
+      {mobileMenu.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <Button href={nav.book.href} block>
+    {nav.book.label}
+  </Button>
+</dialog>
+
+<script>
+  // Desktop dropdowns: click or keyboard opens, Escape closes and restores
+  // focus, focus leaving the group or a click outside closes. Hover is not required.
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dd]'));
+  const panel = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls') ?? '');
+  function setOpen(t: HTMLButtonElement, open: boolean) {
+    t.setAttribute('aria-expanded', String(open));
+    panel(t)?.classList.toggle('is-open', open);
+  }
+  function closeAll(except?: HTMLButtonElement) {
+    triggers.forEach((t) => t !== except && setOpen(t, false));
+  }
+  triggers.forEach((t) => {
+    t.addEventListener('click', () => {
+      const open = t.getAttribute('aria-expanded') !== 'true';
+      closeAll(t);
+      setOpen(t, open);
+    });
+    t.closest('li')?.addEventListener('focusout', (e) => {
+      const next = (e as FocusEvent).relatedTarget as Node | null;
+      if (next && !t.closest('li')?.contains(next)) setOpen(t, false);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (open) {
+      setOpen(open, false);
+      open.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.has-dd')) closeAll();
+  });
+
+  // Mobile menu: native modal dialog (focus trap, Escape, inert page behind),
+  // background scroll locked, closes after navigation, focus returns on close.
+  const menu = document.getElementById('site-menu') as HTMLDialogElement | null;
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (menu && opener) {
+    const root = document.documentElement;
+    opener.addEventListener('click', () => {
+      menu.showModal();
+      opener.setAttribute('aria-expanded', 'true');
+      root.classList.add('menu-open');
+    });
+    menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) menu.close();
+    });
+    menu.addEventListener('close', () => {
+      opener.setAttribute('aria-expanded', 'false');
+      root.classList.remove('menu-open');
+      opener.focus();
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => {
+      if (m.matches && menu.open) menu.close();
+    });
+  }
+</script>

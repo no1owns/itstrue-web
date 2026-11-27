@@ -1,0 +1,62 @@
+---
+// 01 / Selected homepage hero (Figma 508:3735 desktop, 526:430 mobile).
+// Smoke: static texture baked from the Figma "Clouds" shader (tools/hero-smoke).
+import Img from '../Img.astro';
+import Button from '../Button.astro';
+import { nav } from '../../../data/site';
+import { asset } from '../../../lib/paths';
+
+const smokeD = (w: number) => asset(`/images/site/hero-smoke-desktop-${w}.webp`);
+const smokeM = (w: number) => asset(`/images/site/hero-smoke-mobile-${w}.webp`);
+---
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__stage">
+    <div class="hero__art">
+      <picture>
+        <source media="(min-width: 768px)" srcset={`${smokeD(1440)} 1440w, ${smokeD(2880)} 2880w`} sizes="100vw" />
+        <img
+          class="hero__smoke"
+          src={smokeM(780)}
+          srcset={`${smokeM(390)} 390w, ${smokeM(780)} 780w`}
+          sizes="100vw"
+          width="390"
+          height="327"
+          alt=""
+          decoding="async"
+        />
+      </picture>
+      <div class="hero__portrait">
+        <Img
+          name="hero-portrait"
+          widths={[640, 960, 1264]}
+          width={1264}
+          height={848}
+          sizes="(min-width: 768px) min(81vw, 1164px), 185vw"
+          alt="Twin Chino and Twin Casso in a black-and-white studio portrait"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero__band"></div>
+    </div>
+    <div class="hero__copy">
+      <h1 class="display hero__title" id="hero-h">
+        <span>Twin way.</span>
+        <span>No other</span>
+        <span>way.</span>
+      </h1>
+      <p class="hero__lede">
+        Acting, modeling, dance, music, hosting, production, podcast and fashion from Twin Chino and Twin Casso.
+      </p>
+      <div class="hero__ctas">
+        <Button href={nav.book.href} arrow>
+          Book the twins
+        </Button>
+        <Button href={nav.work.items[0].href} variant="secondary" arrow>
+          Explore our work
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

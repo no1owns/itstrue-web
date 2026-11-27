@@ -1,0 +1,35 @@
+---
+// Responsive WebP from public/images/site/<name>-<width>.webp (widths never
+// exceed the source). The largest width is the fallback src.
+import { asset } from '../../lib/paths';
+
+interface Props {
+  name: string;
+  widths: number[];
+  /** Natural size of the largest file, for the width/height attributes. */
+  width: number;
+  height: number;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const { name, widths, width, height, alt, sizes, class: className, loading = 'lazy', fetchpriority } = Astro.props;
+const file = (w: number) => asset(`/images/site/${name}-${w}.webp`);
+const largest = Math.max(...widths);
+const srcset = widths.map((w) => `${file(w)} ${w}w`).join(', ');
+---
+
+<img
+  class={className}
+  src={file(largest)}
+  srcset={srcset}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+/>
