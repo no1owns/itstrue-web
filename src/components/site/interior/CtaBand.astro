@@ -1,0 +1,63 @@
+---
+// Closing CTA bands (Figma 521:1499 / 361:576 About, 521:1528 Our Work,
+// 361:569 / 533:1157 Moneytakers). Same copy-and-action structure as the home
+// CTA; the texture and optional photo differ per page.
+//  - "film":  film-burn texture + a photo (About, Our Work)
+//  - "print": printed distress texture, text only (Moneytakers)
+import Img from '../Img.astro';
+import Button from '../Button.astro';
+import { nav } from '../../../data/site';
+
+interface Props {
+  variant: 'film' | 'print';
+  /** Modifier for the page-specific measures: about | work | music */
+  page: 'about' | 'work' | 'music';
+  eyebrow?: string;
+  /** Heading lines, one per line on desktop. */
+  lines: string[];
+  lede: string;
+  photo?: { name: string; widths: number[]; width: number; height: number; alt: string };
+  id: string;
+}
+const { variant, page, eyebrow = 'Book the twins', lines, lede, photo, id } = Astro.props;
+const texture =
+  variant === 'film'
+    ? { name: 'cta-film', widths: [640, 960, 1254], size: 1254 }
+    : { name: 'mt-print', widths: [960], size: 960 };
+---
+
+<section class:list={['band', `band--${variant}`, `band--${page}`]} aria-labelledby={id}>
+  <Img
+    class="band__tex"
+    name={texture.name}
+    widths={texture.widths}
+    width={texture.size}
+    height={texture.size}
+    sizes="100vw"
+    alt=""
+  />
+  <div class="wrap band__grid">
+    <p class="eyebrow band__eyebrow reveal">{eyebrow}</p>
+    <h2 class="display band__title reveal" id={id}>
+      {lines.map((l) => (
+        <span>{l}</span>
+      ))}
+    </h2>
+    {photo && (
+      <div class="band__photo reveal">
+        <Img
+          name={photo.name}
+          widths={photo.widths}
+          width={photo.width}
+          height={photo.height}
+          sizes="(min-width: 1280px) 664px, (min-width: 768px) 46vw, calc(100vw - 40px)"
+          alt={photo.alt}
+        />
+      </div>
+    )}
+    <p class="band__lede reveal">{lede}</p>
+    <Button class="band__btn" href={nav.book.href} block>
+      Book the twins
+    </Button>
+  </div>
+</section>

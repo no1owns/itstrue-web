@@ -1,0 +1,23 @@
+---
+// ITE / Media / Play / Gold outline (Figma 372:..., 72 px grid): a dark disc
+// with a gold ring and an ivory triangle. Decorative; the link around it names
+// the action.
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 64, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['play', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 72 72"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="36" cy="36" r="35" fill="#111112" fill-opacity="0.87" stroke="#E2BA72" stroke-width="1.5"></circle>
+  <path d="M30 23L50 36L30 49V23Z" fill="#F3EDE2"></path>
+</svg>

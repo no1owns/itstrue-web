@@ -7,12 +7,20 @@ interface Props {
   /** Show the arrow icon after the label (hero actions). */
   arrow?: boolean;
   block?: boolean;
+  /** Opens in a new tab (official streaming and social destinations). */
+  external?: boolean;
   class?: string;
 }
-const { href, variant = 'primary', arrow = false, block = false, class: className } = Astro.props;
+const { href, variant = 'primary', arrow = false, block = false, external = false, class: className } = Astro.props;
 ---
 
-<a class:list={['btn', `btn--${variant}`, block && 'btn--block', className]} href={href}>
+<a
+  class:list={['btn', `btn--${variant}`, block && 'btn--block', className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
   <slot />
+  {external && <span class="vh"> (opens in a new tab)</span>}
   {arrow && <Icon class="btn__arrow" name="arrow-right" size={18} />}
 </a>
