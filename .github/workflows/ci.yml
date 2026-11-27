@@ -49,5 +49,8 @@ jobs:
       - name: Withdrawn photographs are not used or published
         run: npm run check:withdrawn
 
+      - name: Favicon set resolves under the base path
+        run: npm run check:favicons
+
       - name: Accessibility (axe, WCAG 2.2 AA)
         run: npm run check:a11y

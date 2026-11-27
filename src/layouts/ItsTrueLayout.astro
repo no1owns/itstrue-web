@@ -9,7 +9,7 @@ import '../styles/itstrue/home.css';
 import Header from '../components/itstrue/Header.astro';
 import Footer from '../components/itstrue/Footer.astro';
 import { brand } from '../data/home';
-import { url } from '../lib/paths';
+import Favicons from '../components/Favicons.astro';
 
 interface Props {
   title: string;
@@ -27,7 +27,7 @@ const { title, description, home = '' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <Favicons />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:site_name" content={brand.name} />

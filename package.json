@@ -18,9 +18,10 @@
     "check:links": "node scripts/check-links.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:withdrawn": "node scripts/check-withdrawn.mjs",
+    "check:favicons": "node scripts/check-favicons.mjs",
     "inventory": "node scripts/asset-inventory.mjs",
     "inventory:check": "node scripts/asset-inventory.mjs --check",
-    "validate": "npm run lint && npm run format:check && npm run check && npm run inventory:check && npm run build && npm run check:links && npm run check:withdrawn && npm run check:a11y"
+    "validate": "npm run lint && npm run format:check && npm run check && npm run inventory:check && npm run build && npm run check:links && npm run check:withdrawn && npm run check:favicons && npm run check:a11y"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
