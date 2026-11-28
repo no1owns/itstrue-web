@@ -1,0 +1,266 @@
+---
+// Booking inquiry form (Figma 606:1759 desktop, 606:1833 mobile).
+//
+// There is no backend. "Send inquiry" checks the required fields, then opens the
+// visitor's own email app with a prefilled message addressed to the booking
+// recipient configured in src/data/booking.ts. Nothing is sent until the
+// visitor presses Send in their email app, and the page never reports an
+// inquiry as sent. A direct-email fallback and a copy button cover visitors
+// without an email app.
+import { bookingRecipient, inquiryTypes } from '../../data/booking';
+
+interface Field {
+  id: string;
+  label: string;
+  placeholder: string;
+  kind?: 'text' | 'email' | 'tel' | 'select' | 'area';
+  autocomplete?: string;
+  required?: boolean;
+}
+// Order follows the refined desktop layout (Figma 606:1759): two columns of cards.
+const fields: Field[] = [
+  { id: 'name', label: 'Name', placeholder: 'Your name', autocomplete: 'name', required: true },
+  { id: 'email', label: 'Email', placeholder: 'Email address', kind: 'email', autocomplete: 'email', required: true },
+  { id: 'organization', label: 'Organization', placeholder: 'Organization or company', autocomplete: 'organization' },
+  { id: 'phone', label: 'Phone', placeholder: 'Optional phone number', kind: 'tel', autocomplete: 'tel' },
+  { id: 'type', label: 'Inquiry type', placeholder: 'Select a service', kind: 'select', required: true },
+  { id: 'date', label: 'Event / project date', placeholder: 'Date or timeframe' },
+  { id: 'location', label: 'Location', placeholder: 'City, venue or remote' },
+  { id: 'budget', label: 'Estimated budget', placeholder: 'Optional budget' },
+  {
+    id: 'details',
+    label: 'Project details',
+    placeholder: 'Tell us about your project, timeline and what you need.',
+    kind: 'area',
+    required: true,
+  },
+];
+---
+
+<form
+  class="bform"
+  id="inquiry-form"
+  novalidate
+  data-recipient={bookingRecipient}
+  data-types={JSON.stringify(inquiryTypes)}
+  aria-describedby="bform-note"
+>
+  <div class="bform__grid">
+    {fields.map((f) => {
+      const common = {
+        id: `f-${f.id}`,
+        name: f.id,
+        required: f.required,
+        'aria-required': f.required ? ('true' as const) : undefined,
+        'aria-describedby': f.required ? `e-${f.id}` : undefined,
+      };
+      return (
+        <div class:list={['bfield', f.kind === 'area' && 'bfield--wide']}>
+          <label class="bfield__label" for={common.id}>
+            {f.label}
+            {f.required && <span aria-hidden="true"> *</span>}
+          </label>
+          {f.kind === 'select' ? (
+            <select class="bfield__control bfield__select" {...common}>
+              <option value="" disabled selected>
+                {f.placeholder}
+              </option>
+              {inquiryTypes.map((t) => (
+                <option value={t.value}>{t.label}</option>
+              ))}
+            </select>
+          ) : f.kind === 'area' ? (
+            <textarea class="bfield__control bfield__area" rows="5" placeholder={f.placeholder} {...common} />
+          ) : (
+            <input
+              class="bfield__control"
+              type={f.kind ?? 'text'}
+              placeholder={f.placeholder}
+              autocomplete={f.autocomplete}
+              {...common}
+            />
+          )}
+          {f.required && <p class="bfield__error" id={`e-${f.id}`} hidden />}
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="bform__foot">
+    <div class="bconsent">
+      <input
+        class="bconsent__box"
+        type="checkbox"
+        id="f-consent"
+        name="consent"
+        required
+        aria-required="true"
+        aria-describedby="e-consent"
+      />
+      <label class="bconsent__label" for="f-consent">
+        I agree to be contacted about this inquiry.<span aria-hidden="true"> *</span>
+      </label>
+    </div>
+    <p class="bfield__error bfield__error--plain" id="e-consent" hidden></p>
+    <p class="bform__note" id="bform-note">
+      * Required fields. This is an inquiry, not a confirmed booking.
+    </p>
+    <button class="btn btn--primary btn--block bform__submit" type="submit">
+      Send inquiry
+    </button>
+    <p class="bform__fine">Please avoid including sensitive personal information.</p>
+    <p class="bform__how">
+      This opens your email app with the inquiry filled in. Nothing is sent until you press Send there.
+    </p>
+    <noscript>
+      <p class="bform__how">
+        This form needs JavaScript. You can email your inquiry directly to
+        <a href={`mailto:${bookingRecipient}`}>{bookingRecipient}</a>.
+      </p>
+    </noscript>
+  </div>
+
+  <div class="bstatus" id="bstatus" tabindex="-1" hidden>
+    <p class="bstatus__head" id="bstatus-head"></p>
+    <div class="bstatus__body" id="bstatus-body" hidden>
+      <p>
+        Your email app should now open with your inquiry filled in, addressed to <strong>{bookingRecipient}</strong>.{' '}
+        <strong>Nothing has been sent yet</strong>: read the message, then press Send in your email app.
+      </p>
+      <p id="bstatus-short" hidden>
+        Your message was long, so the email holds a shortened version. The full text is below and was copied if your
+        browser allows it.
+      </p>
+      <p>Nothing opened? Use one of these instead:</p>
+      <ul class="bstatus__actions">
+        <li>
+          <a class="bstatus__mail" id="bstatus-open" href={`mailto:${bookingRecipient}`}>
+            Open the email again
+          </a>
+        </li>
+        <li>
+          <button class="bstatus__mail bstatus__copy" id="bstatus-copy" type="button">
+            Copy the inquiry text
+          </button>
+        </li>
+        <li>
+          Or email{' '}
+          <a class="bstatus__mail" href={`mailto:${bookingRecipient}`}>
+            {bookingRecipient}
+          </a>{' '}
+          directly and paste the text.
+        </li>
+      </ul>
+      <label class="vh" for="bstatus-text">
+        Inquiry text
+      </label>
+      <textarea class="bstatus__text" id="bstatus-text" readonly rows="8"></textarea>
+      <p class="bstatus__copied" id="bstatus-copied" role="status" hidden>
+        Copied to your clipboard.
+      </p>
+    </div>
+  </div>
+</form>
+
+<script>
+  import { buildMailto, isEmail, type InquiryValues } from '../../lib/booking-mailto';
+
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  if (form) {
+    const recipient = form.dataset.recipient ?? '';
+    const types: { value: string; label: string }[] = JSON.parse(form.dataset.types ?? '[]');
+    const $ = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
+    const status = $('#bstatus');
+    const head = $('#bstatus-head');
+    const body = $('#bstatus-body');
+    const text = $<HTMLTextAreaElement>('#bstatus-text');
+    const openLink = $<HTMLAnchorElement>('#bstatus-open');
+    const copied = $('#bstatus-copied');
+
+    // ?type=press (and similar links) preselect the inquiry type.
+    const preset = new URLSearchParams(location.search).get('type');
+    const select = $<HTMLSelectElement>('#f-type');
+    if (preset && types.some((t) => t.value === preset)) select.value = preset;
+
+    const messages: Record<string, string> = {
+      name: 'Enter your name.',
+      email: 'Enter a valid email address.',
+      type: 'Choose an inquiry type.',
+      details: 'Tell us a little about your project.',
+      consent: 'Please agree to be contacted about this inquiry.',
+    };
+    const control = (id: string) =>
+      form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${id}"]`)!;
+    const check = (id: string) => {
+      const el = control(id);
+      if (id === 'email') return isEmail(el.value);
+      if (id === 'consent') return (el as HTMLInputElement).checked;
+      return el.value.trim().length > 0;
+    };
+    const mark = (id: string, ok: boolean) => {
+      const el = control(id);
+      const err = form.querySelector<HTMLElement>(`#e-${id}`)!;
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      err.hidden = ok;
+      err.textContent = ok ? '' : messages[id];
+    };
+    const required = Object.keys(messages);
+    // Clear an error as soon as the field is fixed.
+    required.forEach((id) => {
+      const el = control(id);
+      el.addEventListener(id === 'type' || id === 'consent' ? 'change' : 'input', () => {
+        if (el.getAttribute('aria-invalid') === 'true' && check(id)) mark(id, true);
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      copied.hidden = true;
+      const bad = required.filter((id) => !check(id));
+      required.forEach((id) => mark(id, !bad.includes(id)));
+      status.hidden = false;
+      if (bad.length) {
+        body.hidden = true;
+        head.textContent = 'Please fix the highlighted fields. Nothing has been opened.';
+        status.setAttribute('role', 'alert');
+        status.dataset.state = 'error';
+        control(bad[0]).focus();
+        return;
+      }
+      const value = (id: string) => (control(id) as HTMLInputElement).value;
+      const v: InquiryValues = {
+        name: value('name'),
+        email: value('email'),
+        organization: value('organization'),
+        phone: value('phone'),
+        type: types.find((t) => t.value === value('type'))?.label ?? value('type'),
+        date: value('date'),
+        location: value('location'),
+        budget: value('budget'),
+        details: value('details'),
+      };
+      const mail = buildMailto(recipient, v);
+      text.value = mail.text.replace(/\r\n/g, '\n');
+      openLink.href = mail.href;
+      $('#bstatus-short').hidden = !mail.shortened;
+      head.textContent = 'Opening your email app';
+      status.setAttribute('role', 'status');
+      status.dataset.state = 'info';
+      body.hidden = false;
+      status.focus();
+      if (mail.shortened) navigator.clipboard?.writeText(text.value).catch(() => {});
+      // Hand the message to the email app. This is a navigation to a mailto: link, not a submission.
+      openLink.click();
+    });
+
+    $('#bstatus-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text.value);
+        copied.hidden = false;
+      } catch {
+        text.focus();
+        text.select();
+      }
+    });
+  }
+</script>

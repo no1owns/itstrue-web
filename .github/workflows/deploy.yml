@@ -47,7 +47,6 @@ jobs:
           # Variables). SITE_LIVE stays false until launch: pages are noindex
           # and placeholders show with labels.
           SITE_LIVE: ${{ vars.SITE_LIVE || 'false' }}
-          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
 
   deploy:
     needs: build

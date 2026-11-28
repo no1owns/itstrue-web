@@ -33,9 +33,6 @@ export default defineConfig({
       // media pending approval are shown with visible labels. Set to true
       // only when the site goes live.
       SITE_LIVE: envField.boolean({ context: 'server', access: 'public', default: false }),
-      // Where the booking form posts (an external form service such as
-      // Formspree). While unset, the form is shown but can't be submitted.
-      PUBLIC_FORM_ENDPOINT: envField.string({ context: 'client', access: 'public', optional: true }),
     },
   },
 });

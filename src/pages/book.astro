@@ -1,21 +1,81 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
-import InquiryForm from '../components/forms/InquiryForm.astro';
-import { site } from '../lib/site';
+// Services & Booking (Figma 347:362 desktop, 533:1702 mobile; refined form 606:1759 / 606:1833).
+// Service pathways, then a booking inquiry form that prepares an email for the
+// visitor to send themselves (see BookingForm.astro and src/data/booking.ts).
+// The public business contact details beside the form come from `brand`; the
+// private booking recipient is configured separately.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArtHero from '../components/site/interior/ArtHero.astro';
+import BookingForm from '../components/site/BookingForm.astro';
+import Img from '../components/site/Img.astro';
+import { brand } from '../data/home';
+import { servicePathways } from '../data/booking';
 ---
 
-<BaseLayout title="Book" description={`Booking and business inquiries for ${site.name}.`}>
-  <PageHeader title="Book" intro="Bookings, appearances, partnerships and production. Tell us what you have in mind." />
-  <div class="wrap">
-    <InquiryForm />
-  </div>
-</BaseLayout>
+<SiteLayout
+  title={`Services & Booking | ${brand.name}`}
+  description="Book Twin Chino and Twin Casso for performances, casting, modeling, hosting, production and partnerships."
+>
+  <ArtHero
+    id="bk-h1"
+    page="booking"
+    eyebrow="Work with the twins"
+    lines={['Bring the', 'Twin Way.']}
+    lede="For performances, casting, modeling, hosting, production and partnerships, tell us about your project."
+    cta={{ label: 'Request a quote', href: '#inquiry' }}
+  >
+    <Img
+      slot="art"
+      name="book-hero"
+      widths={[640, 960, 1280, 1672]}
+      width={1672}
+      height={941}
+      sizes="(min-width: 1280px) 100vw, (min-width: 768px) 52vw, calc(100vw - 40px)"
+      alt="Two men with long locs in dark clothing posed in a warmly lit recording studio, one standing and one seated at a mixing desk"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </ArtHero>
 
-<script>
-  // Links like /book/?type=podcast preselect the inquiry type.
-  import { inquiryTypes } from '../lib/inquiry';
-  const type = new URLSearchParams(location.search).get('type');
-  const select = document.querySelector<HTMLSelectElement>('#type');
-  if (select && type && inquiryTypes.some((t) => t.value === type)) select.value = type;
-</script>
+  <section class="sec bsvc" aria-labelledby="svc-h">
+    <div class="wrap bsvc__inner">
+      <p class="eyebrow">Services</p>
+      <h2 class="display bsvc__title reveal" id="svc-h">
+        How we can work together.
+      </h2>
+      <ul class="bsvc__list reveal">
+        {servicePathways.map((p) => (
+          <li class="bsvc__item">
+            <h3 class="bsvc__name">{p.title}</h3>
+            <p class="bsvc__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec binq" id="inquiry" aria-labelledby="inq-h">
+    <div class="wrap binq__inner">
+      <div class="binq__guide reveal">
+        <p class="eyebrow">Request a quote</p>
+        <h2 class="display binq__title" id="inq-h">
+          Tell us about your project.
+        </h2>
+        <p class="binq__lede">Share a few details and we’ll follow up about availability and scope.</p>
+        <p class="binq__types">Performance, casting, modeling, hosting, music, production and partnerships.</p>
+        <p class="eyebrow">Direct contact</p>
+        <ul class="binq__contact">
+          {brand.phones.map((p) => (
+            <li>
+              <a href={p.href}>{p.label}</a>
+            </li>
+          ))}
+          <li>
+            <a href={`mailto:${brand.email}`}>{brand.email}</a>
+          </li>
+        </ul>
+      </div>
+      <BookingForm />
+    </div>
+  </section>
+</SiteLayout>
