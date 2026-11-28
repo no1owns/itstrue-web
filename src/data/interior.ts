@@ -145,7 +145,17 @@ export const listenOn = [
   { label: 'YouTube', href: channels.moneytakers.youtube },
 ] as const;
 
-/** Music videos, Figma 511:1425. No per-video URLs are verified, so both link to the channel's videos page. */
+/**
+ * Music videos, Figma 511:1425. `href` is the verified direct URL of the video
+ * on the platform where it is published. Neither URL could be verified
+ * (2026-11-28): the YouTube channel is not reachable from the build
+ * environment, public web search finds nothing for either title, and no URL
+ * is recorded in Figma, the repository or the owner brief. Until the owner
+ * supplies them, `href` stays unset and the card opens the channel's videos
+ * page, labelled as such. Set `href` (and `where`) when a URL is verified.
+ * Open question: whether "S.H.I.T." appeared on KSAL Empire Channel 2 rather
+ * than the Moneytakers channel; that is unverified and not stated on the site.
+ */
 export const videosPage = `${channels.moneytakers.youtube}/videos`;
 export const videos = [
   {
@@ -153,6 +163,8 @@ export const videos = [
     poster: { name: 'poster-money-takers', widths: [455, 910], width: 910, height: 512 },
     title: ['Money', 'Takers'],
     label: 'Money Takers',
+    href: undefined as string | undefined,
+    where: undefined as string | undefined,
     alt: 'Two men standing in a parking lot, a still from the Money Takers music video',
   },
   {
@@ -160,6 +172,8 @@ export const videos = [
     poster: { name: 'poster-shit', widths: [568], width: 568, height: 320 },
     title: ['S.H.I.T.'],
     label: 'S.H.I.T.',
+    href: undefined as string | undefined,
+    where: undefined as string | undefined,
     alt: 'An aerial still of a street, from the S.H.I.T. music video',
   },
 ];

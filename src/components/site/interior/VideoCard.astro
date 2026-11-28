@@ -10,10 +10,15 @@ interface Props {
   poster: { name: string; widths: number[]; width: number; height: number };
   title: string[];
   label: string;
+  /** True when href is the verified direct link to this video; false when it is the channel's videos page. */
+  direct: boolean;
+  /** Where the video is published, for the accessible name. */
+  where?: string;
   alt: string;
   index?: number;
 }
-const { href, poster, title, label, alt, index = 0 } = Astro.props;
+const { href, poster, title, label, alt, direct, where = 'YouTube', index = 0 } = Astro.props;
+const name = direct ? `Watch ${label} on ${where}` : `Browse ${label} and more on the Moneytakers ${where} channel`;
 ---
 
 <li class="vid reveal" style={`--i:${index}`}>
@@ -40,6 +45,6 @@ const { href, poster, title, label, alt, index = 0 } = Astro.props;
       </span>
     </span>
     <span class="vid__label">{label}</span>
-    <span class="vh">: watch on YouTube (opens in a new tab)</span>
+    <span class="vh">: {name} (opens in a new tab)</span>
   </a>
 </li>
