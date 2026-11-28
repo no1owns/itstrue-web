@@ -8,12 +8,16 @@ interface Props {
   line: string;
   image: string;
   alt: string;
+  /** Mono tag under the line (casting profiles). */
+  tag?: string;
+  /** Modifier: casting */
+  variant?: 'casting';
   index?: number;
 }
-const { name, line, image, alt, index = 0 } = Astro.props;
+const { name, line, image, alt, tag, variant, index = 0 } = Astro.props;
 ---
 
-<li class="profile reveal" style={`--i:${index}`}>
+<li class:list={['profile', variant && `profile--${variant}`, 'reveal']} style={`--i:${index}`}>
   <Img
     class="profile__img"
     name={image}
@@ -25,4 +29,5 @@ const { name, line, image, alt, index = 0 } = Astro.props;
   />
   <h3 class="display profile__name">{name}</h3>
   <p class="profile__line">{line}</p>
+  {tag && <p class="profile__tag">{tag}</p>}
 </li>

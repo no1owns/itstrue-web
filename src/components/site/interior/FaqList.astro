@@ -1,0 +1,17 @@
+---
+// ITE / Web / FAQ / Editorial answer row (Figma 511:896): a gold rule, a bold
+// question and its answer. Questions are headings so the list is navigable.
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="faq">
+  {items.map((item, i) => (
+    <li class="faq__row reveal" style={`--i:${i}`}>
+      <h3 class="faq__q">{item.q}</h3>
+      <p class="faq__a">{item.a}</p>
+    </li>
+  ))}
+</ul>

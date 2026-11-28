@@ -109,6 +109,10 @@ const jobs = [
   { name: 'fashion-backdrop', src: 'p5/fa/out/backdrop.png', widths: [640, 1024], opts: { quality: 80 }, flat: true },
   { name: 'fashion-men', src: 'p5/fa/out/men.png', widths: [640, 960, 1280], opts: { quality: 80 } },
   { name: 'fashion-bread', src: 'p5/fa/out/bread.png', widths: [153], opts: { quality: 90, alphaQuality: 95 } },
+  // Acting (Figma 346:210): night wall as served by Figma (node 450:537) and the
+  // T.O.N.Y. poster, board hash 02045e09, used unchanged
+  { name: 'acting-wall', src: 'p5/ac/wall_d.png', widths: [640, 1024], opts: { quality: 80 }, flat: true },
+  { name: 'acting-poster', src: 'figma_raw/02045e09.jpeg', widths: [404], opts: { quality: 84 } },
 ];
 
 const report = [];

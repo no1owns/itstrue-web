@@ -1,0 +1,127 @@
+---
+// Acting (Figma 346:210 desktop, 533:1368 mobile). One of the twins' professional
+// disciplines. Presents only what the design states: casting is open to
+// individual and duo inquiries; no credits, representation, awards or
+// affiliations are claimed. The poster artwork is the supplied T.O.N.Y. poster,
+// shown unchanged; no claim about it is made in the copy.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArtHero from '../components/site/interior/ArtHero.astro';
+import ProfileCard from '../components/site/interior/ProfileCard.astro';
+import FaqList from '../components/site/interior/FaqList.astro';
+import CtaBand from '../components/site/interior/CtaBand.astro';
+import Img from '../components/site/Img.astro';
+import { nav } from '../data/site';
+import { asset } from '../lib/paths';
+import { brand } from '../data/home';
+
+const faq = [
+  {
+    q: 'Can Twin Chino and Twin Casso be cast separately?',
+    a: 'Yes. Twin Chino and Twin Casso welcome individual acting inquiries as well as opportunities to appear together.',
+  },
+  {
+    q: 'What types of acting projects can I inquire about?',
+    a: 'Casting and production teams can inquire about film, other screen projects and stage performance opportunities.',
+  },
+  {
+    q: 'How can I contact the twins about casting?',
+    a: 'Use the Book the Twins inquiry to reach It’s True Entertainments. Include the project, roles, proposed dates and location so the team can review your request.',
+  },
+];
+const castingLine = (self: string, other: string) =>
+  `${self} is available for casting inquiries individually or alongside ${other}. Screen and stage opportunities can be discussed through It’s True Entertainments.`;
+---
+
+<SiteLayout
+  title={`Acting | ${brand.name}`}
+  description="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainments about film, screen and stage casting."
+>
+  <div class="tiled" style={`--tile:url(${asset('/images/site/mt-print-960.webp')})`}>
+    <ArtHero
+      id="ac-h1"
+      page="acting"
+      eyebrow="Acting"
+      lines={['Built for', 'the screen.']}
+      lede="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainments about film, screen and stage casting."
+      cta={{ label: 'Casting inquiries', href: nav.book.href }}
+    >
+      <Img
+        slot="art"
+        class="wall__img"
+        name="acting-wall"
+        widths={[640, 1024]}
+        width={1024}
+        height={576}
+        sizes="(min-width: 1280px) 760px, (min-width: 768px) 52vw, calc(100vw - 40px)"
+        alt=""
+        loading="eager"
+      />
+      {[0, 1, 2].map((i) => (
+        <div slot="art" class="wall__poster">
+          <Img
+            name="acting-poster"
+            widths={[404]}
+            width={404}
+            height={622}
+            sizes="(min-width: 1280px) 202px, 93px"
+            alt={i === 0 ? 'Poster for T.O.N.Y., “Top of New York”, shown three times on a night street wall' : ''}
+            loading="eager"
+          />
+        </div>
+      ))}
+    </ArtHero>
+
+    <section class="sec cast" aria-labelledby="cast-h">
+      <div class="wrap cast__inner">
+        <p class="eyebrow">Casting profiles</p>
+        <h2 class="display cast__title reveal" id="cast-h">
+          Two actors. More possibilities.
+        </h2>
+        <ul class="profiles">
+          <ProfileCard
+            variant="casting"
+            index={0}
+            name="Twin Chino"
+            line={castingLine('Twin Chino', 'Twin Casso')}
+            tag="Individual casting / Duo casting"
+            image="twin-chino"
+            alt="Portrait of Twin Chino, with long locs, in a black zip-shoulder top against a dark curtain"
+          />
+          <ProfileCard
+            variant="casting"
+            index={1}
+            name="Twin Casso"
+            line={castingLine('Twin Casso', 'Twin Chino')}
+            tag="Individual casting / Duo casting"
+            image="twin-casso"
+            alt="Portrait of Twin Casso, smiling, with long locs, in a black turtleneck with a shoulder bag"
+          />
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec faqsec" aria-labelledby="faq-h">
+      <div class="wrap faqsec__inner">
+        <div class="faqsec__head reveal">
+          <p class="eyebrow">Casting questions</p>
+          <h2 class="display faqsec__title" id="faq-h">
+            <span>Good to</span>
+            <span>know.</span>
+          </h2>
+          <p class="faqsec__text">
+            A few essentials for casting directors and production teams considering Twin Chino and Twin Casso.
+          </p>
+        </div>
+        <FaqList items={faq} />
+      </div>
+    </section>
+  </div>
+
+  <CtaBand
+    id="cta-h"
+    variant="print"
+    page="acting"
+    lines={['Let’s talk casting.']}
+    lede="For screen, stage and other acting opportunities, contact It’s True Entertainments."
+  />
+</SiteLayout>
