@@ -110,3 +110,20 @@ Same pipeline (`tools/images/build.mjs`), all in `public/images/site/`.
 | Printed texture, Chino and Casso portraits | already shipped (`mt-print-960`, `twin-chino`, `twin-casso`)            | no new files                                   |
 
 The look and detail crops use the Figma crop boxes (percentages on each tile) applied to the sheets at native resolution. Rights are the design lead's 2026-11-27 clearance; the two withdrawn photographs are not used and the guard passes.
+
+## Phase 6 images (2026-11-28)
+
+| Use                                    | Source                                                                                                 | Files                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Fashion looks and details (re-cut)     | the same two sheets, cropped to the exact image panels (no paper-coloured edge)                        | `look-01..06-324.webp`, `detail-01..06-324.webp`                                             |
+| Dance & Tap hero (AI concept image)    | board 12 (`07beeace`), 1672 x 941                                                                      | `dance-hero-640/960/1280/1672.webp`                                                          |
+| Modeling portraits ALP05095, ALP05112  | boards 45, 46 (`48fc63b5`, `4df626ae`), 1616 x 1080 (EXIF orientation applied)                         | `model-05095-480/640.webp`, `model-05112-480/640.webp`                                       |
+| Events hero mosaic (seven photographs) | repository originals IMG_4174, IMG_9787, IMG_6037, IMG_4990, IMG_5409, B8A19F3E…, IMG_5365 (1152 wide) | `ev-4174`, `ev-9787`, `ev-6037`, `ev-4990`, `ev-5409`, `ev-b8a1`, `ev-5365` (`-350`, `-700`) |
+| Events "Upcoming" photograph           | board 48 (`907e1caf`), video poster IMG_0499, 910 x 512                                                | `ev-upcoming-455/910.webp`                                                                   |
+| Events past appearance, street still   | board 49 (`26623f8d`), poster Captions_F498B9(1); cropped to 678 x 420 (letterbox bars and frame out)  | `ev-past-street-455/678.webp`                                                                |
+| Events past appearance, DJ-booth photo | board 50 (`0301e2c9`), IMG_6805; cropped to 1330 x 823 (white bands out)                               | `ev-past-dj-455/910.webp`                                                                    |
+| Events press section background        | Figma-served `ea3f1d79` (314 x 314, near-black vignette)                                               | `ev-press-tex-314.webp`                                                                      |
+| Booking hero ("image 6")               | board 19 (`7de33722`), 1672 x 941                                                                      | `book-hero-640/960/1280/1672.webp`                                                           |
+| Printed texture and closing CTA        | already shipped (`mt-print-960`, `cta-film`)                                                           | no new files                                                                                 |
+
+The two withdrawn photographs are not used (`check:withdrawn` passes). Rights are the design lead's 2026-11-27 clearance. The CSV's `optimized_files` and `homepage_use` columns are updated for these rows. The Figma layer names on the Events past-appearance and Upcoming slots ("Official flyer", "Red carpet", "Fashion event") do not describe the pictures; see interior-implementation.md, Phase 6.

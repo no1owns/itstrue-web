@@ -112,3 +112,13 @@ Figma access confirmed. Frames inspected in full (design context, screenshots, m
 ## Interior pages, batch 02 (2026-11-28)
 
 Figma access confirmed. Frames inspected in full (design context, export, nested components): TwinWay `346:156` / `533:1303`; Fashion `350:465` / `533:1198`; Acting `346:210` / `533:1368`. Component masters and production asset sources were not moved, renamed, detached or deleted. The Figma notes on the Fashion toolbar ("controls are design-only") and on the clothing crops ("clothing concept, not inventory") were followed. Revised booking frames `606:1759` and `606:1833` were noted for the Services & Booking batch and not read yet.
+
+## Phase 6 (2026-11-28)
+
+Figma file `bvX57yxJtz0jk28wVliaT5`. Verified against: Fashion `350:465` / `533:1198`; Dance & Tap `346:265` / `533:1446`; Modeling `350:565` / `533:1531`; Events & Press `350:623` / `533:1785`; Services & Booking `347:362` / `533:1702` with the refined form frames `606:1759` / `606:1833`.
+
+- **Events & Press:** page height 4,782 px against 4,797 px in Figma at 1440 (mosaic positions, copy, section order match; the upcoming notice sits about 7 px lower); 5,362 px against 5,385 px at 390. Mosaic uses the design's perspective (3,305 px) and per-photo depth and tilt.
+- **Services & Booking:** hero and service pathways match 347:362; the form follows the refined frames. Page 2,700 px against 2,614 px (the refined form is taller than the original) at 1440.
+- **Not built, by instruction:** the Success / Sent and Error / Not sent specimens in 606:1759 / 606:1833 (no success message; the form opens the visitor's email app and says nothing has been sent).
+- **Dance & Tap, Modeling:** compared at 1440 and 390 in the previous Phase 6 steps; Modeling's "Beyond the frame" photograph is a labelled placeholder (withdrawn photograph, no replacement selected).
+- **Tablet:** 768 and 1024 renders reviewed for all four pages; Figma has no tablet frames for them.

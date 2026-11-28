@@ -12,10 +12,9 @@ The site is a static Astro build published to GitHub Pages by GitHub Actions.
 2. **Settings → Environments → `github-pages` → Deployment branches:** keep it limited to `main`. Feature branches are checked by CI but not deployed.
 3. **Optional repository variables** (Settings → Secrets and variables → Actions → **Variables**):
 
-   | Variable               | Value                                                | Effect                                                                                            |
-   | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-   | `PUBLIC_FORM_ENDPOINT` | Form service URL, e.g. `https://formspree.io/f/xxxx` | Turns on the booking form. Leave unset until the service is chosen.                               |
-   | `SITE_LIVE`            | `true` **only at launch**                            | Removes `noindex`, allows crawling, and hides all placeholder content and media pending approval. |
+   | Variable    | Value                     | Effect                                                                                            |
+   | ----------- | ------------------------- | ------------------------------------------------------------------------------------------------- |
+   | `SITE_LIVE` | `true` **only at launch** | Removes `noindex`, allows crawling, and hides all placeholder content and media pending approval. |
 
    Both are public values that end up in the built site, so use Variables, not Secrets.
 
@@ -42,13 +41,7 @@ Until `SITE_LIVE` is `true`:
 
 ## Booking form
 
-GitHub Pages serves static files only, so the form posts directly to an external form service. Any service that accepts a standard HTML form POST works, for example Formspree, Basin or Getform.
-
-1. Create the form in the chosen service and route submissions to the bookings inbox.
-2. Set `PUBLIC_FORM_ENDPOINT` (above) and redeploy.
-3. The form includes a hidden `_gotcha` honeypot field (Formspree's convention). Turn on the service's own spam filtering too.
-
-Field names sent: `name`, `organization`, `email`, `phone`, `type`, `eventType`, `date`, `location`, `audience`, `budget`, `details`.
+The booking form (`/book/`) has no backend, so there is nothing to host, configure or secure. "Send inquiry" validates the form and opens the visitor's own email app with a prefilled message; the visitor sends it themselves. The recipient address is a single value, `bookingRecipient` in `src/data/booking.ts`; change it there and redeploy. A managed form service is a post-launch decision (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md), Phase 6). `npm run check:booking` tests the behaviour in CI-style runs.
 
 ## Moving to the custom domain later (not done yet)
 

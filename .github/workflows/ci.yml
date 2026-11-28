@@ -25,7 +25,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Install Chromium for the accessibility scan
+      - name: Install Chromium for the browser checks
         run: npx playwright install --with-deps chromium
 
       - name: Lint
@@ -51,6 +51,12 @@ jobs:
 
       - name: Favicon set resolves under the base path
         run: npm run check:favicons
+
+      - name: Interior pages, navigation and redirects
+        run: npm run check:interior
+
+      - name: Booking form (validation, mailto, no submission)
+        run: npm run check:booking
 
       - name: Accessibility (axe, WCAG 2.2 AA)
         run: npm run check:a11y

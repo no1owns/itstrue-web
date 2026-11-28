@@ -70,3 +70,15 @@ About, Our Work and Moneytakers are built and awaiting design review (see [desig
 ## Interior pages, batch 02 (2026-11-28)
 
 TwinWay Podcast, It's True / Fashion and Acting are built and awaiting design review; the Moneytakers exclusive-music placeholder is removed (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md), batch 02). Open: verified TwinWay episodes, guests and dates; Fashion product plan (labels are concepts, no commerce); what the T.O.N.Y. poster on Acting represents and any verified acting credits. Decisions recorded: `/our-work/` canonical at launch with `/entertainment/` redirect (scheduled for the final integration phase); booking by prefilled `mailto:` with one central recipient value, built in the Services & Booking batch, no form service until after launch. Not started: Dance & Tap, Modeling, Events & Press, Services & Booking.
+
+## Phase 6: corrections and the final four pages (2026-11-28)
+
+Fashion lookbook strips fixed; Dance & Tap, Modeling, Events & Press and Services & Booking built; all ten routes live; `/our-work/` canonical (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md), Phase 6). Awaiting full-site review. Open:
+
+1. **Moneytakers video URLs.** The "Money Takers" and "S.H.I.T." cards open the channel's videos page because no direct URL could be verified. Owner to send both URLs (and whether either is on KSAL Empire Channel 2); set `href` and `where` in `src/data/interior.ts`.
+2. **Moneytakers Listening Party.** The design's "28 Nov 2026 / Proposed date" is today's date; confirm or replace it. Venue, flyer and ticket details are still pending.
+3. **Photographs.** Modeling "Beyond the frame" and the Events press panel are labelled placeholders; the design lead selects replacements. Confirm what the Events photographs and the booking hero image are, if captions or credits are wanted.
+4. **Press kit.** Approved bios, photography and press materials; press contact if different from booking.
+5. **Booking.** The recipient is one value in `src/data/booking.ts`; confirm it is final. A managed form backend is a post-launch decision.
+6. **Follow.** "Follow for updates" still goes to the homepage preview's Follow section until a channels page exists.
+7. **Legacy pages.** `/epk/` (older press kit) is untouched and not linked; the older placeholder event, release, show and episode pages now redirect. Decide whether `/epk/` is retired or redesigned.
