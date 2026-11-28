@@ -3,6 +3,12 @@
 // Details are owner-supplied and unverified; see docs/design-handoff/BASELINE.md.
 import Button from '../Button.astro';
 
+interface Props {
+  /** Where "Follow for updates" leads; on the homepage it is the Follow section. */
+  followHref?: string;
+}
+const { followHref = '#follow' } = Astro.props;
+
 const facts = [
   ['When', 'Planned mid-July 2027'],
   ['Where', 'Venue to be announced'],
@@ -34,7 +40,7 @@ const facts = [
         ))}
       </dl>
       <div class="musical__action">
-        <Button href="#follow" block>
+        <Button href={followHref} block>
           Follow for updates
         </Button>
         <span class="musical__status">Planned</span>

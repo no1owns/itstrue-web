@@ -113,6 +113,14 @@ const jobs = [
   // T.O.N.Y. poster, board hash 02045e09, used unchanged
   { name: 'acting-wall', src: 'p5/ac/wall_d.png', widths: [640, 1024], opts: { quality: 80 }, flat: true },
   { name: 'acting-poster', src: 'figma_raw/02045e09.jpeg', widths: [404], opts: { quality: 84 } },
+  // Dance & Tap hero: AI-generated concept 04 "Cross-step hero" selected by the design lead (Figma 491:575)
+  {
+    name: 'dance-hero',
+    src: 'figma_raw/07beeace.png',
+    widths: [640, 960, 1280, 1672],
+    opts: { quality: 80 },
+    flat: true,
+  },
 ];
 
 const report = [];
