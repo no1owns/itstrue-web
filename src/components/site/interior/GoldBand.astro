@@ -1,0 +1,25 @@
+---
+// ITE / Web / Section / Closing CTA / Gold signature band (Figma 508:xxx desktop,
+// mobile "Gold signature band" 533:1565): the signature line in ink on gold with
+// a dark "Book the Twins" action.
+import { nav } from '../../../data/site';
+
+interface Props {
+  lines: string[];
+  id: string;
+}
+const { lines, id } = Astro.props;
+---
+
+<section class="gband" aria-labelledby={id}>
+  <div class="wrap gband__inner">
+    <h2 class="gband__title" id={id}>
+      {lines.map((l) => (
+        <span>{l}</span>
+      ))}
+    </h2>
+    <a class="gband__btn" href={nav.book.href}>
+      Book the twins
+    </a>
+  </div>
+</section>

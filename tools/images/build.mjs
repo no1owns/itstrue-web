@@ -121,6 +121,9 @@ const jobs = [
     opts: { quality: 80 },
     flat: true,
   },
+  // Modeling full-length portraits ALP05095 and ALP05112 (EXIF orientation applied), Figma 330:xx
+  { name: 'model-05095', src: 'figma_raw/48fc63b5.jpeg', widths: [480, 640], opts: { quality: 82 } },
+  { name: 'model-05112', src: 'figma_raw/4df626ae.jpeg', widths: [480, 640], opts: { quality: 82 } },
 ];
 
 const report = [];

@@ -1,0 +1,154 @@
+---
+// Modeling (Figma 350:565 desktop, 533:1531 mobile). Portraits of the twins,
+// individually and together, and a modeling inquiry pathway. The two withdrawn
+// photographs are not used; the photograph next to "Beyond the frame" has not
+// been chosen yet, so a clearly labelled placeholder stands in for it.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArtHero from '../components/site/interior/ArtHero.astro';
+import GoldBand from '../components/site/interior/GoldBand.astro';
+import Img from '../components/site/Img.astro';
+import Button from '../components/site/Button.astro';
+import { nav } from '../data/site';
+import { brand } from '../data/home';
+
+const portrait = (name: string, alt: string, sizes: string) => ({ name, alt, sizes });
+const gallery = [
+  portrait(
+    'twin-chino',
+    'Portrait of Twin Chino, with long locs, in a black zip-shoulder top against a dark curtain',
+    '(min-width: 1280px) 310px, (min-width: 768px) 22vw, 169px',
+  ),
+  portrait(
+    'twin-casso',
+    'Portrait of Twin Casso, smiling, with long locs, in a black turtleneck with a shoulder bag',
+    '(min-width: 1280px) 310px, (min-width: 768px) 22vw, 169px',
+  ),
+  portrait(
+    'model-05095',
+    'Full-length studio portrait of a twin standing in black clothing against a dark draped backdrop',
+    '(min-width: 1280px) 310px, (min-width: 768px) 22vw, 169px',
+  ),
+  portrait(
+    'model-05112',
+    'Full-length studio portrait of a twin standing, hands relaxed, in black clothing against a dark draped backdrop',
+    '(min-width: 1280px) 310px, (min-width: 768px) 22vw, 169px',
+  ),
+];
+---
+
+<SiteLayout
+  title={`Modeling | ${brand.name}`}
+  description="Twin Chino and Twin Casso are available for individual and duo modeling inquiries: campaigns, runway appearances, editorial shoots and brand collaborations."
+>
+  <ArtHero
+    id="mo-h1"
+    page="modeling"
+    eyebrow="Modeling / Portfolio"
+    lines={['Style', 'Without', 'Limits.']}
+    lede="Two distinct personalities. One unmistakable presence."
+    cta={{ label: 'Request a quote', href: nav.book.href }}
+  >
+    <Img
+      slot="art"
+      name="twin-chino"
+      widths={[480, 640, 1080]}
+      width={1080}
+      height={1616}
+      sizes="(min-width: 1280px) 385px, (min-width: 768px) 24vw, 169px"
+      alt="Portrait of Twin Chino, with long locs, in a black zip-shoulder top against a dark curtain"
+      loading="eager"
+    />
+    <Img
+      slot="art"
+      name="twin-casso"
+      widths={[480, 640, 1080]}
+      width={1080}
+      height={1616}
+      sizes="(min-width: 1280px) 315px, (min-width: 768px) 20vw, 169px"
+      alt="Portrait of Twin Casso, smiling, with long locs, in a black turtleneck with a shoulder bag"
+      loading="eager"
+    />
+  </ArtHero>
+
+  <section class="sec mport" aria-labelledby="port-h">
+    <div class="wrap mport__inner">
+      <p class="eyebrow">Individual portfolios</p>
+      <h2 class="display mport__title reveal" id="port-h">
+        The portfolio.
+      </h2>
+      <p class="mport__text">
+        From individual portraits to coordinated fashion looks, discover their versatility in front of the camera.
+      </p>
+      <ul class="mport__grid">
+        {gallery.map((g, i) => (
+          <li class="mport__item reveal" style={`--i:${i % 4}`}>
+            <Img
+              name={g.name}
+              widths={g.name.startsWith('model') ? [480, 640] : [480, 640, 1080]}
+              width={g.name.startsWith('model') ? 640 : 1080}
+              height={g.name.startsWith('model') ? 958 : 1616}
+              sizes={g.sizes}
+              alt={g.alt}
+            />
+          </li>
+        ))}
+      </ul>
+      <hr class="mport__rule" />
+      <p class="eyebrow">Duo fashion</p>
+      <ul class="mport__duo">
+        <li class="reveal">
+          <Img
+            name="cta-photo-duo"
+            widths={[640, 960, 1280]}
+            width={1280}
+            height={855}
+            sizes="(min-width: 1280px) 630px, (min-width: 768px) 46vw, 169px"
+            alt="Twin Chino and Twin Casso side by side in black clothing against a dark curtain"
+          />
+        </li>
+        <li class="reveal">
+          <Img
+            name="mt-artists"
+            widths={[640, 960, 1280]}
+            width={1280}
+            height={855}
+            sizes="(min-width: 1280px) 630px, (min-width: 768px) 46vw, 169px"
+            alt="Black and white portrait of Twin Chino and Twin Casso, looking toward each other"
+          />
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mbeyond" aria-labelledby="beyond-h">
+    <Img
+      class="mbeyond__tex"
+      name="cta-film"
+      widths={[640, 960, 1254]}
+      width={1254}
+      height={1254}
+      sizes="100vw"
+      alt=""
+    />
+    <div class="wrap mbeyond__inner">
+      <div class="mbeyond__copy reveal">
+        <p class="eyebrow">Modeling services</p>
+        <h2 class="display mbeyond__title" id="beyond-h">
+          <span>Beyond the</span>
+          <span>frame.</span>
+        </h2>
+        <p class="mbeyond__lead">Campaigns, runway appearances, editorial shoots and brand collaborations.</p>
+        <p class="mbeyond__text">Available for individual and duo modeling inquiries.</p>
+        <Button href={nav.book.href} block>
+          Request a quote
+        </Button>
+      </div>
+      <div class="mbeyond__ph reveal" role="img" aria-label="Placeholder: modeling photograph to be selected">
+        <p>Placeholder</p>
+        <p>Modeling photograph to be selected</p>
+      </div>
+    </div>
+  </section>
+
+  <GoldBand id="band-h" lines={['Twin way,', 'No other way.']} />
+</SiteLayout>
