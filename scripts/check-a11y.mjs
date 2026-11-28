@@ -70,6 +70,9 @@ for (const colorScheme of ['light', 'dark']) {
     );
     for (const route of routes) {
       await page.goto(origin + base + route);
+      // Contrast is judged at rest: let any load-time transition (for example a button
+      // colour fade of 120 ms) finish, otherwise axe can sample a half-blended colour.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
       await page.addScriptTag({ content: axeSource });
       const result = await page.evaluate(() =>
         // eslint-disable-next-line no-undef
