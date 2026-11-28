@@ -2988,7 +2988,7 @@
 .press__row {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 28px;
 }
 .press__fig {
   display: flex;
