@@ -2,7 +2,10 @@
 // Layout for the new It's True Entertainments site (Figma file
 // bvX57yxJtz0jk28wVliaT5). Separate from ItsTrueLayout so the existing
 // homepage at "/" stays untouched until the new one is approved.
-// Pre-launch: always noindex, nofollow; no canonical, analytics or cookies.
+// Indexing is controlled by the launch switch: until SITE_LIVE=true (and the public
+// URL is known) every page is noindex, nofollow. At launch the pages become indexable,
+// except any page that passes index={false} (the homepage review route). No analytics
+// or cookies.
 import '../styles/site/fonts.css';
 import '../styles/site/tokens.css';
 import '../styles/site/base.css';
@@ -12,7 +15,8 @@ import '../styles/site/interior.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { brand } from '../data/home';
-import { url } from '../lib/paths';
+import { asset, url } from '../lib/paths';
+import { SITE_LIVE } from 'astro:env/server';
 import Favicons from '../components/Favicons.astro';
 
 interface Props {
@@ -20,8 +24,21 @@ interface Props {
   description: string;
   /** Where the logo links to. */
   home?: string;
+  /** false keeps this page out of search results even after launch (review routes). */
+  index?: boolean;
+  /** Social sharing image (root-relative); defaults to the studio portrait. */
+  image?: string;
 }
-const { title, description, home = url('/home-preview/') } = Astro.props;
+const {
+  title,
+  description,
+  home = url('/home-preview/'),
+  index = true,
+  image = '/images/site/og-default.jpg',
+} = Astro.props;
+const indexable = SITE_LIVE && Boolean(Astro.site) && index;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL(asset(image), Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -30,14 +47,21 @@ const { title, description, home = url('/home-preview/') } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="robots" content="noindex, nofollow" />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
     <Favicons />
+    {canonical && <link rel="canonical" href={canonical} />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={title} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
     <script is:inline>
       document.documentElement.className = 'js';
     </script>

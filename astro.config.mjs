@@ -24,7 +24,16 @@ export default defineConfig({
     // published site any that no page uses.
     pruneUnusedMedia(),
     // Sitemap only at launch (SITE_LIVE=true): pre-launch builds publish none.
-    ...(process.env.SITE_LIVE === 'true' ? [sitemap()] : []),
+    // Redirect stubs, the homepage review route and the older placeholder pages are not listed.
+    ...(process.env.SITE_LIVE === 'true'
+      ? [
+          sitemap({
+            filter: (page) =>
+              !/\/(entertainment|contact|home-preview)\/?$/.test(page) &&
+              !/\/(events|music\/releases|podcasts)\/[^/]+\/?/.test(page),
+          }),
+        ]
+      : []),
   ],
   env: {
     schema: {

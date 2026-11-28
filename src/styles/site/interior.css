@@ -3524,3 +3524,14 @@
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+
+/* Touch devices on the tablet and desktop layouts: keep links and small actions at a 44 px target
+   (the compact desktop heights stay for mouse and trackpad). */
+@media (min-width: 768px) and (pointer: coarse) {
+  .f-col a,
+  .f-col span,
+  .tlink,
+  .release__link {
+    min-height: 44px;
+  }
+}

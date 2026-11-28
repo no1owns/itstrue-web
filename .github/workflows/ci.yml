@@ -58,5 +58,8 @@ jobs:
       - name: Booking form (validation, mailto, no submission)
         run: npm run check:booking
 
+      - name: Search and sharing metadata (pre-launch and live builds)
+        run: npm run check:seo
+
       - name: Accessibility (axe, WCAG 2.2 AA)
         run: npm run check:a11y

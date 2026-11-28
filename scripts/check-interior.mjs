@@ -104,6 +104,18 @@ for (const width of widths) {
     if (errors.length) fail(`${tag}: console errors: ${errors.join(' | ')}`);
 
     if (width === 1440 || width === 390) {
+      // every image loads (scroll through so lazy images are requested)
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        await new Promise((r) => setTimeout(r, 400));
+      });
+      const broken = await page.$$eval('img', (is) =>
+        is.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
+      );
+      if (broken.length) fail(`${tag}: broken images: ${broken.join(', ')}`);
       // links: header, mobile menu (hidden but present), footer, page content
       const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
       for (const href of hrefs) {
@@ -134,17 +146,19 @@ for (const width of widths) {
     }
     if (route !== preview && (width === 1440 || width === 390)) {
       const text = await page.evaluate(() => document.querySelector('main').innerText);
-      // Events and Modeling carry the design's own labelled photo placeholders and "pending
-      // confirmation" notes; nothing else may read as unfinished.
-      const allowed = {
-        [live.events]: /pending confirmation|review pending|placeholder\s+photograph to be selected/gi,
-        [live.modeling]: /placeholder\s+modeling photograph to be selected/gi,
-      }[route];
-      const checkedText = allowed ? text.replace(allowed, '') : text;
-      if (/exclusive|pending|coming soon|placeholder/i.test(checkedText))
-        fail(`${tag}: placeholder or pending copy on the page`);
+      // No unfinished-looking copy anywhere: no placeholder labels, pending notes or internal annotations.
+      if (
+        /exclusive|pending|coming soon|placeholder|\bproposed date\b|to be selected|review pending|actual stage footage/i.test(
+          text,
+        )
+      )
+        fail(`${tag}: placeholder, pending or internal-note copy on the page`);
       if (route === live.events) {
         if (/radio setting|image credit and context/i.test(text)) fail(`${tag}: outdated image caption on Events`);
+        if (!text.includes('Twin Chino and Twin Casso / Studio portrait'))
+          fail(`${tag}: the Events media caption is missing`);
+        if (/\b28 nov|\b2026\b|listening party/i.test(text))
+          fail(`${tag}: the unconfirmed event date or listening party is shown`);
         if (
           /buy tickets|on sale|sold out|rsvp|doors open|as seen in|featured in|press coverage|in the news|headlin/i.test(
             text,
@@ -236,6 +250,13 @@ for (const [from, to] of Object.entries(redirects)) {
   }
   const target = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
   if (target !== `${base}${to}`) fail(`redirect: ${from} goes to ${target}, expected ${base}${to}`);
+  // no chains or loops: the destination must be a real page, not another redirect
+  try {
+    const dest = await readFile(path.join(dist, to, 'index.html'), 'utf8');
+    if (dest.includes('http-equiv="refresh"')) fail(`redirect: ${from} leads to ${to}, which itself redirects`);
+  } catch {
+    fail(`redirect: the destination ${to} was not built`);
+  }
 }
 
 await browser.close();

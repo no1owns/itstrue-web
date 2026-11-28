@@ -198,4 +198,15 @@ for (const j of jobs) {
     report.push(`${file}\t${width}x${h}\t${meta.hasAlpha ? 'alpha' : 'opaque'}\t${(size / 1024).toFixed(0)} KB`);
   }
 }
+// Social sharing image (Open Graph / Twitter), 1200 x 630 JPEG: the About hero portrait (ALP05153) cropped
+// to the wide card. Used only in meta tags (absolute URL), so it is a single fixed-size file.
+{
+  const file = 'og-default.jpg';
+  await sharp(path.join(SRC, 'figma_raw/448a25d6.jpeg'))
+    .rotate()
+    .resize(1200, 630, { fit: 'cover', position: 'north' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(OUT + file);
+  report.push(`${file}\t1200x630\topaque\t${((await stat(OUT + file)).size / 1024).toFixed(0)} KB`);
+}
 console.log(report.join('\n'));

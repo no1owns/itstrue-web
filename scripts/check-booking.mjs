@@ -136,6 +136,45 @@ const guide = (await page.textContent('.binq__guide')) ?? '';
 ok(guide.includes('Itstrueentertaiment@gmail.com'), 'the public business email is missing beside the form');
 ok(!guide.includes(recipient), 'the private booking recipient is shown in the public contact block');
 
+// 6b. Keyboard only: Tab order follows the visual order, every control shows a focus indicator,
+// the select, the checkbox and the submit button work from the keyboard.
+await page.goto(`${origin}/book/`, { waitUntil: 'networkidle' });
+const order = ['name', 'email', 'organization', 'phone', 'type', 'date', 'location', 'budget', 'details', 'consent'];
+await page.focus('[name="name"]');
+for (let i = 0; i < order.length; i++) {
+  const here = await page.evaluate(() => document.activeElement?.getAttribute('name'));
+  ok(here === order[i], `keyboard order: expected ${order[i]}, focus is on ${here}`);
+  const ring = await page.evaluate(() => {
+    const cs = getComputedStyle(document.activeElement);
+    return parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== 'none';
+  });
+  ok(ring, `no visible focus indicator on ${order[i]}`);
+  if (order[i] === 'name') await page.keyboard.type('Key Board');
+  if (order[i] === 'email') await page.keyboard.type('key@example.com');
+  if (order[i] === 'type') await page.keyboard.press('ArrowDown');
+  if (order[i] === 'details') await page.keyboard.type('Keyboard-only inquiry.');
+  if (order[i] === 'consent') await page.keyboard.press('Space');
+  await page.keyboard.press('Tab');
+}
+const onSubmit = await page.evaluate(() => document.activeElement?.classList.contains('bform__submit'));
+ok(onSubmit, 'keyboard order: the submit button does not follow the consent checkbox');
+ok(await page.isChecked('[name="consent"]'), 'Space did not tick the consent checkbox');
+ok((await page.inputValue('[name="type"]')) !== '', 'the arrow keys did not choose an inquiry type');
+await page.keyboard.press('Enter');
+ok(await page.isVisible('#bstatus-body'), 'keyboard submit: the email instructions are not shown');
+ok(
+  await page.evaluate(() => document.activeElement?.id === 'bstatus'),
+  'keyboard submit: focus did not move to the status panel',
+);
+// Escape-free recovery: an error submit returns focus to the first invalid field.
+await page.goto(`${origin}/book/`, { waitUntil: 'networkidle' });
+await page.focus('.bform__submit');
+await page.keyboard.press('Enter');
+ok(
+  await page.evaluate(() => document.activeElement?.getAttribute('name') === 'name'),
+  'keyboard error: focus did not return to the first invalid field',
+);
+
 // 7. Phone width: no horizontal scroll, fields stack in one column.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${origin}/book/`, { waitUntil: 'networkidle' });
@@ -157,4 +196,4 @@ if (problems.length) {
   console.error(`check:booking: ${problems.length} problem(s)\n - ${problems.join('\n - ')}`);
   process.exit(1);
 }
-console.log(`check:booking: ok (recipient ${recipient}, encoded mailto, validation, no submission)`);
+console.log(`check:booking: ok (recipient ${recipient}, encoded mailto, validation, keyboard flow, no submission)`);
