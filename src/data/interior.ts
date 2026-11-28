@@ -158,18 +158,3 @@ export const videos = [
     alt: 'An aerial still of a street, from the S.H.I.T. music video',
   },
 ];
-
-/**
- * Website-exclusive music. Nothing is published here until approved track
- * files and their metadata (title, credits, release status, rights) are
- * supplied; a track is playable only when `audio` is set. No autoplay.
- */
-export interface ExclusiveTrack {
-  title: string;
-  /** Public audio file path (/audio/...), set only for approved files. */
-  audio: string;
-  year?: string;
-  credits?: string;
-  cover?: string;
-}
-export const exclusiveTracks: ExclusiveTrack[] = [];

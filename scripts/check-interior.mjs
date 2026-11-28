@@ -103,6 +103,9 @@ for (const width of widths) {
       }
     }
     if (route !== preview && (width === 1440 || width === 390)) {
+      const text = await page.evaluate(() => document.querySelector('main').innerText);
+      if (/exclusive|pending|coming soon|placeholder/i.test(text))
+        fail(`${tag}: placeholder or pending copy on the page`);
       const h1 = await page.$$eval('h1', (hs) => hs.length);
       if (h1 !== 1) fail(`${tag}: ${h1} h1 elements`);
       const noAlt = await page.$$eval('img:not([alt])', (is) => is.length);

@@ -26,7 +26,6 @@ About the Twins, Our Work and Moneytakers / Music are built from the current Fig
 | `CinematicHero`          | Moneytakers | Music / Cinematic hero `350:390`, `533:1087`                |
 | `ReleaseCard`            | Moneytakers | Release / `<title>` `358:3710`, gallery item `537:1459`     |
 | `VideoCard`, `PlayBadge` | Moneytakers | Video feature `511:1429`, ITE / Media / Play / Gold outline |
-| `ExclusiveTracks`        | Moneytakers | none in the selected design (see below)                     |
 | `CtaBand`                | all three   | Closing CTA `521:1499`, `521:1528`, `361:569`, `533:1157`   |
 
 `CtaBand` has two variants: **film** (film-burn texture and a photograph, About and Our Work, each with its own heading size and texture strength) and **print** (printed distress texture, text only, Moneytakers). The component styles live in `src/styles/site/interior.css` (about 25 KB formatted source, roughly 4 KB over the wire; it is part of the shared site stylesheet, so the homepage preview carries it too). Hero stages from 1280 px reproduce the 1440 frame in container units (`cqw`) and stop at 1440; below that the tablet layout (768–1279) and the mobile frame (below 768) take over; sections follow the same breakpoints as the homepage (768, 1024).
@@ -71,7 +70,7 @@ The Figma label is "Explore" on every card. Cards without a detail page or a rea
 - Official channels (from `src/data/home.ts`, owner-supplied): Spotify, Apple Music and YouTube artist pages, Instagram and TikTok. "Explore full discography" opens the Apple Music artist page.
 - Older releases link out to the platform; nothing is embedded and nothing plays.
 - The two music video posters are the supplied stills. No per-video URL is verified, so both open the channel's videos page (`youtube.com/@moneytakers8618/videos`, the link in Figma). The card text says so for assistive technology ("watch on YouTube, opens in a new tab").
-- **Website-exclusive music:** the selected design has no such section. `ExclusiveTracks` and the `exclusiveTracks` list in `src/data/interior.ts` are in place and empty. A track is rendered, and playable (`<audio controls preload="none">`, never autoplay), only when it has an approved audio file and metadata. While the list is empty, pre-launch builds show one small panel labelled "Pending" so the review team can see where it goes; a live build (`SITE_LIVE=true`) renders nothing. Audio files that exist in the repository are not published just because they exist.
+- **Website-exclusive music:** not part of the page. The pending panel added in batch 01 was removed on 2026-11-28 at the design lead's direction (no placeholder, message or reserved space in any build), and the unused `ExclusiveTracks` component, its styles and the empty data list were deleted with it (see git history, commit before this change, if it is needed again). Exclusive tracks and a player belong to a separate future phase, once approved audio files, titles, artwork, credits and release information exist.
 - No unreleased music, covers, titles or credits were invented.
 
 ## Shader and image decisions
@@ -102,13 +101,12 @@ The Figma label is "Explore" on every card. Cards without a detail page or a rea
 
 ## Unresolved content and technical dependencies
 
-| Item                                                                                                                                                  | Needed from         |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Verify release titles, years and the per-release Apple Music links written in Figma                                                                   | Owner               |
-| Per-video YouTube links for "Money Takers" and "S.H.I.T." (cards use the channel videos page until then)                                              | Owner               |
-| Website-exclusive tracks: approved audio files, titles, credits, release status; confirm whether the section is wanted and its design                 | Design lead / owner |
-| Whether Acting, Modeling, Production & Engineering, Artist Development and Live Events & Hosting get detail pages (cards use "Inquire" until they do) | Design lead         |
-| Final Our Work route (`/our-work/` recommended) and the launch redirect plan                                                                          | Design lead         |
-| Retire or redirect `/music/releases/*` placeholder pages                                                                                              | Design lead         |
-| Alt text review for the collage photographs (the descriptions say only what is visible)                                                               | Design lead         |
-| Booking destination for "Book the twins" (currently the homepage quote-request section, an email)                                                     | Owner               |
+| Item                                                                                                                                                  | Needed from |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Verify release titles, years and the per-release Apple Music links written in Figma                                                                   | Owner       |
+| Per-video YouTube links for "Money Takers" and "S.H.I.T." (cards use the channel videos page until then)                                              | Owner       |
+| Whether Acting, Modeling, Production & Engineering, Artist Development and Live Events & Hosting get detail pages (cards use "Inquire" until they do) | Design lead |
+| Final Our Work route (`/our-work/` recommended) and the launch redirect plan                                                                          | Design lead |
+| Retire or redirect `/music/releases/*` placeholder pages                                                                                              | Design lead |
+| Alt text review for the collage photographs (the descriptions say only what is visible)                                                               | Design lead |
+| Booking destination for "Book the twins" (currently the homepage quote-request section, an email)                                                     | Owner       |
