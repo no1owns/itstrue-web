@@ -128,3 +128,13 @@ Figma file `bvX57yxJtz0jk28wVliaT5`. Verified against: Fashion `350:465` / `533:
 Verified against the design lead's updated Figma: Modeling "Beyond the frame" desktop section `356:497` (image slot `362:580`, master `320:36`, layer `320:37`) and mobile image `533:1564`; Events media resources desktop component `511:1436` (image `511:1442`, master `320:28`, layer `320:29`) and mobile image `533:1844`. Both images are used at the frame sizes (668 x 420 and 660 x 440 desktop; 350 wide on phone), with the 1 px `#5b554b` border and cover crop; the Events caption is "Twin Chino and Twin Casso / Studio portrait".
 
 Intentional differences from the Figma Events frame: it still carries "PRESS KIT / REVIEW PENDING" and "will be available after review"; these are internal review messages and are replaced on the site (see interior-implementation.md, Phase 7). Figma still shows the removed Listening Party block ("28 NOV 2026 / PROPOSED DATE") and the planned section order; the site omits the block until a verified date, venue and status exist. The design file should be updated to match (remove the block, replace the review-pending copy and the "Actual stage footage" caption on Dance & Tap).
+
+## Phase 8 (2026-11-28): synchronized state
+
+The design lead updated the working file; the site was re-checked against it.
+
+- **Events** desktop `350:623` (3,990 px; site 4,004 px at 1440) and mobile `533:1785`: the unconfirmed Listening Party section is hidden in the active layout and absent from the site. Press component `511:1436`: eyebrow "PRESS & MEDIA", heading "Media & press inquiries.", text "For press materials, interviews and media requests, please get in touch." and the "PRESS INQUIRIES" action; implemented as designed. Media image `511:1442` / `533:1844` (ALP05153) with the caption "Twin Chino and Twin Casso / Studio portrait".
+- **Dance & Tap** `346:265` / `533:1446`: caption "TAP PERFORMANCE" (site: "Tap performance", set in the page's caption style).
+- **Modeling** `356:497` / `533:1564`: IMG_9555 implemented (Phase 7).
+- **Homepage** `508:3734` / `526:429`: promoted to `/`; the root is pixel-identical to the approved preview at all nine tested widths.
+- The earlier Phase 7 differences (Events "review pending" copy, the Listening Party block, the Dance caption) are closed: Figma and the site now agree. Shared components and photo masters are unchanged.

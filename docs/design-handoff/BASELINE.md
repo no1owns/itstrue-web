@@ -16,7 +16,7 @@ What was verified or confirmed after access was granted is recorded in:
 
 - [figma-verification.md](figma-verification.md): page register, design tokens, typography, shared components, interaction and motion specification, and the open design decisions.
 - [asset-reconciliation.md](asset-reconciliation.md) and [asset-reconciliation.csv](asset-reconciliation.csv): the 87 configured exports against the repository.
-- [homepage-implementation.md](homepage-implementation.md): the rebuilt homepage at `/home-preview/`, its measurements against Figma and its test evidence. The existing homepage at `/` is unchanged.
+- [homepage-implementation.md](homepage-implementation.md): the rebuilt homepage (reviewed at `/home-preview/`, promoted to `/` in Phase 8), its measurements against Figma and its test evidence. The existing homepage at `/` is unchanged.
 - [withdrawn-images-removal.md](withdrawn-images-removal.md): the safest way to remove the two withdrawn images from the public repository and its history (not executed).
 
 The original record of the consequences follows.

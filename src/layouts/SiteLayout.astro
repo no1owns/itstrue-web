@@ -1,11 +1,9 @@
 ---
-// Layout for the new It's True Entertainments site (Figma file
-// bvX57yxJtz0jk28wVliaT5). Separate from ItsTrueLayout so the existing
-// homepage at "/" stays untouched until the new one is approved.
+// Layout for the It's True Entertainments site (Figma file bvX57yxJtz0jk28wVliaT5): the
+// homepage and all interior pages.
 // Indexing is controlled by the launch switch: until SITE_LIVE=true (and the public
 // URL is known) every page is noindex, nofollow. At launch the pages become indexable,
-// except any page that passes index={false} (the homepage review route). No analytics
-// or cookies.
+// except any page that passes index={false} (the 404 page). No analytics or cookies.
 import '../styles/site/fonts.css';
 import '../styles/site/tokens.css';
 import '../styles/site/base.css';
@@ -24,18 +22,12 @@ interface Props {
   description: string;
   /** Where the logo links to. */
   home?: string;
-  /** false keeps this page out of search results even after launch (review routes). */
+  /** false keeps this page out of search results even after launch (for example the 404 page). */
   index?: boolean;
   /** Social sharing image (root-relative); defaults to the studio portrait. */
   image?: string;
 }
-const {
-  title,
-  description,
-  home = url('/home-preview/'),
-  index = true,
-  image = '/images/site/og-default.jpg',
-} = Astro.props;
+const { title, description, home = url('/'), index = true, image = '/images/site/og-default.jpg' } = Astro.props;
 const indexable = SITE_LIVE && Boolean(Astro.site) && index;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL(asset(image), Astro.site).href : undefined;

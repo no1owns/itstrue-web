@@ -24,12 +24,12 @@ export default defineConfig({
     // published site any that no page uses.
     pruneUnusedMedia(),
     // Sitemap only at launch (SITE_LIVE=true): pre-launch builds publish none.
-    // Redirect stubs, the homepage review route and the older placeholder pages are not listed.
+    // Redirect stubs (including the old homepage review address and /epk/) and the older placeholder pages are not listed.
     ...(process.env.SITE_LIVE === 'true'
       ? [
           sitemap({
             filter: (page) =>
-              !/\/(entertainment|contact|home-preview)\/?$/.test(page) &&
+              !/\/(entertainment|contact|home-preview|epk)\/?$/.test(page) &&
               !/\/(events|music\/releases|podcasts)\/[^/]+\/?/.test(page),
           }),
         ]

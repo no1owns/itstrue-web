@@ -1,7 +1,7 @@
 ---
 // Footer, Figma 508:3681 (desktop) and 513:1489 (mobile).
 import Icon from './Icon.astro';
-import { footerExplore, footerBrands, previewSection } from '../../data/site';
+import { footerExplore, footerBrands, homeSection } from '../../data/site';
 import { brand, channels } from '../../data/home';
 import { asset } from '../../lib/paths';
 
@@ -25,7 +25,7 @@ const logo = asset('/images/brand/logo-wide-640.webp');
             <Icon name="tiktok" />
             <span class="vh">The Twins on TikTok (opens in a new tab)</span>
           </a>
-          <a class="f-all" href={previewSection('#follow')}>
+          <a class="f-all" href={homeSection('#follow')}>
             All channels
           </a>
         </div>

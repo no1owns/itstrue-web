@@ -1,34 +1,34 @@
 ---
-// It's True Entertainments homepage: owner-review preview of "Homepage Work 1"
-// (design handoff 2026-10-31). Pre-launch and noindex; not the final website.
-import ItsTrueLayout from '../layouts/ItsTrueLayout.astro';
-import Hero from '../components/itstrue/Hero.astro';
-import About from '../components/itstrue/About.astro';
-import WorkIndex from '../components/itstrue/WorkIndex.astro';
-import MusicSection from '../components/itstrue/MusicSection.astro';
-import PodcastSection from '../components/itstrue/PodcastSection.astro';
-import FashionSection from '../components/itstrue/FashionSection.astro';
-import MusicalSection from '../components/itstrue/MusicalSection.astro';
-import EventsSection from '../components/itstrue/EventsSection.astro';
-import BookingSection from '../components/itstrue/BookingSection.astro';
-import FollowSection from '../components/itstrue/FollowSection.astro';
-import ClosingCta from '../components/itstrue/ClosingCta.astro';
+// The It's True Entertainments homepage (Figma file bvX57yxJtz0jk28wVliaT5, frames
+// 508:3734 desktop and 526:429 mobile). Approved by the design lead and promoted to "/"
+// in Phase 8; it was served at /home-preview/ for review (that address now redirects here).
+// The earlier homepage is kept only in Git history (tag pre-homepage-promotion).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Hero from '../components/site/home/Hero.astro';
+import About from '../components/site/home/About.astro';
+import WorkIndex from '../components/site/home/WorkIndex.astro';
+import Music from '../components/site/home/Music.astro';
+import Podcast from '../components/site/home/Podcast.astro';
+import Fashion from '../components/site/home/Fashion.astro';
+import Musical from '../components/site/home/Musical.astro';
+import Services from '../components/site/home/Services.astro';
+import Follow from '../components/site/home/Follow.astro';
+import ClosingCta from '../components/site/home/ClosingCta.astro';
 import { brand } from '../data/home';
 ---
 
-<ItsTrueLayout
-  title={`${brand.name} | ${brand.tagline} (preview)`}
-  description="Acting, modeling, dance, music, hosting, production, podcast and fashion from Twin Chino and TwinCasso."
+<SiteLayout
+  title={`${brand.name} | ${brand.tagline}`}
+  description="Acting, modeling, dance, music, hosting, production, podcast and fashion from Twin Chino and Twin Casso."
 >
   <Hero />
   <About />
   <WorkIndex />
-  <MusicSection />
-  <PodcastSection />
-  <FashionSection />
-  <MusicalSection />
-  <EventsSection />
-  <BookingSection />
-  <FollowSection />
+  <Music />
+  <Podcast />
+  <Fashion />
+  <Musical />
+  <Services />
+  <Follow />
   <ClosingCta />
-</ItsTrueLayout>
+</SiteLayout>

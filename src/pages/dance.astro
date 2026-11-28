@@ -11,7 +11,7 @@ import ArtHero from '../components/site/interior/ArtHero.astro';
 import CtaBand from '../components/site/interior/CtaBand.astro';
 import Musical from '../components/site/home/Musical.astro';
 import Img from '../components/site/Img.astro';
-import { bookingHref, previewSection } from '../data/site';
+import { bookingHref, homeSection } from '../data/site';
 import { asset } from '../lib/paths';
 import { brand } from '../data/home';
 ---
@@ -80,7 +80,7 @@ import { brand } from '../data/home';
       </div>
     </section>
 
-    <Musical followHref={previewSection('#follow')} />
+    <Musical followHref={homeSection('#follow')} />
   </div>
 
   <CtaBand

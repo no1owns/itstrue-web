@@ -14,7 +14,7 @@ import CtaBand from '../../components/site/interior/CtaBand.astro';
 import Musical from '../../components/site/home/Musical.astro';
 import Button from '../../components/site/Button.astro';
 import Img from '../../components/site/Img.astro';
-import { nav, bookingHref, previewSection } from '../../data/site';
+import { nav, bookingHref, homeSection } from '../../data/site';
 import { brand } from '../../data/home';
 
 // Mosaic photographs, in Figma layer order (the first is the large one on mobile).
@@ -66,7 +66,7 @@ const mosaic = [
     </div>
   </ArtHero>
 
-  <Musical followHref={previewSection('#follow')} />
+  <Musical followHref={homeSection('#follow')} />
 
   <section class="sec evpast" aria-labelledby="past-h">
     <div class="wrap evpast__inner">
@@ -124,11 +124,9 @@ const mosaic = [
           <figcaption>Twin Chino and Twin Casso / Studio portrait</figcaption>
         </figure>
         <div class="press__panel">
-          <p class="eyebrow">Press requests</p>
+          <p class="eyebrow">Press &amp; media</p>
           <h3 class="display press__sub">Media &amp; press inquiries.</h3>
-          <p class="press__text">
-            Send interview, media and press requests through our inquiry form and we’ll follow up.
-          </p>
+          <p class="press__text">For press materials, interviews and media requests, please get in touch.</p>
           <Button href={bookingHref('press')} block>
             Press inquiries
           </Button>

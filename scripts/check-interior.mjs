@@ -3,7 +3,7 @@
 // Modeling, Events & Press, Services & Booking), the navigation that leads to them and the redirects
 // from the older addresses, in the built site (dist/), in Chromium:
 //  - every nav, menu and footer link resolves: each page at its final route, booking links with a
-//    valid ?type=, the rest to an existing section of the homepage preview
+//    valid ?type=, the rest to an existing section of the homepage
 //  - /entertainment/, /contact/ and the older placeholder pages redirect to their replacements
 //  - one h1 per page, no empty alt on content images, no autoplay, no embeds
 //  - no horizontal overflow from 320 to 1920 px, no console errors
@@ -60,6 +60,8 @@ const live = {
 const redirects = {
   '/entertainment/': '/our-work/',
   '/contact/': '/book/',
+  '/epk/': '/events/',
+  '/home-preview/': '/',
   '/events/placeholder-event/': '/events/',
   '/music/releases/placeholder-release/': '/music/',
   '/podcasts/placeholder-show/': '/podcasts/',
@@ -69,7 +71,7 @@ const redirects = {
 const inquiryValues = [...(await readFile('src/data/booking.ts', 'utf8')).matchAll(/value: '([a-z-]+)'/g)].map(
   (m) => m[1],
 );
-const preview = `${base}/home-preview/`;
+const home = `${base}/`;
 const pages = Object.values(live);
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -78,17 +80,17 @@ const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : undefined,
 );
 
-// ids on the homepage preview, for the interim links
+// ids on the homepage, for links to its sections
 const homeCtx = await browser.newContext();
 const homePage = await homeCtx.newPage();
-await homePage.goto(origin + preview);
+await homePage.goto(origin + home);
 const homeIds = new Set(await homePage.$$eval('[id]', (els) => els.map((e) => e.id)));
 await homeCtx.close();
 
 const widths = [320, 375, 390, 768, 1024, 1279, 1280, 1440, 1920];
 for (const width of widths) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
-  for (const route of [...pages, preview]) {
+  for (const route of [...pages, home]) {
     const page = await ctx.newPage();
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -104,11 +106,6 @@ for (const width of widths) {
     if (errors.length) fail(`${tag}: console errors: ${errors.join(' | ')}`);
 
     if (width === 1440 || width === 390) {
-      // reduced motion: nothing is animating or transitioning once the page has loaded
-      if (width === 1440) {
-        const running = await page.evaluate(() => document.getAnimations().length);
-        if (running) fail(`${tag}: ${running} animations run with prefers-reduced-motion: reduce`);
-      }
       // every image loads (scroll through so lazy images are requested)
       await page.evaluate(async () => {
         for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
@@ -121,12 +118,17 @@ for (const width of widths) {
         is.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
       );
       if (broken.length) fail(`${tag}: broken images: ${broken.join(', ')}`);
+      // reduced motion: nothing is animating or transitioning once the page has settled
+      if (width === 1440) {
+        const running = await page.evaluate(() => document.getAnimations().length);
+        if (running) fail(`${tag}: ${running} animations run with prefers-reduced-motion: reduce`);
+      }
       // links: header, mobile menu (hidden but present), footer, page content
       const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')));
       for (const href of hrefs) {
         if (/^(https:|mailto:|tel:)/.test(href)) continue;
         if (
-          /\/(entertainment|contact|epk)\//.test(href) ||
+          /\/(entertainment|contact|epk|home-preview)\//.test(href) ||
           /(music\/releases|podcasts\/[^/]+|events\/[^/]+)\//.test(href)
         )
           fail(`${tag}: link to a legacy page: ${href}`);
@@ -137,19 +139,17 @@ for (const width of widths) {
           fail(`${tag}: unexpected booking link ${href}`);
         if (href.startsWith('#')) {
           if (!(await page.$(href))) fail(`${tag}: in-page anchor ${href} has no target`);
-        } else if (href.startsWith(preview + '#')) {
-          if (!homeIds.has(href.slice(preview.length + 1)))
-            fail(`${tag}: ${href} has no target on the homepage preview`);
+        } else if (href.startsWith(home + '#')) {
+          if (!homeIds.has(href.slice(home.length + 1))) fail(`${tag}: ${href} has no target on the homepage`);
         }
       }
-      if (route !== preview) {
-        for (const target of Object.values(live)) {
-          if (target === route) continue;
-          if (!hrefs.includes(target)) fail(`${tag}: no link to ${target}`);
-        }
+      for (const target of Object.values(live)) {
+        if (target === route) continue;
+        if (!hrefs.includes(target)) fail(`${tag}: no link to ${target}`);
       }
+      if (route !== home && !hrefs.includes(home)) fail(`${tag}: no link to the homepage`);
     }
-    if (route !== preview && (width === 1440 || width === 390)) {
+    if (route !== home && (width === 1440 || width === 390)) {
       const text = await page.evaluate(() => document.querySelector('main').innerText);
       // No unfinished-looking copy anywhere: no placeholder labels, pending notes or internal annotations.
       if (
@@ -271,5 +271,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `Interior pages OK (${pages.length} pages × ${widths.length} widths, navigation, interaction and ${Object.keys(redirects).length} redirects).`,
+  `Interior pages OK (${pages.length + 1} pages × ${widths.length} widths, navigation, interaction and ${Object.keys(redirects).length} redirects).`,
 );

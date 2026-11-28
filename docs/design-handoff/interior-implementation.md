@@ -332,3 +332,25 @@ Method: per-page Figma comparisons were done as each page was built (earlier pha
 ### 9. Remaining launch blockers
 
 See [../launch-readiness.md](../launch-readiness.md), section 1 (homepage promotion, direct video URLs, factual confirmations, production-site redirect map, `/epk/` decision, browser and device QA, domain and DNS).
+
+## Phase 8: homepage promotion and final integration (2026-11-28)
+
+Supersedes every earlier reference in this file to `/home-preview/`, interim homepage-section links and `FINAL_ROUTES = false`. Launch state: [../launch-readiness.md](../launch-readiness.md); route map: [../routes-and-redirects.md](../routes-and-redirects.md).
+
+### 1. Homepage promoted to `/`
+
+- `src/pages/index.astro` is now the approved homepage (the same components, styles, content and assets that were served at `/home-preview/`; nothing was recreated). The root renders **pixel-identical** to the approved preview at 320, 375, 390, 768, 1024, 1279, 1280, 1440 and 1920 px (full-page screenshots compared before and after the change).
+- `/home-preview/` is a redirect stub to `/` (noindex, canonical to the homepage). The earlier homepage, its `src/components/itstrue/` sections, `ItsTrueLayout` and `src/styles/itstrue/` are removed from the active build; they remain in Git history (tag `pre-homepage-promotion`, commit `949a0fc`). The 404 page now uses the site layout (noindex).
+- `SiteLayout`'s default home link is `url('/')`; `src/data/site.ts` builds homepage-section links as `homeSection('#follow')` (formerly `previewSection`), which resolve to the root. No active navigation depends on `/home-preview/`; `check:interior` fails on any link to it.
+
+### 2. Final routing
+
+`FINAL_ROUTES = true`. All ten interior pages are reached by their final routes from the header, dropdowns, mobile menu, footer, Our Work cards and CTAs, and from the new homepage (verified by `check:interior`, which now also requires every page to link to the homepage and the homepage to link to every page). `/our-work/` is canonical and `/entertainment/` redirects. `/epk/` redirects to `/events/` and leaves the sitemap; verified press-kit source assets stay in the repository.
+
+### 3. Figma synchronization
+
+Reference frames re-read: Events desktop `350:623` (3,990 px tall; Listening Party section hidden), Events mobile `533:1785`, press component `511:1436`, Dance & Tap `346:265` / `533:1446`. The site matches: no Listening Party or proposed date, no review-pending copy, the press panel reads eyebrow "PRESS & MEDIA", "Media & press inquiries." and "For press materials, interviews and media requests, please get in touch." (updated from Phase 7's interim wording to the design's), the Dance caption is "Tap performance", and the Modeling and Events replacement photographs are in place. Shared components and photo masters were not touched.
+
+### 4. Validation
+
+`npm run validate` passes: lint, Prettier, `astro check`, inventory, build, links, withdrawn media, favicons, interior (11 pages at nine widths, 9 redirects), booking, SEO (11 pages, both launch states) and axe. See the launch-readiness QA section for gaps (Safari, Firefox, real devices, screen readers).

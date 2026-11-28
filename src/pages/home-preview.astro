@@ -1,34 +1,8 @@
 ---
-// Review route for the rebuilt It's True Entertainments homepage (Figma file
-// bvX57yxJtz0jk28wVliaT5, frames 508:3734 desktop and 526:429 mobile).
-// The existing homepage at "/" is untouched until this one is approved.
-import SiteLayout from '../layouts/SiteLayout.astro';
-import Hero from '../components/site/home/Hero.astro';
-import About from '../components/site/home/About.astro';
-import WorkIndex from '../components/site/home/WorkIndex.astro';
-import Music from '../components/site/home/Music.astro';
-import Podcast from '../components/site/home/Podcast.astro';
-import Fashion from '../components/site/home/Fashion.astro';
-import Musical from '../components/site/home/Musical.astro';
-import Services from '../components/site/home/Services.astro';
-import Follow from '../components/site/home/Follow.astro';
-import ClosingCta from '../components/site/home/ClosingCta.astro';
-import { brand } from '../data/home';
----
+// The approved homepage was reviewed here before it was promoted to "/" (Phase 8).
+// Anything still pointing at the review address is sent to the homepage (meta refresh in
+// the static build, noindex, canonical to "/").
+import { url } from '../lib/paths';
 
-<SiteLayout
-  index={false}
-  title={`${brand.name} | ${brand.tagline}`}
-  description="Acting, modeling, dance, music, hosting, production, podcast and fashion from Twin Chino and Twin Casso."
->
-  <Hero />
-  <About />
-  <WorkIndex />
-  <Music />
-  <Podcast />
-  <Fashion />
-  <Musical />
-  <Services />
-  <Follow />
-  <ClosingCta />
-</SiteLayout>
+return Astro.redirect(url('/'), 301);
+---

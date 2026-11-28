@@ -1,32 +1,25 @@
 ---
-// Shown by GitHub Pages for any address that doesn't exist. Uses the
-// homepage design; header and footer links point back to the homepage.
-import ItsTrueLayout from '../layouts/ItsTrueLayout.astro';
+// Shown by GitHub Pages for any address that doesn't exist. Uses the site design;
+// never indexed. The links point back to the homepage and the main pages.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/site/Button.astro';
 import { brand } from '../data/home';
+import { nav } from '../data/site';
 import { url } from '../lib/paths';
 ---
 
-<ItsTrueLayout
-  title={`Page not found | ${brand.name}`}
-  description="That page doesn't exist or has moved."
-  home={url('/')}
->
-  <section class="sec">
-    <div class="wrap">
-      <p class="k">Page not found</p>
-      <h1 class="st">That page doesn’t exist or has moved.</h1>
-      <p class="lede">Head back to the homepage to find what you’re looking for.</p>
-      <p class="back">
-        <a class="btn btn--primary btn--xl" href={url('/')}>
-          Back to the homepage <span aria-hidden="true">↗</span>
-        </a>
-      </p>
+<SiteLayout index={false} title={`Page not found | ${brand.name}`} description="That page doesn't exist or has moved.">
+  <section class="sec nf">
+    <div class="wrap nf__inner">
+      <p class="eyebrow">Page not found</p>
+      <h1 class="display nf__title">That page doesn’t exist or has moved.</h1>
+      <p class="nf__text">Head back to the homepage, or explore our work and get in touch.</p>
+      <div class="nf__actions">
+        <Button href={url('/')}>Back to the homepage</Button>
+        <Button href={nav.book.href} variant="secondary">
+          Book the twins
+        </Button>
+      </div>
     </div>
   </section>
-</ItsTrueLayout>
-
-<style>
-  .back {
-    margin-top: var(--space-8);
-  }
-</style>
+</SiteLayout>

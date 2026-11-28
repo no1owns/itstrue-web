@@ -3535,3 +3535,31 @@
     min-height: 44px;
   }
 }
+
+/* 404 page */
+.sec.nf {
+  padding-block: 64px;
+}
+.nf__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 40vh;
+  justify-content: center;
+}
+.nf__title {
+  --h-size: clamp(36px, 5vw, 72px);
+  --h-lh: 1.05;
+  max-width: 14em;
+}
+.nf__text {
+  font-size: clamp(17px, 1.39vw, 20px);
+  line-height: 1.4;
+  color: var(--support-muted-proposal);
+}
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}

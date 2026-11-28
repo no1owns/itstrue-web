@@ -1,3 +1,5 @@
+> **Update (Phase 8, 2026-11-28):** the approved homepage was promoted from `/home-preview/` to `/` (`src/pages/index.astro`); `/home-preview/` now redirects to `/`. The earlier homepage and its `src/components/itstrue/` sources were removed from the active build and remain in Git history (tag `pre-homepage-promotion`). References below to `/home-preview/` and `src/pages/home-preview.astro` describe the review stage. See [../routes-and-redirects.md](../routes-and-redirects.md).
+
 # Rebuilt homepage: implementation notes (2026-11-27)
 
 The homepage is rebuilt from the current Figma frames (desktop `508:3734`, mobile `526:429`) at a **separate review route**, `/home-preview/`. The existing homepage at `/` and every existing route are unchanged and keep working until the new one is approved. Both are `noindex, nofollow`.
