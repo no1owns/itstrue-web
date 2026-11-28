@@ -110,3 +110,80 @@ The Figma label is "Explore" on every card. Cards without a detail page or a rea
 | Retire or redirect `/music/releases/*` placeholder pages                                                                                              | Design lead |
 | Alt text review for the collage photographs (the descriptions say only what is visible)                                                               | Design lead |
 | Booking destination for "Book the twins" (currently the homepage quote-request section, an email)                                                     | Owner       |
+
+---
+
+# Batch 02 (2026-11-28): TwinWay Podcast, It's True Fashion, Acting
+
+Moneytakers cleanup, then three more interior pages from the current Figma frames. The homepage preview and `/` are unchanged. Every page is `noindex, nofollow`. This is a technical implementation for design review, not final owner publication approval. Dance & Tap, Modeling, Events & Press and Services & Booking are not started.
+
+| Page                | Route        | Staging URL                                       | Figma desktop / mobile |
+| ------------------- | ------------ | ------------------------------------------------- | ---------------------- |
+| TwinWay Podcast     | `/podcasts/` | <https://no1owns.github.io/itstrue-web/podcasts/> | `346:156` / `533:1303` |
+| It's True / Fashion | `/shop/`     | <https://no1owns.github.io/itstrue-web/shop/>     | `350:465` / `533:1198` |
+| Acting              | `/acting/`   | <https://no1owns.github.io/itstrue-web/acting/>   | `346:210` / `533:1368` |
+
+## Moneytakers: exclusive-music placeholder removed
+
+The "Website exclusives / Pending" panel is gone from every build (staging, development, production): no message, empty state or reserved space. The `ExclusiveTracks` component, its styles and the empty `exclusiveTracks` data were deleted rather than left unused (they are in git history before the removal commit if wanted). `check:interior` now fails if "exclusive", "pending", "coming soon" or "placeholder" copy appears on any interior page. Exclusive tracks and a player are a future phase, once approved audio, titles, artwork, credits and release information exist.
+
+## Components: reused and new
+
+**Reused unchanged:** `SiteLayout`, header and mobile menu, footer, `Img`, `Icon`, `Button` (with `external`), tokens, `.wrap` / `.eyebrow` / `.display` / `.sec` / `.reveal`, `ProfileCard`, `CtaBand`, `.flow` print-texture background, `tlink` text links, the baked Twin Chino and Twin Casso portraits.
+
+**Extended:** `CtaBand` gains the `center` variant (centred headline on the clouds texture, TwinWay), the `fashion` and `acting` page modifiers and an `action` label. `ProfileCard` gains `tag` and a `casting` variant. `Icon` gains `youtube` (Figma `508:3676`). Hero, collage, About and Moneytakers stages now size with `aspect-ratio` instead of `cqw` heights (the old rule left extra empty space under those heroes on screens wider than 1440 px).
+
+**New, in `src/components/site/interior/`:**
+
+| Component        | Used on                  | Figma source                                                                                                                                                                         |
+| ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ArtHero`        | TwinWay, Fashion, Acting | Hero `405:547`, Fashion campaign hero `350:473`, Acting hero `346:218`; one copy-and-artwork layout (phone stack, tablet two columns, 1440 stage) with the artwork supplied per page |
+| `ChannelCard`    | TwinWay                  | ITE / Web / Media / Official channel card `511:943`                                                                                                                                  |
+| `CollectionTabs` | Fashion                  | Collection tabs of the filter toolbar `365:494`, mobile `533:1212`                                                                                                                   |
+| `LookFigure`     | Fashion                  | Look `350:493` and garment `350:528` figures                                                                                                                                         |
+| `FaqList`        | Acting                   | ITE / Web / FAQ / Editorial answer row `511:896`                                                                                                                                     |
+
+## Page notes
+
+**TwinWay Podcast.** Hero illustration (`a1a31d59`, 1500 px) under the left scrim; "Watch. Follow. Connect." with two official channel cards (YouTube `@twinwaypodcast`, Instagram `twinway.podcast`, the owner-supplied links already on the homepage); centred "Join the conversation." CTA. No episodes, guests, dates, descriptions or players are shown, and no placeholder episode cards exist; a check fails the build if "episode" copy appears.
+
+**It's True / Fashion.** The property is It's True, slogan Spend Dat Bread. Hero cut-out on the studio backdrop with the bread mark and the two light streaks (desktop only), the men's collection photo, six looks and six garment details, then a quote-request CTA. The looks and details are crops of the Figma lookbook sheets (IMG_9559, IMG_9558) at the Figma crop boxes (`tools/images/build.mjs`, source crops in the batch notes), shipped at native size (324 px wide; Figma enlarges them to 420 px as well). The Figma notes say "Clothing concept, not inventory": there are no products, prices, sizes, stock, cart, checkout or purchase actions, and a check fails the build on commerce copy. The lookbook is a plain list of figures (`LookFigure`) so real products can replace it later without rebuilding the page.
+
+**Acting.** Presented as one of the twins' disciplines. Copy is exactly the Figma text: individual and duo casting inquiries, film, other screen projects and stage performance; the booking inquiry is the pathway. No credits, representation, awards or affiliations are claimed, and a check fails the build if such words appear. Casting profiles reuse `ProfileCard` and the baked Chino and Casso portraits (the Figma shader parameters on `330:19` are the same as About's). "Casting inquiries" and the CTA go to the booking pathway (the homepage quote-request section, an email) until the booking page exists.
+
+## Routes and navigation
+
+`src/data/site.ts` now switches `/podcasts/`, `/shop/` and `/acting/` on (links "live"); `FINAL_ROUTES` stays `false`. Live: About, Our Work (`/entertainment/`), Acting, Moneytakers, TwinWay Podcast, It's True. Still interim (homepage-preview sections, absolute paths): Dance & Tap (`#musical`), Modeling (`#work`), Events & Press (`#follow`), Book / Services & Contact (`#services`). Our Work cards now lead to the live pages for Music, Acting, Fashion and Podcast & Radio ("Explore"); Dance & Tap goes to the homepage `#musical` section; Modeling, Production & Engineering, Artist Development and Live Events & Hosting remain "Inquire". `check:interior` covers all six pages: every page links to every other live page from the header and footer, the Our Work dropdown opens by keyboard on an interior page, and the mobile menu routes About, Our Work, Moneytakers, TwinWay Podcast, It's True and Acting correctly. `/podcasts/[show]/...` and `/music/releases/...` (older placeholder pages) still build but nothing links to them; the check fails if anything does.
+
+### Decisions recorded for later batches (not implemented now)
+
+- **Our Work route:** accepted. `/our-work/` becomes the canonical URL at launch and `/entertainment/` is kept as a redirect to it. The route change, canonical tag and redirect are scheduled for the final integration phase; no competing page is added in this batch.
+- **Booking (next batches):** initial launch uses a prefilled `mailto:` inquiry. The visitor completes the form, selects Send Inquiry and their email application opens with the details filled in; they send the message themselves. No form service, backend, database or API. The recipient is the address the design lead supplied in the Phase 5 brief (not repeated here because this repository is public); it will be one central configuration value so it can change later. The form must not show a success message or imply automatic delivery. FormSubmit or another backend is deferred until after launch. Revised Figma designs: desktop `606:1759`, mobile `606:1833`, to be built in the Services & Booking batch. Until then the existing booking destinations are kept.
+
+## Deviations that need art-direction review
+
+1. **Tablet specimens.** The hero tablet frames for these three pages could not be located by node id; the established pattern (copy left, artwork right, same proportions as About, Our Work and Moneytakers) was applied. Sections below the heroes at 768-1279 are not Figma-specified.
+2. **TwinWay channel cards on mobile.** The mobile frame shows "Watch / YouTube" and "Follow / Instagram" as plain text; they are bordered link cards (as on desktop) so they read as links and are 44 px+ targets.
+3. **Fashion toolbar.** The Category and Style / material dropdowns are not built (the Figma note says they are design-only). The three collection tabs are links to the sections they name ("All collections" and "Men" to the men's section, "Women" to the lookbook); "All collections" keeps the selected look. On phone they are three equal bordered links as in the frame.
+4. **Fashion looks.** Look and garment names ("Noir fleece", "Burgundy lounge", ...) and the numbering are Figma's concept labels, not products. The crops are upscaled about 1.3x on desktop (as in Figma) because the source sheets are 1024 x 1536.
+5. **Fashion hero streaks** are two blurred SVGs from Figma, shown on desktop only; the cut-out's alpha is stacked three times as in the frame (the Figma frame stacks the layer three times).
+6. **Acting T.O.N.Y. poster.** The hero shows the supplied "T.O.N.Y. / Top of New York" poster three times on a night wall, unchanged, as in Figma (the layer is named "mockup concept, approval pending"). The page text says nothing about it. The poster itself carries a series name and credits text; what the project is and the twins' connection to it is not stated anywhere and needs the owner's confirmation before the poster is described or captioned further.
+7. **Acting FAQ on phone.** Figma shows the questions and answers as plain paragraphs; they keep the gold rule rows of the desktop design with bold questions.
+8. **Page texture.** The printed texture behind the TwinWay follow section and the Acting page appears from 768 px up; the mobile frames have none (as on Moneytakers).
+9. **Booking links** on these pages use the existing pathway (homepage quote-request section, which is an email) because the booking page is not built.
+
+## Validation
+
+`npm run validate` passes: lint, Prettier, `astro check`, inventory, build, links, withdrawn media, favicons, interior pages (6 pages at 320, 375, 390, 768, 1024, 1279, 1280, 1440, 1920: no overflow, no console errors, one `h1`, alt text, no embeds or autoplay, rel on new-tab links, no pending or placeholder copy, no commerce copy on Fashion, no episode copy on TwinWay, no unverified-claim words on Acting, navigation and menus) and axe on 18 pages.
+
+## Remaining content dependencies (batch 02)
+
+| Item                                                                                                                                    | Needed from         |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Verified TwinWay episodes, guests, dates and media (none shown); confirm the YouTube and Instagram handles                              | Owner               |
+| Confirm the TwinWay hero illustration may carry the title text of the show as its only caption                                          | Design lead         |
+| Fashion: whether the look and garment labels stay as concept labels; the plan for real products (platform, inventory, pricing)          | Owner / design lead |
+| Fashion: what the "Request a quote" and "Explore the lookbook" actions should lead to once a store or lookbook page exists              | Design lead         |
+| Acting: what the T.O.N.Y. poster represents and how it may be described; verified acting experience and credits, if any are to be shown | Owner               |
+| Acting: casting contact details beyond the booking pathway                                                                              | Owner               |
+| Booking recipient and form (decision recorded above), built in the Services & Booking batch                                             | Next batch          |

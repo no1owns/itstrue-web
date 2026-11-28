@@ -24,7 +24,9 @@ const height = kind === 'look' ? 583 : kind === 'tops' ? 470 : 660;
     width={324}
     height={height}
     sizes={
-      kind === 'look' ? '(min-width: 1280px) 420px, (min-width: 768px) 30vw, 169px' : '(min-width: 1280px) 200px, 110px'
+      kind === 'look'
+        ? '(min-width: 1280px) 420px, (min-width: 768px) 30vw, 169px'
+        : '(min-width: 1280px) 200px, (min-width: 1024px) 13vw, (min-width: 768px) 30vw, 110px'
     }
     {alt}
   />

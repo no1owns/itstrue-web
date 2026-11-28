@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the interior pages (About, Our Work, Moneytakers) and the navigation
+// Checks the interior pages (About, Our Work, Moneytakers, TwinWay, Fashion, Acting) and the navigation
 // that leads to them in the built site (dist/), in Chromium:
 //  - every nav, menu and footer link resolves: the three implemented pages at
 //    their routes, everything else to an existing section of the homepage preview
@@ -42,9 +42,16 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const live = { about: `${base}/about/`, work: `${base}/entertainment/`, music: `${base}/music/` };
+const live = {
+  about: `${base}/about/`,
+  work: `${base}/entertainment/`,
+  music: `${base}/music/`,
+  podcasts: `${base}/podcasts/`,
+  shop: `${base}/shop/`,
+  acting: `${base}/acting/`,
+};
 const preview = `${base}/home-preview/`;
-const pages = [live.about, live.work, live.music];
+const pages = Object.values(live);
 const problems = [];
 const fail = (msg) => problems.push(msg);
 
@@ -83,8 +90,8 @@ for (const width of widths) {
       for (const href of hrefs) {
         if (/^(https:|mailto:|tel:)/.test(href)) continue;
         if (
-          /\/(acting|dance|modeling|shop|book|contact|epk|events|podcasts)\//.test(href) ||
-          /music\/releases/.test(href)
+          /\/(dance|modeling|book|contact|epk|events)\//.test(href) ||
+          /(music\/releases|podcasts\/[^/]+)\//.test(href)
         )
           fail(`${tag}: link to an unfinished or legacy page: ${href}`);
         if (href.startsWith('#')) {
@@ -95,10 +102,9 @@ for (const width of widths) {
         }
       }
       if (route !== preview) {
-        for (const key of ['about', 'work', 'music']) {
-          const n = await page.$$eval(`a[href="${live[key]}"]`, (as) => as.length);
-          if (!n && key !== (route === live.about ? 'about' : route === live.work ? 'work' : 'music') && n === 0)
-            fail(`${tag}: no link to ${live[key]}`);
+        for (const target of Object.values(live)) {
+          if (target === route) continue;
+          if (!hrefs.includes(target)) fail(`${tag}: no link to ${target}`);
         }
       }
     }
@@ -106,6 +112,19 @@ for (const width of widths) {
       const text = await page.evaluate(() => document.querySelector('main').innerText);
       if (/exclusive|pending|coming soon|placeholder/i.test(text))
         fail(`${tag}: placeholder or pending copy on the page`);
+      // content guards: nothing that implies a store, published episodes or unverified credits
+      if (
+        route === live.shop &&
+        /add to (cart|bag)|checkout|buy now|in stock|sold out|\$\s?\d|\bsize\b|\bprice/i.test(text)
+      )
+        fail(`${tag}: commerce copy on the fashion page`);
+      if (route === live.podcasts && /\bepisodes?\b|\bguests?:|\bseason\b/i.test(text))
+        fail(`${tag}: episode copy on the podcast page`);
+      if (
+        route === live.acting &&
+        /\bawards?\b|represented by|\bagency\b|filmography|\bcredits?\b|\bstarring\b/i.test(text)
+      )
+        fail(`${tag}: unverified acting claims`);
       const h1 = await page.$$eval('h1', (hs) => hs.length);
       if (h1 !== 1) fail(`${tag}: ${h1} h1 elements`);
       const noAlt = await page.$$eval('img:not([alt])', (is) => is.length);
@@ -145,7 +164,14 @@ for (const width of widths) {
   const labels = await mp.$$eval('#site-menu .menu__list a', (as) =>
     Object.fromEntries(as.map((a) => [a.textContent.trim(), a.getAttribute('href')])),
   );
-  if (labels['About'] !== live.about || labels['Our Work'] !== live.work || labels['Moneytakers'] !== live.music)
+  if (
+    labels['About'] !== live.about ||
+    labels['Our Work'] !== live.work ||
+    labels['Moneytakers'] !== live.music ||
+    labels['TwinWay Podcast'] !== live.podcasts ||
+    labels['It’s True'] !== live.shop ||
+    labels['Acting'] !== live.acting
+  )
     fail(`about: mobile menu routes are wrong: ${JSON.stringify(labels)}`);
   await mp.keyboard.press('Escape');
   if (await mp.locator('#site-menu').evaluate((d) => d.open)) fail('about: Escape does not close the mobile menu');

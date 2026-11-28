@@ -90,3 +90,23 @@ Built with `tools/images/build.mjs` (same rules as above). All in `public/images
 | Moneytakers mark                                        | board 7, already shipped                                                                                      | `moneytakers-mark-480/960.webp`                                                       |
 
 The covers are the artwork exactly as shown in Figma; ownership classifications (owned, licensed, third-party) are not recorded here and were not invented. Cover `ea7bdf28` (Patwah) and the Chino portrait are not on the 50-item board; they were downloaded from the Figma frames. The two withdrawn photographs are not used (the guard passes).
+
+## Interior images, batch 02
+
+Same pipeline (`tools/images/build.mjs`), all in `public/images/site/`.
+
+| Use                                        | Source                                                                  | Files                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------- |
+| TwinWay hero illustration                  | board 9 (`a1a31d59`), 1500 x 761, already on the homepage               | `twinway-hero-640/960/1280/1500.webp`          |
+| Fashion studio backdrop                    | Figma-served `2fc36b42` (1024 x 683)                                    | `fashion-backdrop-640/1024.webp`               |
+| Fashion hero cut-out (IMG_9528)            | `38c905f1` (1536 x 1024, alpha stacked three times as in Figma)         | `fashion-cutout-768/1536.webp`                 |
+| Fashion bread mark                         | Figma-served `4243ed85` (153 x 120, alpha)                              | `fashion-bread-153.webp`                       |
+| Fashion streaks (2)                        | Figma SVGs `477:678`, `477:679`                                         | `fashion-streak-1.svg`, `fashion-streak-2.svg` |
+| Fashion men's concept photo                | `887c066f` (1536 x 1024)                                                | `fashion-men-640/960/1280.webp`                |
+| Fashion six looks                          | crops of the lookbook sheet `4cbb5da1` (1024 x 1536, IMG_9559)          | `look-01..06-324.webp`                         |
+| Fashion six garment details                | crops of the details sheet `eecb912d` (1024 x 1536, IMG_9558)           | `detail-01..06-324.webp`                       |
+| Acting night wall                          | Figma-served `8732542c` (1024 x 576; the original `e4d54f22` is warmer) | `acting-wall-640/1024.webp`                    |
+| Acting T.O.N.Y. poster (shown unchanged)   | board 48 (`02045e09`), 767 x 1181                                       | `acting-poster-404.webp`                       |
+| Printed texture, Chino and Casso portraits | already shipped (`mt-print-960`, `twin-chino`, `twin-casso`)            | no new files                                   |
+
+The look and detail crops use the Figma crop boxes (percentages on each tile) applied to the sheets at native resolution. Rights are the design lead's 2026-11-27 clearance; the two withdrawn photographs are not used and the guard passes.

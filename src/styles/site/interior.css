@@ -1625,7 +1625,7 @@
   left: -21.43%;
   width: 150%;
 }
-.fhero__streak {
+.ahero__art .fhero__streak {
   display: none;
 }
 @media (min-width: 1280px) {
@@ -1665,18 +1665,19 @@
     width: 105.83cqw;
     height: 70.63cqw;
   }
-  .fhero__streak {
+  .ahero__art .fhero__streak {
     display: block;
-    position: absolute;
+    inset: auto;
     max-width: none;
     height: auto;
+    object-fit: fill;
   }
-  .fhero__streak--1 {
+  .ahero__art .fhero__streak--1 {
     left: 45.24cqw;
     top: 42.43cqw;
     width: 27cqw;
   }
-  .fhero__streak--2 {
+  .ahero__art .fhero__streak--2 {
     left: 71.98cqw;
     top: 43.12cqw;
     width: 25.28cqw;

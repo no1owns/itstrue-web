@@ -108,3 +108,7 @@ Still open:
 ## Interior pages, batch 01 (2026-11-27)
 
 Figma access confirmed. Frames inspected in full (design context, screenshots, metadata, nested components): About `344:98` / `533:1005` / tablet hero `566:1903`; Our Work `347:281` / `533:1604` / `566:2022`; Moneytakers `350:382` / `533:1080` / `566:1918`; closing CTA variants `521:1499`, `521:1528`, `521:1545`, `533:1032`, `533:1157`, `533:1660`. Component masters and production asset sources were not moved, renamed, detached or deleted. All asset hashes (SHA-1 of the served file) match the export board except the Twin Chino portrait, which Figma serves re-rendered (see [interior-implementation.md](interior-implementation.md)). Side-by-side comparisons were taken at 1440 and 390 against the Figma screenshots; deviations are listed in that file.
+
+## Interior pages, batch 02 (2026-11-28)
+
+Figma access confirmed. Frames inspected in full (design context, export, nested components): TwinWay `346:156` / `533:1303`; Fashion `350:465` / `533:1198`; Acting `346:210` / `533:1368`. Component masters and production asset sources were not moved, renamed, detached or deleted. The Figma notes on the Fashion toolbar ("controls are design-only") and on the clothing crops ("clothing concept, not inventory") were followed. Revised booking frames `606:1759` and `606:1833` were noted for the Services & Booking batch and not read yet.

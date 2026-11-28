@@ -66,3 +66,7 @@ Unchanged elsewhere in this file: form service, commerce platform, domain and DN
 ## Interior pages, batch 01 (2026-11-27)
 
 About, Our Work and Moneytakers are built and awaiting design review (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md) for the full list). Open: verify the nine release titles, years and Apple Music links; per-video YouTube links; detail pages or "Inquire" for Acting, Modeling, Production & Engineering, Artist Development and Live Events & Hosting; final Our Work route (`/our-work/` recommended) and redirect plan; retire `/music/releases/*`. Not started: TwinWay, Fashion, Acting, Dance, Modeling, Events & Press, Services & Booking.
+
+## Interior pages, batch 02 (2026-11-28)
+
+TwinWay Podcast, It's True / Fashion and Acting are built and awaiting design review; the Moneytakers exclusive-music placeholder is removed (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md), batch 02). Open: verified TwinWay episodes, guests and dates; Fashion product plan (labels are concepts, no commerce); what the T.O.N.Y. poster on Acting represents and any verified acting credits. Decisions recorded: `/our-work/` canonical at launch with `/entertainment/` redirect (scheduled for the final integration phase); booking by prefilled `mailto:` with one central recipient value, built in the Services & Booking batch, no form service until after launch. Not started: Dance & Tap, Modeling, Events & Press, Services & Booking.

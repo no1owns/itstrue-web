@@ -26,7 +26,12 @@ export const disciplines: Discipline[] = [
     href: url('/music/'),
     action: 'Explore',
   },
-  { title: 'Acting', text: 'Screen and stage work, casting and performance.', href: inquire, action: 'Inquire' },
+  {
+    title: 'Acting',
+    text: 'Screen and stage work, casting and performance.',
+    href: url('/acting/'),
+    action: 'Explore',
+  },
   {
     title: 'Dance & Tap',
     text: 'Tap, hip-hop and live performance.',
@@ -37,13 +42,13 @@ export const disciplines: Discipline[] = [
   {
     title: 'Fashion',
     text: 'It’s True / Spend Dat Bread lookbook.',
-    href: previewSection('#fashion'),
+    href: url('/shop/'),
     action: 'Explore',
   },
   {
     title: 'Podcast & Radio',
     text: 'TwinWay conversations and media appearances.',
-    href: previewSection('#podcast'),
+    href: url('/podcasts/'),
     action: 'Explore',
   },
   {
