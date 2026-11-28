@@ -1,4 +1,4 @@
-> **Update (Phase 8, 2026-11-28):** the approved homepage was promoted from `/home-preview/` to `/` (`src/pages/index.astro`); `/home-preview/` now redirects to `/`. The earlier homepage and its `src/components/itstrue/` sources were removed from the active build and remain in Git history (tag `pre-homepage-promotion`). References below to `/home-preview/` and `src/pages/home-preview.astro` describe the review stage. See [../routes-and-redirects.md](../routes-and-redirects.md).
+> **Update (Phase 8, 2026-11-28):** the approved homepage was promoted from `/home-preview/` to `/` (`src/pages/index.astro`); `/home-preview/` now redirects to `/`. The earlier homepage and its `src/components/itstrue/` sources were removed from the active build and remain in Git history (commit `949a0fc`). References below to `/home-preview/` and `src/pages/home-preview.astro` describe the review stage. See [../routes-and-redirects.md](../routes-and-redirects.md).
 
 # Rebuilt homepage: implementation notes (2026-11-27)
 

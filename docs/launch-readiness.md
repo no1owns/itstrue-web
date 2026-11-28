@@ -71,7 +71,7 @@ Unchanged and tested (`npm run check:booking`). "Send inquiry" validates the req
 
 ## 8. Rollback
 
-- **Code:** every change is a commit on `main`; the staging state before the homepage promotion is tagged `pre-homepage-promotion` (commit `949a0fc`: old homepage at `/`, approved homepage at `/home-preview/`). A revert plus the normal deploy restores it in about two minutes.
+- **Code:** every change is a commit on `main`; the staging state before the homepage promotion is at commit `949a0fc` (old homepage at `/`, approved homepage at `/home-preview/`). A revert plus the normal deploy restores it in about two minutes.
 - **Indexing:** `SITE_LIVE` is a repository variable; setting it back to `false` and redeploying restores `noindex` and `Disallow: /`. Search engines may take days to drop pages already crawled, so do not flip it casually.
 - **DNS:** keep the old records and a low TTL until the new site is verified; reverting the records rolls the domain back.
 - **Redirects:** committed with the launch, so a revert removes them with it.

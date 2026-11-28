@@ -340,7 +340,7 @@ Supersedes every earlier reference in this file to `/home-preview/`, interim hom
 ### 1. Homepage promoted to `/`
 
 - `src/pages/index.astro` is now the approved homepage (the same components, styles, content and assets that were served at `/home-preview/`; nothing was recreated). The root renders **pixel-identical** to the approved preview at 320, 375, 390, 768, 1024, 1279, 1280, 1440 and 1920 px (full-page screenshots compared before and after the change).
-- `/home-preview/` is a redirect stub to `/` (noindex, canonical to the homepage). The earlier homepage, its `src/components/itstrue/` sections, `ItsTrueLayout` and `src/styles/itstrue/` are removed from the active build; they remain in Git history (tag `pre-homepage-promotion`, commit `949a0fc`). The 404 page now uses the site layout (noindex).
+- `/home-preview/` is a redirect stub to `/` (noindex, canonical to the homepage). The earlier homepage, its `src/components/itstrue/` sections, `ItsTrueLayout` and `src/styles/itstrue/` are removed from the active build; they remain in Git history (last commit before the promotion: `949a0fc`). The 404 page now uses the site layout (noindex).
 - `SiteLayout`'s default home link is `url('/')`; `src/data/site.ts` builds homepage-section links as `homeSection('#follow')` (formerly `previewSection`), which resolve to the root. No active navigation depends on `/home-preview/`; `check:interior` fails on any link to it.
 
 ### 2. Final routing

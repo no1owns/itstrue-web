@@ -45,4 +45,4 @@ Until `SITE_LIVE=true`, every page is `noindex` and `robots.txt` disallows all. 
 
 ## Adding or changing a route
 
-Add the page under `src/pages`, add a link in `src/data/site.ts`, add the route to `live` in `scripts/check-interior.mjs` and to `pages` in `scripts/check-seo.mjs`. For a retired address add a stub (copy `src/pages/contact.astro`) and an entry in the `redirects` table of `check-interior.mjs`. Old homepage source: Git tag `pre-homepage-promotion`.
+Add the page under `src/pages`, add a link in `src/data/site.ts`, add the route to `live` in `scripts/check-interior.mjs` and to `pages` in `scripts/check-seo.mjs`. For a retired address add a stub (copy `src/pages/contact.astro`) and an entry in the `redirects` table of `check-interior.mjs`. Old homepage source: commit `949a0fc` (the last commit before the promotion).
