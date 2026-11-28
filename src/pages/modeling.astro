@@ -1,8 +1,8 @@
 ---
 // Modeling (Figma 350:565 desktop, 533:1531 mobile). Portraits of the twins,
 // individually and together, and a modeling inquiry pathway. The two withdrawn
-// photographs are not used; the photograph next to "Beyond the frame" has not
-// been chosen yet, so a clearly labelled placeholder stands in for it.
+// photographs are not used. The photograph next to "Beyond the frame" is IMG_9555
+// (outdoor duo), selected by the design lead in Phase 7.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ArtHero from '../components/site/interior/ArtHero.astro';
 import GoldBand from '../components/site/interior/GoldBand.astro';
@@ -143,10 +143,16 @@ const gallery = [
           Request a quote
         </Button>
       </div>
-      <div class="mbeyond__ph reveal" role="img" aria-label="Placeholder: modeling photograph to be selected">
-        <p>Placeholder</p>
-        <p>Modeling photograph to be selected</p>
-      </div>
+      <figure class="mbeyond__photo reveal">
+        <Img
+          name="model-beyond"
+          widths={[668, 1336]}
+          width={1336}
+          height={891}
+          sizes="(min-width: 1280px) 668px, (min-width: 768px) 52vw, calc(100vw - 40px)"
+          alt="The twins standing together outdoors on pale stone steps in coordinated casual clothing, one in a white tee and blue jeans, the other in a black tee and black jeans"
+        />
+      </figure>
     </div>
   </section>
 

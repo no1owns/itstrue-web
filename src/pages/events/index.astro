@@ -1,15 +1,13 @@
 ---
 // Events & Press (Figma 350:623 desktop, 533:1785 mobile).
-// Only information the design lead has supplied is shown, and each kind is kept
-// apart:
-//  - "Upcoming": one proposed date that is still pending confirmation, labelled as
-//    such; no venue, ticket link or flyer is claimed.
-//  - the planned Trap Tap Twins production (shared with Dance & Tap)
+// Only information the design lead has supplied is shown, and each kind is kept apart:
+//  - the planned Trap Tap Twins production (shared with Dance & Tap), marked as planned
 //  - "Past appearances": photographs only, with no invented captions or coverage
-//  - "Press & media": an inquiry pathway; no press coverage, quotes or press kit
-//    is listed because none has been supplied.
-// The photograph that used to sit beside the press inquiry copy was withdrawn; a
-// clearly labelled placeholder stands in for it and its old caption is removed.
+//  - "Press & media": an inquiry pathway with the selected studio portrait; no press
+//    coverage, quotes or press kit is listed because none has been supplied.
+// No upcoming date is shown: the earlier "proposed" Listening Party date was not confirmed
+// for publication (Phase 7) and nothing replaces it until a verified date, venue and status
+// are supplied.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ArtHero from '../../components/site/interior/ArtHero.astro';
 import CtaBand from '../../components/site/interior/CtaBand.astro';
@@ -68,32 +66,6 @@ const mosaic = [
     </div>
   </ArtHero>
 
-  <section class="sec evup" aria-labelledby="up-h">
-    <div class="wrap evup__inner">
-      <p class="eyebrow">Upcoming</p>
-      <h2 class="display evup__title reveal" id="up-h">
-        Stay in the loop.
-      </h2>
-      <div class="evup__row">
-        <figure class="evup__fig reveal">
-          <Img
-            name="ev-upcoming"
-            widths={[455, 910]}
-            width={910}
-            height={512}
-            sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, calc(100vw - 40px)"
-            alt="Group of people posed together on a stage in front of a dark curtain"
-          />
-        </figure>
-        <div class="evup__notice reveal">
-          <p class="eyebrow evup__date">28 Nov 2026 / Proposed date</p>
-          <h3 class="display evup__name">Moneytakers Listening Party.</h3>
-          <p class="evup__text">Event status, venue, flyer and ticket information are pending confirmation.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <Musical followHref={previewSection('#follow')} />
 
   <section class="sec evpast" aria-labelledby="past-h">
@@ -138,14 +110,25 @@ const mosaic = [
         Contact It’s True Entertainments for interviews, media requests and press inquiries.
       </p>
       <div class="press__row">
-        <div class="press__ph reveal" role="img" aria-label="Placeholder: photograph to be selected">
-          <p>Placeholder</p>
-          <p>Photograph to be selected</p>
-        </div>
+        <figure class="press__fig reveal">
+          <div class="press__photo">
+            <Img
+              name="ev-press-photo"
+              widths={[660, 1320]}
+              width={1320}
+              height={882}
+              sizes="(min-width: 1280px) 660px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+              alt="Twin Chino and Twin Casso in a studio portrait, two men with long locs looking toward each other against a dark curtain"
+            />
+          </div>
+          <figcaption>Twin Chino and Twin Casso / Studio portrait</figcaption>
+        </figure>
         <div class="press__panel">
-          <p class="eyebrow">Press kit / review pending</p>
+          <p class="eyebrow">Press requests</p>
           <h3 class="display press__sub">Media &amp; press inquiries.</h3>
-          <p class="press__text">Approved photography, bios and press materials will be available after review.</p>
+          <p class="press__text">
+            Send interview, media and press requests through our inquiry form and we’ll follow up.
+          </p>
           <Button href={bookingHref('press')} block>
             Press inquiries
           </Button>

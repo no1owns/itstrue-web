@@ -139,8 +139,6 @@ const jobs = [
     opts: { quality: 80 },
   },
   { name: 'ev-5365', src: 'p7/src/IMG_5365.jpeg', widths: [350, 700], opts: { quality: 80 } },
-  // Upcoming photograph: video poster IMG_0499 (hash 907e1caf), nodes 361:746 / 533:1810
-  { name: 'ev-upcoming', src: 'figma_raw/907e1caf.jpeg', widths: [455, 910], opts: { quality: 80 } },
   // Past appearances: poster Captions_F498B9(1) (26623f8d) and photo IMG_6805 (0301e2c9), nodes 511:1423 / 511:1424
   // Both sources carry borders that are not part of the photograph (letterbox bars and a dark frame on the
   // poster; white bands above and below the DJ photo). They are cropped out at the source, to the 646:400
@@ -167,6 +165,11 @@ const jobs = [
     opts: { quality: 80 },
     flat: true,
   },
+  // Phase 7 replacement photographs, selected by the design lead (original bytes, hashes in the Figma master)
+  // Modeling "Beyond the frame": IMG_9555 outdoor duo (887c066f, 1536 x 1024), Figma 320:36 / 356:497 / 533:1564
+  { name: 'model-beyond', src: 'figma_raw/887c066f.png', widths: [668, 1336], opts: { quality: 82 }, flat: true },
+  // Events "Media resources": ALP05153 studio duo portrait (448a25d6, 1616 x 1080), Figma 320:28 / 511:1442 / 533:1844
+  { name: 'ev-press-photo', src: 'figma_raw/448a25d6.jpeg', widths: [660, 1320], opts: { quality: 82 } },
   // Press and media resources background, node 507:1023 (hash ea3f1d79, near-black vignette)
   { name: 'ev-press-tex', src: 'figma_raw/ea3f1d79.png', widths: [640, 960, 1254], opts: { quality: 70 }, flat: true },
 ];
