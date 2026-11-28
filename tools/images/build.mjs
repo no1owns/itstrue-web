@@ -93,14 +93,14 @@ const jobs = [
   // with the Figma triple-stacked alpha; studio backdrop; men's concept photo
   ...Array.from({ length: 6 }, (_, i) => ({
     name: `look-0${i + 1}`,
-    src: `p5/fa/out/look-0${i + 1}.png`,
+    src: `p5/fa/out2/look-0${i + 1}.png`,
     widths: [324],
     opts: { quality: 84 },
     flat: true,
   })),
   ...Array.from({ length: 6 }, (_, i) => ({
     name: `detail-0${i + 1}`,
-    src: `p5/fa/out/detail-0${i + 1}.png`,
+    src: `p5/fa/out2/detail-0${i + 1}.png`,
     widths: [324],
     opts: { quality: 84 },
     flat: true,

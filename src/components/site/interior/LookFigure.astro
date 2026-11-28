@@ -13,7 +13,7 @@ interface Props {
   index?: number;
 }
 const { image, alt, name, no, kind, index = 0 } = Astro.props;
-const height = kind === 'look' ? 583 : kind === 'tops' ? 470 : 660;
+const height = kind === 'look' ? 583 : kind === 'tops' ? 462 : 650;
 ---
 
 <li class:list={['figure', `figure--${kind}`, 'reveal']} style={`--i:${index % 3}`}>

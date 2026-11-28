@@ -1912,10 +1912,10 @@
   aspect-ratio: 324 / 583;
 }
 .figure--tops .figure__img {
-  aspect-ratio: 324 / 470;
+  aspect-ratio: 324 / 462;
 }
 .figure--bottoms .figure__img {
-  aspect-ratio: 324 / 660;
+  aspect-ratio: 324 / 650;
 }
 .figure__no {
   font-family: var(--font-mono);
