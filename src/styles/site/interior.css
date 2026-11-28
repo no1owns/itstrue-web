@@ -141,12 +141,7 @@
     position: relative;
     padding: 0;
     container-type: inline-size;
-    height: 56.53cqw;
-  }
-  @supports not (width: 1cqw) {
-    .pghero__stage {
-      height: 814px;
-    }
+    aspect-ratio: 1440 / 814;
   }
   .pghero__copy {
     display: contents;
@@ -479,12 +474,7 @@
     position: relative;
     padding: 0;
     container-type: inline-size;
-    height: 59.03cqw;
-  }
-  @supports not (width: 1cqw) {
-    .collage__stage {
-      height: 850px;
-    }
+    aspect-ratio: 1440 / 850;
   }
   .collage__copy,
   .collage__title,
@@ -790,12 +780,7 @@
     position: relative;
     padding: 0;
     container-type: inline-size;
-    height: 50cqw;
-  }
-  @supports not (width: 1cqw) {
-    .mhero__stage {
-      height: 720px;
-    }
+    aspect-ratio: 1440 / 720;
   }
   .mhero__art {
     position: absolute;
@@ -1294,5 +1279,323 @@
   .pghero__img {
     -webkit-mask-image: linear-gradient(to right, #000 94%, transparent);
     mask-image: linear-gradient(to right, #000 94%, transparent);
+  }
+}
+
+/* ---------- shared copy-and-artwork hero (TwinWay, Fashion, Acting) ---------- */
+.ahero {
+  background: var(--ground);
+  padding-block: 32px 40px;
+}
+.ahero__stage {
+  display: grid;
+  gap: 24px;
+  width: min(100%, var(--max));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.ahero__copy {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+.ahero__art {
+  order: 2;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--art-ar-m, 350 / 185);
+  background: var(--ground);
+}
+.ahero__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ahero__title {
+  --h-size: 40px;
+  --h-lh: 1.05;
+}
+.ahero__title span {
+  display: block;
+}
+.ahero__lede {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--support-muted-proposal);
+}
+@media (min-width: 768px) {
+  .ahero {
+    padding-block: 56px;
+  }
+  .ahero__stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+  }
+  .ahero__copy {
+    order: 0;
+    gap: 14px;
+  }
+  .ahero__art {
+    order: 0;
+    aspect-ratio: var(--art-ar-t, 364 / 250);
+  }
+  .ahero__title {
+    --h-size: clamp(36px, 5.2vw, 88px);
+    --h-lh: 1.06;
+  }
+  .ahero__lede {
+    font-size: clamp(17px, 1.39vw, 20px);
+    line-height: 1.3;
+  }
+  .ahero__btn.btn--block {
+    width: 100%;
+    margin-top: 6px;
+  }
+}
+@media (min-width: 1280px) {
+  .ahero {
+    padding: 0;
+  }
+  .ahero__stage {
+    display: block;
+    position: relative;
+    padding: 0;
+    container-type: inline-size;
+    aspect-ratio: var(--stage-ar, 1440 / 760);
+  }
+  .ahero__art {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .ahero__copy {
+    position: absolute;
+    left: 4.44cqw;
+    top: var(--copy-top, 12cqw);
+    width: var(--copy-w, 42.4cqw);
+    z-index: 1;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .ahero__eyebrow {
+    font-size: 14px;
+  }
+  .ahero__title {
+    --h-size: 6.11cqw;
+    --h-lh: 1.057;
+  }
+  .ahero__lede {
+    max-width: var(--lede-w, 550px);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ink-ivory);
+  }
+  .ahero__btn.btn--block {
+    width: 246px;
+    margin-top: 0;
+  }
+}
+@media (min-width: 1441px) {
+  .ahero__art {
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
+}
+
+/* TwinWay (Figma 405:547): full-bleed illustration under a left-to-right scrim */
+.ahero--twinway {
+  --stage-ar: 1440 / 760;
+  --copy-top: 12.01cqw;
+  --copy-w: 42.4cqw;
+}
+@media (min-width: 1280px) {
+  .ahero--twinway .ahero__art::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 62.5%;
+    background: linear-gradient(to right, #101011 0%, rgba(16, 16, 17, 0.87) 55%, rgba(16, 16, 17, 0) 100%);
+  }
+}
+
+/* ---------- official channel cards (Figma 511:943) ---------- */
+.ccards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.ccard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--ground);
+  border: 1px solid var(--border-proposal);
+  transition: background-color var(--t-fast) ease;
+}
+.ccard__icon {
+  flex: none;
+  color: var(--ink-ivory);
+  align-self: flex-start;
+}
+.ccard__copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ccard__action {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+.ccard__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-ivory);
+}
+.ccard__text {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--support-muted-proposal);
+}
+.ccard__arrow {
+  flex: none;
+  color: var(--gold-primary);
+  align-self: flex-start;
+}
+.ccard__arrow path {
+  stroke-width: 2.6;
+}
+.ccard__link {
+  position: absolute;
+  inset: 0;
+  outline: none;
+}
+.ccard:has(.ccard__link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .ccard:hover {
+    background: var(--surface);
+  }
+  .ccard:hover .ccard__name {
+    color: var(--gold-primary);
+  }
+}
+@media (min-width: 768px) {
+  .ccard {
+    gap: 24px;
+    padding: 24px 32px;
+    align-items: center;
+  }
+  .ccard__icon,
+  .ccard__arrow {
+    align-self: center;
+  }
+  .ccard__name {
+    font-size: clamp(26px, 2.36vw, 34px);
+  }
+  .ccard__action {
+    font-size: 13px;
+  }
+}
+
+/* ---------- TwinWay: watch and follow ---------- */
+.flow.watch {
+  gap: 0;
+  padding-block: 40px;
+}
+.flow .watch__inner {
+  display: grid;
+  gap: 24px;
+}
+.watch__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.watch__title {
+  --h-size: 40px;
+  --h-lh: 1.05;
+}
+.watch__title span {
+  display: block;
+}
+.watch__text {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--support-muted-proposal);
+}
+@media (min-width: 768px) {
+  .flow.watch {
+    padding-block: 64px;
+  }
+  .flow .watch__inner {
+    gap: 40px;
+  }
+  .watch__intro {
+    gap: 22px;
+  }
+  .watch__title {
+    --h-size: clamp(40px, 4.65vw, 67px);
+    --h-lh: 1.06;
+  }
+  .watch__text {
+    font-size: clamp(17px, 1.39vw, 20px);
+    line-height: 1.3;
+    color: var(--ink-ivory);
+    max-width: 600px;
+  }
+}
+@media (min-width: 1024px) {
+  .flow.watch {
+    padding-block: 90px;
+  }
+  .flow .watch__inner {
+    grid-template-columns: minmax(0, 625px) minmax(0, 615px);
+    column-gap: 64px;
+    align-items: center;
+  }
+}
+
+/* ---------- centred CTA band (TwinWay, Figma 365:577 / 533:1327) ---------- */
+.band--center .band__tex {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .band--center .band__tex {
+    opacity: 0.78;
+  }
+  .band--center {
+    padding-block: 56px;
+  }
+  .band--center .band__grid {
+    justify-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .band--center .band__title {
+    --h-size: clamp(40px, 5.28vw, 76px);
+    --h-lh: 1.118;
+  }
+  .band--center .band__lede {
+    max-width: 1000px;
   }
 }

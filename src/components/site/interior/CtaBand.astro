@@ -4,14 +4,15 @@
 // CTA; the texture and optional photo differ per page.
 //  - "film":  film-burn texture + a photo (About, Our Work)
 //  - "print": printed distress texture, text only (Moneytakers)
+//  - "center": centred typographic CTA on the clouds texture (TwinWay, 365:577)
 import Img from '../Img.astro';
 import Button from '../Button.astro';
 import { nav } from '../../../data/site';
 
 interface Props {
-  variant: 'film' | 'print';
+  variant: 'film' | 'print' | 'center';
   /** Modifier for the page-specific measures: about | work | music */
-  page: 'about' | 'work' | 'music';
+  page: 'about' | 'work' | 'music' | 'twinway' | 'fashion' | 'acting';
   eyebrow?: string;
   /** Heading lines, one per line on desktop. */
   lines: string[];
@@ -20,10 +21,12 @@ interface Props {
   id: string;
 }
 const { variant, page, eyebrow = 'Book the twins', lines, lede, photo, id } = Astro.props;
-const texture =
-  variant === 'film'
-    ? { name: 'cta-film', widths: [640, 960, 1254], size: 1254 }
-    : { name: 'mt-print', widths: [960], size: 960 };
+const textures = {
+  film: { name: 'cta-film', widths: [640, 960, 1254], size: 1254 },
+  print: { name: 'mt-print', widths: [960], size: 960 },
+  center: { name: 'cta-texture', widths: [640, 960, 1254], size: 1254 },
+};
+const texture = textures[variant];
 ---
 
 <section class:list={['band', `band--${variant}`, `band--${page}`]} aria-labelledby={id}>

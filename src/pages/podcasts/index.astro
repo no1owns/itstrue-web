@@ -1,53 +1,91 @@
 ---
-import { url } from '../../lib/paths';
-import { getEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/layout/PageHeader.astro';
-import Section from '../../components/content/Section.astro';
-import EmptyState from '../../components/layout/EmptyState.astro';
-import ShowCard from '../../components/cards/ShowCard.astro';
-import EpisodeCard from '../../components/cards/EpisodeCard.astro';
-import { getShows, getEpisodes } from '../../lib/content';
+// TwinWay Podcast (Figma 346:156 desktop, 533:1303 mobile). A media property
+// of It's True Entertainments. Only the official YouTube and Instagram channels
+// are linked; no episodes, guests, dates or players are shown because none are
+// verified.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArtHero from '../../components/site/interior/ArtHero.astro';
+import ChannelCard from '../../components/site/interior/ChannelCard.astro';
+import CtaBand from '../../components/site/interior/CtaBand.astro';
+import Img from '../../components/site/Img.astro';
+import { channels } from '../../data/home';
+import { asset } from '../../lib/paths';
+import { brand } from '../../data/home';
 
-const division = await getEntry('divisions', 'podcasts');
-const name = division?.data.name ?? 'Podcasts';
-const shows = await getShows();
-const showTitles = new Map(shows.map((s) => [s.id, s.data.title]));
-const latest = (await getEpisodes()).slice(0, 6);
+const c = channels.twinway;
 ---
 
-<BaseLayout title={name} description={division?.data.description}>
-  <PageHeader title={name} intro={division?.data.tagline} />
+<SiteLayout
+  title={`TwinWay Podcast | ${brand.name}`}
+  description="TwinWay Podcast: candid conversations with artists, entrepreneurs and community voices, hosted by Twin Chino and Twin Casso."
+>
+  <ArtHero
+    id="tw-h1"
+    page="twinway"
+    eyebrow="TwinWay Podcast"
+    lines={['TwinWay', 'Podcast.']}
+    lede="Candid conversations with artists, entrepreneurs and community voices."
+    cta={{ label: 'Watch on YouTube', href: c.youtube, external: true }}
+  >
+    <Img
+      slot="art"
+      name="twinway-hero"
+      widths={[640, 960, 1280, 1500]}
+      width={1500}
+      height={761}
+      sizes="(min-width: 1280px) 100vw, (min-width: 768px) 52vw, calc(100vw - 40px)"
+      alt="Illustrated artwork of Twin Chino and Twin Casso, one in sunglasses, with studio microphones beneath a golden crown against a glowing city skyline"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </ArtHero>
 
-  <Section id="shows" title="Shows">
-    {shows.length ? (
-      <ul class="grid">
-        {shows.map((show) => (
-          <li>
-            <ShowCard show={show} />
-          </li>
-        ))}
+  <section
+    class="flow watch"
+    style={`--tile:url(${asset('/images/site/mt-print-960.webp')})`}
+    aria-labelledby="watch-h"
+  >
+    <div class="wrap watch__inner">
+      <div class="watch__intro reveal">
+        <p class="eyebrow">Follow the conversation</p>
+        <h2 class="display watch__title" id="watch-h">
+          <span>Watch.</span>
+          <span>Follow.</span>
+          <span>Connect.</span>
+        </h2>
+        <p class="watch__text">
+          Twin Chino and Twin Casso bring their shared creative journey to conversations about music, performance,
+          entrepreneurship and culture. Explore TwinWay on its official YouTube and Instagram channels.
+        </p>
+      </div>
+      <ul class="ccards">
+        <ChannelCard
+          index={0}
+          icon="youtube"
+          action="Watch"
+          name="YouTube"
+          scope="TwinWay"
+          text="Watch video content on the TwinWay channel."
+          href={c.youtube}
+        />
+        <ChannelCard
+          index={1}
+          icon="instagram"
+          action="Follow"
+          name="Instagram"
+          scope="TwinWay"
+          text="Follow the hosts and see updates from TwinWay."
+          href={c.instagram}
+        />
       </ul>
-    ) : (
-      <EmptyState message="No shows published yet." />
-    )}
-  </Section>
+    </div>
+  </section>
 
-  {latest.length > 0 && (
-    <Section id="latest" title="Latest episodes">
-      <ul class="grid">
-        {latest.map((e) => (
-          <li>
-            <EpisodeCard episode={e} showTitle={showTitles.get(e.data.show.id)} />
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
-
-  <Section id="guest" title="Be on a show">
-    <a class="button button--ghost" href={url('/book/?type=podcast')}>
-      Guest and sponsorship inquiries
-    </a>
-  </Section>
-</BaseLayout>
+  <CtaBand
+    id="cta-h"
+    variant="center"
+    page="twinway"
+    lines={['Join the conversation.']}
+    lede="For guest inquiries, hosting, interviews and media collaborations, request a quote."
+  />
+</SiteLayout>

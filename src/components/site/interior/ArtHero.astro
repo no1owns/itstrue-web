@@ -1,0 +1,42 @@
+---
+// Copy-and-artwork hero shared by TwinWay, It's True Fashion and Acting
+// (Figma 405:547, 533:1310 / 350:465 hero / 346:210 hero). The page supplies
+// the artwork in the "art" slot; layout is the same everywhere:
+//  - phone: copy, then the artwork panel
+//  - tablet (768-1279): copy left, artwork panel right
+//  - 1280 up: the 1440 stage, copy at the left, artwork layer behind/right
+// Per-page measures come from the modifier class (see interior.css).
+import Button from '../Button.astro';
+
+interface Props {
+  id: string;
+  /** Modifier: twinway | fashion | acting */
+  page: string;
+  eyebrow: string;
+  /** Heading lines, one per line. */
+  lines: string[];
+  lede: string;
+  cta: { label: string; href: string; external?: boolean };
+}
+const { id, page, eyebrow, lines, lede, cta } = Astro.props;
+---
+
+<section class:list={['ahero', `ahero--${page}`]} aria-labelledby={id}>
+  <div class="ahero__stage">
+    <div class="ahero__art">
+      <slot name="art" />
+    </div>
+    <div class="ahero__copy">
+      <p class="eyebrow ahero__eyebrow">{eyebrow}</p>
+      <h1 class="display ahero__title" id={id}>
+        {lines.map((l) => (
+          <span>{l}</span>
+        ))}
+      </h1>
+      <p class="ahero__lede">{lede}</p>
+      <Button class="ahero__btn" href={cta.href} external={cta.external} block>
+        {cta.label}
+      </Button>
+    </div>
+  </div>
+</section>

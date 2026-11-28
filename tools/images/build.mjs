@@ -85,6 +85,9 @@ const jobs = [
     ['cover-new-new', '38543bb9'],
     ['cover-bring-it', '3fe3cb77'],
   ].map(([name, h]) => ({ name, src: `figma_raw/${h}.png`, widths: [340, 632], opts: { quality: 82 } })),
+  // ---- Interior pages, batch 02 ----
+  // TwinWay hero illustration (selected cinematic hero), board ite-009, node 411:551
+  { name: 'twinway-hero', src: 'figma_raw/a1a31d59.jpeg', widths: [640, 960, 1280, 1500], opts: { quality: 80 } },
 ];
 
 const report = [];

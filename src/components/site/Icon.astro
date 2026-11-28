@@ -1,10 +1,10 @@
 ---
 // Stroke icons from the Figma icon set (508:3389 arrow, 558:1562 chevron,
-// 107:119 close, 508:3668 Instagram, 508:3672 TikTok), drawn in currentColor.
+// 107:119 close, 508:3668 Instagram, 508:3672 TikTok, 508:3676 YouTube), drawn in currentColor.
 // "arrow-right" is the dedicated Figma component ITE / Icons / Arrow-right
 // (107:105): 48 px grid, 4.6 rounded stroke, 24 px recommended size.
 interface Props {
-  name: 'arrow-up-right' | 'arrow-right' | 'chevron' | 'close' | 'instagram' | 'tiktok' | 'menu';
+  name: 'arrow-up-right' | 'arrow-right' | 'chevron' | 'close' | 'instagram' | 'tiktok' | 'youtube' | 'menu';
   size?: number;
   class?: string;
 }
@@ -16,12 +16,20 @@ const defaults = {
   close: 48,
   instagram: 24,
   tiktok: 24,
+  youtube: 24,
   menu: 24,
 };
 const s = size ?? defaults[name];
-const box = { 'arrow-up-right': 32, 'arrow-right': 48, chevron: 12, close: 48, instagram: 24, tiktok: 24, menu: 24 }[
-  name
-];
+const box = {
+  'arrow-up-right': 32,
+  'arrow-right': 48,
+  chevron: 12,
+  close: 48,
+  instagram: 24,
+  tiktok: 24,
+  youtube: 24,
+  menu: 24,
+}[name];
 ---
 
 <svg
@@ -55,6 +63,15 @@ const box = { 'arrow-up-right': 32, 'arrow-right': 48, chevron: 12, close: 48, i
         fill="currentColor"
         stroke-width="2"
       />
+    </>
+  )}
+  {name === 'youtube' && (
+    <>
+      <path
+        d="M6.8 5.5H17.2C19.4091 5.5 21.2 7.29086 21.2 9.5V14.5C21.2 16.7091 19.4091 18.5 17.2 18.5H6.8C4.59086 18.5 2.8 16.7091 2.8 14.5V9.5C2.8 7.29086 4.59086 5.5 6.8 5.5Z"
+        stroke-width="2"
+      />
+      <path d="M10 9.2V14.8L15 12L10 9.2Z" stroke-width="2" />
     </>
   )}
   {name === 'tiktok' && (
