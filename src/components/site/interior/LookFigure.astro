@@ -1,0 +1,33 @@
+---
+// Lookbook figure (Figma 350:493 look, 350:528 garment): a concept image with a
+// number and a name, or just a name for garment details. Concepts only.
+import Img from '../Img.astro';
+
+interface Props {
+  image: string;
+  alt: string;
+  name: string;
+  no?: string;
+  /** "look" = tall lookbook tile, "tops" / "bottoms" = garment detail tiles */
+  kind: 'look' | 'tops' | 'bottoms';
+  index?: number;
+}
+const { image, alt, name, no, kind, index = 0 } = Astro.props;
+const height = kind === 'look' ? 583 : kind === 'tops' ? 470 : 660;
+---
+
+<li class:list={['figure', `figure--${kind}`, 'reveal']} style={`--i:${index % 3}`}>
+  <Img
+    class="figure__img"
+    name={image}
+    widths={[324]}
+    width={324}
+    height={height}
+    sizes={
+      kind === 'look' ? '(min-width: 1280px) 420px, (min-width: 768px) 30vw, 169px' : '(min-width: 1280px) 200px, 110px'
+    }
+    {alt}
+  />
+  {no && <p class="figure__no">{no}</p>}
+  <p class="figure__name">{name}</p>
+</li>

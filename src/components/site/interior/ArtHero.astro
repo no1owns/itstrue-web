@@ -28,6 +28,7 @@ const { id, page, eyebrow, lines, lede, cta } = Astro.props;
     </div>
     <div class="ahero__copy">
       <p class="eyebrow ahero__eyebrow">{eyebrow}</p>
+      <slot name="mark" />
       <h1 class="display ahero__title" id={id}>
         {lines.map((l) => (
           <span>{l}</span>

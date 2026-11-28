@@ -1,0 +1,24 @@
+---
+// Collection links (Figma 365:494 desktop toolbar, 533:1212 mobile). In the
+// design the tabs sit beside Category and Style / material dropdowns; the Figma
+// note says those controls are design-only, so only the three collection links
+// are built, and they jump to the sections they name. No filtering is implied.
+interface Props {
+  items: { label: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="ctabs" aria-label="Collections">
+  <div class="wrap ctabs__inner">
+    <ul class="ctabs__list">
+      {items.map((item, i) => (
+        <li>
+          <a class:list={['ctabs__link', i === 0 && 'is-first']} href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

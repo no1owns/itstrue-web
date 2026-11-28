@@ -1,40 +1,161 @@
 ---
-import { getEntry } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
-import Section from '../components/content/Section.astro';
-import EmptyState from '../components/layout/EmptyState.astro';
-import ProductCard from '../components/cards/ProductCard.astro';
-import { site } from '../lib/site';
-import { getProducts } from '../lib/content';
-
-// The store is external (platform pending). Product cards link out to the
-// store's product pages; checkout never happens on this site.
-const division = await getEntry('divisions', 'shop');
-const name = division?.data.name ?? 'Shop';
-const products = await getProducts();
+// It's True / Fashion (Figma 350:465 desktop, 533:1198 mobile). A lookbook of
+// clothing concepts: no products, prices, sizes, stock, cart or checkout. The
+// only action is a quote request; the lookbook is a plain list of figures so a
+// future store can swap in real products without rebuilding the page.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArtHero from '../components/site/interior/ArtHero.astro';
+import CollectionTabs from '../components/site/interior/CollectionTabs.astro';
+import LookFigure from '../components/site/interior/LookFigure.astro';
+import CtaBand from '../components/site/interior/CtaBand.astro';
+import Img from '../components/site/Img.astro';
+import Icon from '../components/site/Icon.astro';
+import { looks, garments } from '../data/fashion';
+import { asset } from '../lib/paths';
+import { brand } from '../data/home';
 ---
 
-<BaseLayout title={name} description={division?.data.description}>
-  <PageHeader title={name} intro={division?.data.tagline}>
-    {site.shopUrl && (
-      <a class="button" href={site.shopUrl} rel="noopener">
-        Visit the store
-      </a>
-    )}
-  </PageHeader>
+<SiteLayout
+  title={`It’s True / Fashion | ${brand.name}`}
+  description="It’s True, the clothing concept from Twin Chino and Twin Casso. Spend Dat Bread: collection concepts in development."
+>
+  <ArtHero
+    id="fa-h1"
+    page="fashion"
+    eyebrow="It’s True / Fashion"
+    lines={['Spend', 'Dat Bread.']}
+    lede="Discover the developing clothing collection and the creative identity behind It’s True."
+    cta={{ label: 'Explore the lookbook', href: '#lookbook' }}
+  >
+    <Img
+      slot="mark"
+      class="ahero__bread"
+      name="fashion-bread"
+      widths={[153]}
+      width={153}
+      height={120}
+      sizes="90px"
+      alt=""
+      loading="eager"
+    />
+    <Img
+      slot="art"
+      class="fhero__backdrop"
+      name="fashion-backdrop"
+      widths={[640, 1024]}
+      width={1024}
+      height={683}
+      sizes="(min-width: 1280px) 107vw, (min-width: 768px) 52vw, calc(100vw - 40px)"
+      alt=""
+      loading="eager"
+    />
+    <img
+      slot="art"
+      class="fhero__streak fhero__streak--1"
+      src={asset('/images/site/fashion-streak-1.svg')}
+      alt=""
+      width="389"
+      height="139"
+    />
+    <img
+      slot="art"
+      class="fhero__streak fhero__streak--2"
+      src={asset('/images/site/fashion-streak-2.svg')}
+      alt=""
+      width="364"
+      height="126"
+    />
+    <Img
+      slot="art"
+      class="fhero__cutout"
+      name="fashion-cutout"
+      widths={[768, 1536]}
+      width={1536}
+      height={1024}
+      sizes="(min-width: 1280px) 106vw, (min-width: 768px) 78vw, 150vw"
+      alt="Twin Chino in a black Spend Dat Bread hoodie and joggers and Twin Casso in an oatmeal Spend Dat Bread hoodie and joggers, standing against a warm studio backdrop"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </ArtHero>
 
-  <Section id="products" title="Products" hideTitle>
-    {products.length ? (
-      <ul class="grid">
-        {products.map((p) => (
-          <li>
-            <ProductCard product={p} />
-          </li>
+  <CollectionTabs
+    items={[
+      { label: 'All collections', href: '#collections' },
+      { label: 'Men', href: '#men' },
+      { label: 'Women', href: '#lookbook' },
+    ]}
+  />
+
+  <section class="sec fmen" id="collections" aria-labelledby="men-h">
+    <div class="wrap fmen__inner" id="men">
+      <p class="eyebrow">Menswear</p>
+      <h2 class="display fmen__title reveal" id="men-h">
+        The men’s collection.
+      </h2>
+      <div class="fmen__row">
+        <div class="fmen__photo reveal">
+          <Img
+            name="fashion-men"
+            widths={[640, 960, 1280]}
+            width={1280}
+            height={853}
+            sizes="(min-width: 1280px) 790px, (min-width: 768px) 90vw, calc(100vw - 40px)"
+            alt="Two men in casual streetwear, one in a white tee and one in a black tee, both in loose jeans, posing together outdoors by stone steps"
+          />
+        </div>
+        <div class="fmen__notes reveal">
+          <h3 class="display fmen__sub">
+            <span>The emblem.</span>
+            <span>Two ways.</span>
+          </h3>
+          <p class="fmen__text">
+            Coordinated streetwear and matching sets. Collection concepts in development; final garment details and
+            availability to be confirmed.
+          </p>
+          <a class="tlink" href="#lookbook">
+            Explore the looks <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec flook" id="lookbook" aria-labelledby="look-h">
+    <div class="wrap flook__inner">
+      <p class="eyebrow">Womenswear / Lookbook</p>
+      <h2 class="display flook__title reveal" id="look-h">
+        The emblem collection.
+      </h2>
+      <p class="flook__text">Collection concepts in development.</p>
+      <ul class="looks">
+        {looks.map((l, i) => (
+          <LookFigure kind="look" image={l.image} alt={l.alt} name={l.name} no={l.no} index={i} />
         ))}
       </ul>
-    ) : (
-      <EmptyState message="The store is coming soon." />
-    )}
-  </Section>
-</BaseLayout>
+    </div>
+  </section>
+
+  <section class="sec fdetails" aria-labelledby="det-h">
+    <div class="wrap fdetails__inner">
+      <p class="eyebrow">Denim &amp; knit</p>
+      <h2 class="display fdetails__title reveal" id="det-h">
+        The details.
+      </h2>
+      <ul class="garments">
+        {garments.map((g, i) => (
+          <LookFigure kind={g.row} image={g.image} alt={`Garment concept: ${g.name}`} name={g.name} index={i} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    id="cta-h"
+    variant="print"
+    page="fashion"
+    lines={['Let’s build together.']}
+    lede="For fashion, creative projects and brand partnerships, request a quote."
+    action="Request a quote"
+  />
+</SiteLayout>

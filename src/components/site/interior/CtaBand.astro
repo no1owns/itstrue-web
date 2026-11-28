@@ -17,10 +17,12 @@ interface Props {
   /** Heading lines, one per line on desktop. */
   lines: string[];
   lede: string;
+  /** Button label (default "Book the twins"). */
+  action?: string;
   photo?: { name: string; widths: number[]; width: number; height: number; alt: string };
   id: string;
 }
-const { variant, page, eyebrow = 'Book the twins', lines, lede, photo, id } = Astro.props;
+const { variant, page, eyebrow = 'Book the twins', lines, lede, photo, id, action = 'Book the twins' } = Astro.props;
 const textures = {
   film: { name: 'cta-film', widths: [640, 960, 1254], size: 1254 },
   print: { name: 'mt-print', widths: [960], size: 960 },
@@ -60,7 +62,7 @@ const texture = textures[variant];
     )}
     <p class="band__lede reveal">{lede}</p>
     <Button class="band__btn" href={nav.book.href} block>
-      Book the twins
+      {action}
     </Button>
   </div>
 </section>

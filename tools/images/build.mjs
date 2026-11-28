@@ -88,6 +88,27 @@ const jobs = [
   // ---- Interior pages, batch 02 ----
   // TwinWay hero illustration (selected cinematic hero), board ite-009, node 411:551
   { name: 'twinway-hero', src: 'figma_raw/a1a31d59.jpeg', widths: [640, 960, 1280, 1500], opts: { quality: 80 } },
+  // It's True Fashion (Figma 350:465). Crops of the lookbook and detail sheets
+  // (IMG_9559 / IMG_9558) at the Figma crop boxes, at native size; hero cut-out
+  // with the Figma triple-stacked alpha; studio backdrop; men's concept photo
+  ...Array.from({ length: 6 }, (_, i) => ({
+    name: `look-0${i + 1}`,
+    src: `p5/fa/out/look-0${i + 1}.png`,
+    widths: [324],
+    opts: { quality: 84 },
+    flat: true,
+  })),
+  ...Array.from({ length: 6 }, (_, i) => ({
+    name: `detail-0${i + 1}`,
+    src: `p5/fa/out/detail-0${i + 1}.png`,
+    widths: [324],
+    opts: { quality: 84 },
+    flat: true,
+  })),
+  { name: 'fashion-cutout', src: 'p5/fa/out/cutout.png', widths: [768, 1536], opts: { quality: 84, alphaQuality: 92 } },
+  { name: 'fashion-backdrop', src: 'p5/fa/out/backdrop.png', widths: [640, 1024], opts: { quality: 80 }, flat: true },
+  { name: 'fashion-men', src: 'p5/fa/out/men.png', widths: [640, 960, 1280], opts: { quality: 80 } },
+  { name: 'fashion-bread', src: 'p5/fa/out/bread.png', widths: [153], opts: { quality: 90, alphaQuality: 95 } },
 ];
 
 const report = [];
