@@ -124,19 +124,62 @@ const jobs = [
   // Modeling full-length portraits ALP05095 and ALP05112 (EXIF orientation applied), Figma 330:xx
   { name: 'model-05095', src: 'figma_raw/48fc63b5.jpeg', widths: [480, 640], opts: { quality: 82 } },
   { name: 'model-05112', src: 'figma_raw/4df626ae.jpeg', widths: [480, 640], opts: { quality: 82 } },
+  // ---- Events & Press (Phase 6), Figma 350:623 / 533:1785 ----
+  // Mosaic photographs from the repository originals (IMG_4174, IMG_9787, IMG_6037, IMG_4990,
+  // IMG_5409, B8A19F3E, IMG_5365); the Figma slots hold 360x480 renders of the same photographs.
+  { name: 'ev-4174', src: 'p7/src/IMG_4174.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  { name: 'ev-9787', src: 'p7/src/IMG_9787.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  { name: 'ev-6037', src: 'p7/src/IMG_6037.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  { name: 'ev-4990', src: 'p7/src/IMG_4990.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  { name: 'ev-5409', src: 'p7/src/IMG_5409.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  {
+    name: 'ev-b8a1',
+    src: 'p7/src/B8A19F3E-FF2F-4A46-A848-9CD20FCED396.jpeg',
+    widths: [350, 700],
+    opts: { quality: 80 },
+  },
+  { name: 'ev-5365', src: 'p7/src/IMG_5365.jpeg', widths: [350, 700], opts: { quality: 80 } },
+  // Upcoming photograph: video poster IMG_0499 (hash 907e1caf), nodes 361:746 / 533:1810
+  { name: 'ev-upcoming', src: 'figma_raw/907e1caf.jpeg', widths: [455, 910], opts: { quality: 80 } },
+  // Past appearances: poster Captions_F498B9(1) (26623f8d) and photo IMG_6805 (0301e2c9), nodes 511:1423 / 511:1424
+  // Both sources carry borders that are not part of the photograph (letterbox bars and a dark frame on the
+  // poster; white bands above and below the DJ photo). They are cropped out at the source, to the 646:400
+  // frame the Figma slots show, rather than hidden with CSS.
+  {
+    name: 'ev-past-street',
+    src: 'figma_raw/26623f8d.jpeg',
+    extract: { left: 116, top: 46, width: 678, height: 420 },
+    widths: [455, 678],
+    opts: { quality: 82 },
+  },
+  {
+    name: 'ev-past-dj',
+    src: 'figma_raw/0301e2c9.jpeg',
+    extract: { left: 0, top: 195, width: 1330, height: 823 },
+    widths: [455, 910],
+    opts: { quality: 80 },
+  },
+  // Press and media resources background, node 507:1023 (hash ea3f1d79, near-black vignette)
+  { name: 'ev-press-tex', src: 'figma_raw/ea3f1d79.png', widths: [640, 960, 1254], opts: { quality: 70 }, flat: true },
 ];
 
 const report = [];
 for (const j of jobs) {
   const input = path.join(SRC, j.src);
   const raw = await sharp(input).metadata();
+  if (j.extract) {
+    raw.width = j.extract.width;
+    raw.height = j.extract.height;
+  }
   // EXIF orientations 5-8 swap the axes; sizes below are of the upright image.
   const turned = (raw.orientation ?? 1) >= 5;
   const meta = { ...raw, width: turned ? raw.height : raw.width, height: turned ? raw.width : raw.height };
   for (const w of j.widths) {
     const width = Math.min(w, meta.width);
     const file = `${j.name}-${width}.webp`;
-    let img = sharp(input).rotate().resize({ width, withoutEnlargement: true });
+    let img = sharp(input).rotate();
+    if (j.extract) img = img.extract(j.extract);
+    img = img.resize({ width, withoutEnlargement: true });
     if (j.flat) img = img.removeAlpha();
     await img.webp({ effort: 6, ...j.opts }).toFile(OUT + file);
     const size = (await stat(OUT + file)).size;

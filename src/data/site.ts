@@ -49,6 +49,17 @@ export const nav = {
   book: { label: 'Book the Twins', href: to('/book/', '#services') },
 };
 
+/**
+ * The booking page, optionally preselecting an inquiry type (?type=press). The
+ * query goes before any #fragment, so it also works while the link is still the
+ * interim homepage section.
+ */
+export const bookingHref = (type?: string) => {
+  if (!type) return nav.book.href;
+  const [path, hash] = nav.book.href.split('#');
+  return `${path}?type=${encodeURIComponent(type)}${hash ? `#${hash}` : ''}`;
+};
+
 /** Mobile menu order, Figma 324:448. */
 export const mobileMenu: NavLink[] = [
   nav.about,

@@ -1,43 +1,165 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/layout/PageHeader.astro';
-import EmptyState from '../../components/layout/EmptyState.astro';
-import EventCard from '../../components/cards/EventCard.astro';
-import { getEvents } from '../../lib/content';
+// Events & Press (Figma 350:623 desktop, 533:1785 mobile).
+// Only information the design lead has supplied is shown, and each kind is kept
+// apart:
+//  - "Upcoming": one proposed date that is still pending confirmation, labelled as
+//    such; no venue, ticket link or flyer is claimed.
+//  - the planned Trap Tap Twins production (shared with Dance & Tap)
+//  - "Past appearances": photographs only, with no invented captions or coverage
+//  - "Press & media": an inquiry pathway; no press coverage, quotes or press kit
+//    is listed because none has been supplied.
+// The photograph that used to sit beside the press inquiry copy was withdrawn; a
+// clearly labelled placeholder stands in for it and its old caption is removed.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArtHero from '../../components/site/interior/ArtHero.astro';
+import CtaBand from '../../components/site/interior/CtaBand.astro';
+import Musical from '../../components/site/home/Musical.astro';
+import Button from '../../components/site/Button.astro';
+import Img from '../../components/site/Img.astro';
+import { nav, bookingHref, previewSection } from '../../data/site';
+import { brand } from '../../data/home';
 
-// Upcoming vs past is decided at build time. The scheduled rebuild (see
-// docs/content-guide.md) moves finished events into "Past" automatically.
-const { upcoming, past } = await getEvents();
+// Mosaic photographs, in Figma layer order (the first is the large one on mobile).
+const mosaic = [
+  {
+    key: 'a',
+    name: 'ev-4174',
+    alt: 'Two men posing together in a nightclub under red and blue lighting, one in a white shirt and a cap',
+  },
+  { key: 'b', name: 'ev-9787', alt: 'Three people posing together in a venue under blue stage lighting' },
+  { key: 'c', name: 'ev-6037', alt: 'Three men posing together indoors, one wearing a number 8 jersey' },
+  { key: 'd', name: 'ev-4990', alt: 'Three men posing together in a hallway' },
+  { key: 'e', name: 'ev-5409', alt: 'Three people posing together in a parking lot at night' },
+  { key: 'f', name: 'ev-b8a1', alt: 'Two men in black jackets posing side by side outside a building at night' },
+  { key: 'g', name: 'ev-5365', alt: 'Three people posing together in front of a Legendary SOB’s sign' },
+];
 ---
 
-<BaseLayout title="Events">
-  <PageHeader title="Events" />
+<SiteLayout
+  title={`Events & Press | ${brand.name}`}
+  description="Where to find Twin Chino and Twin Casso: planned events, past appearances and media and press inquiries."
+>
+  <ArtHero
+    id="ev-h1"
+    page="events"
+    eyebrow="Events & Press"
+    lines={['Where to', 'find us.']}
+    lede="Live performances, public appearances and media updates."
+    cta={{ label: 'Book the twins', href: nav.book.href }}
+  >
+    <div slot="art" class="mosaic">
+      {mosaic.map((m, i) => (
+        <figure class={`mosaic__tile mosaic__tile--${m.key}`}>
+          <Img
+            name={m.name}
+            widths={[350, 700]}
+            width={700}
+            height={933}
+            sizes={
+              i === 0
+                ? '(min-width: 1280px) 246px, (min-width: 768px) 40vw, calc(100vw - 40px)'
+                : '(min-width: 1280px) 250px, (min-width: 768px) 20vw, 171px'
+            }
+            alt={m.alt}
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        </figure>
+      ))}
+    </div>
+  </ArtHero>
 
-  <section class="section wrap" aria-labelledby="upcoming-heading">
-    <h2 id="upcoming-heading">Upcoming</h2>
-    {upcoming.length ? (
-      <ul class="grid">
-        {upcoming.map((e) => (
-          <li>
-            <EventCard event={e} />
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <EmptyState message="No upcoming dates announced." />
-    )}
+  <section class="sec evup" aria-labelledby="up-h">
+    <div class="wrap evup__inner">
+      <p class="eyebrow">Upcoming</p>
+      <h2 class="display evup__title reveal" id="up-h">
+        Stay in the loop.
+      </h2>
+      <div class="evup__row">
+        <figure class="evup__fig reveal">
+          <Img
+            name="ev-upcoming"
+            widths={[455, 910]}
+            width={910}
+            height={512}
+            sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+            alt="Group of people posed together on a stage in front of a dark curtain"
+          />
+        </figure>
+        <div class="evup__notice reveal">
+          <p class="eyebrow evup__date">28 Nov 2026 / Proposed date</p>
+          <h3 class="display evup__name">Moneytakers Listening Party.</h3>
+          <p class="evup__text">Event status, venue, flyer and ticket information are pending confirmation.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  {past.length > 0 && (
-    <section class="section wrap" aria-labelledby="past-heading">
-      <h2 id="past-heading">Past</h2>
-      <ul class="grid">
-        {past.map((e) => (
-          <li>
-            <EventCard event={e} />
-          </li>
-        ))}
+  <Musical followHref={previewSection('#follow')} />
+
+  <section class="sec evpast" aria-labelledby="past-h">
+    <div class="wrap evpast__inner">
+      <p class="eyebrow">Past appearances</p>
+      <h2 class="display evpast__title reveal" id="past-h">
+        Past appearances.
+      </h2>
+      <ul class="evpast__row reveal">
+        <li class="evpast__item evpast__item--street">
+          <Img
+            name="ev-past-street"
+            widths={[455, 678]}
+            width={678}
+            height={420}
+            sizes="(min-width: 1280px) 646px, (min-width: 768px) 46vw, 169px"
+            alt="Two men in dark jackets standing on a city street beside a parked car, still from supplied footage"
+          />
+        </li>
+        <li class="evpast__item evpast__item--dj">
+          <Img
+            name="ev-past-dj"
+            widths={[455, 910]}
+            width={910}
+            height={563}
+            sizes="(min-width: 1280px) 646px, (min-width: 768px) 46vw, 169px"
+            alt="Two men posing beside DJ equipment in front of a printed backdrop"
+          />
+        </li>
       </ul>
-    </section>
-  )}
-</BaseLayout>
+    </div>
+  </section>
+
+  <section class="press" aria-labelledby="press-h">
+    <Img class="press__tex" name="ev-press-tex" widths={[314]} width={314} height={314} sizes="100vw" alt="" />
+    <div class="wrap press__inner">
+      <p class="eyebrow">Press &amp; media</p>
+      <h2 class="display press__title reveal" id="press-h">
+        Media resources.
+      </h2>
+      <p class="press__lede reveal">
+        Contact It’s True Entertainments for interviews, media requests and press inquiries.
+      </p>
+      <div class="press__row">
+        <div class="press__ph reveal" role="img" aria-label="Placeholder: photograph to be selected">
+          <p>Placeholder</p>
+          <p>Photograph to be selected</p>
+        </div>
+        <div class="press__panel reveal">
+          <p class="eyebrow">Press kit / review pending</p>
+          <h3 class="display press__sub">Media &amp; press inquiries.</h3>
+          <p class="press__text">Approved photography, bios and press materials will be available after review.</p>
+          <Button href={bookingHref('press')} block>
+            Press inquiries
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    id="cta-h"
+    variant="print"
+    page="events"
+    lines={['Let’s connect.']}
+    lede="For media and event inquiries, request a quote."
+    action="Request a quote"
+  />
+</SiteLayout>

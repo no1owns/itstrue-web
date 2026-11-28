@@ -101,7 +101,16 @@ import { url, asset } from '../../lib/paths';
       </h2>
       <ul class="videos__grid">
         {videos.map((v, i) => (
-          <VideoCard href={videosPage} poster={v.poster} title={v.title} label={v.label} alt={v.alt} index={i} />
+          <VideoCard
+            href={v.href ?? videosPage}
+            direct={Boolean(v.href)}
+            where={v.where ?? 'YouTube'}
+            poster={v.poster}
+            title={v.title}
+            label={v.label}
+            alt={v.alt}
+            index={i}
+          />
         ))}
       </ul>
       <a class="tlink" href={videosPage} target="_blank" rel="noopener noreferrer">
