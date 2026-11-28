@@ -127,3 +127,14 @@ The look and detail crops use the Figma crop boxes (percentages on each tile) ap
 | Printed texture and closing CTA        | already shipped (`mt-print-960`, `cta-film`)                                                           | no new files                                                                                 |
 
 The two withdrawn photographs are not used (`check:withdrawn` passes). Rights are the design lead's 2026-11-27 clearance. The CSV's `optimized_files` and `homepage_use` columns are updated for these rows. The Figma layer names on the Events past-appearance and Upcoming slots ("Official flyer", "Red carpet", "Fashion event") do not describe the pictures; see interior-implementation.md, Phase 6.
+
+## Phase 7 images (2026-11-28)
+
+| Use                                                | Source                                                                                                            | Files                          |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Modeling "Beyond the frame" (IMG_9555 outdoor duo) | board 41 (`887c066f`), 1536 x 1024; the file's SHA-1 equals the hash recorded in Figma 320:36                     | `model-beyond-668/1336.webp`   |
+| Events "Media resources" (ALP05153 studio duo)     | board 3 (`448a25d6`), 1616 x 1080, byte-identical to `public/photos/ALP05153.jpeg`; same file as the About hero   | `ev-press-photo-660/1320.webp` |
+| Social sharing image (Open Graph / Twitter)        | ALP05153 cropped to 1200 x 630 (top-aligned)                                                                      | `og-default.jpg`               |
+| Removed                                            | the Events "Upcoming" photograph (`907e1caf`, video poster IMG_0499) left the page with the Listening Party block | `ev-upcoming-*` deleted        |
+
+Both selected photographs are the design lead's Phase 7 choices; neither withdrawn photograph is used (`check:withdrawn` passes).

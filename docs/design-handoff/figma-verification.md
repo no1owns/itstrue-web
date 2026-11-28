@@ -122,3 +122,9 @@ Figma file `bvX57yxJtz0jk28wVliaT5`. Verified against: Fashion `350:465` / `533:
 - **Not built, by instruction:** the Success / Sent and Error / Not sent specimens in 606:1759 / 606:1833 (no success message; the form opens the visitor's email app and says nothing has been sent).
 - **Dance & Tap, Modeling:** compared at 1440 and 390 in the previous Phase 6 steps; Modeling's "Beyond the frame" photograph is a labelled placeholder (withdrawn photograph, no replacement selected).
 - **Tablet:** 768 and 1024 renders reviewed for all four pages; Figma has no tablet frames for them.
+
+## Phase 7 (2026-11-28)
+
+Verified against the design lead's updated Figma: Modeling "Beyond the frame" desktop section `356:497` (image slot `362:580`, master `320:36`, layer `320:37`) and mobile image `533:1564`; Events media resources desktop component `511:1436` (image `511:1442`, master `320:28`, layer `320:29`) and mobile image `533:1844`. Both images are used at the frame sizes (668 x 420 and 660 x 440 desktop; 350 wide on phone), with the 1 px `#5b554b` border and cover crop; the Events caption is "Twin Chino and Twin Casso / Studio portrait".
+
+Intentional differences from the Figma Events frame: it still carries "PRESS KIT / REVIEW PENDING" and "will be available after review"; these are internal review messages and are replaced on the site (see interior-implementation.md, Phase 7). Figma still shows the removed Listening Party block ("28 NOV 2026 / PROPOSED DATE") and the planned section order; the site omits the block until a verified date, venue and status exist. The design file should be updated to match (remove the block, replace the review-pending copy and the "Actual stage footage" caption on Dance & Tap).

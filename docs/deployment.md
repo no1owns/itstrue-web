@@ -43,6 +43,8 @@ Until `SITE_LIVE` is `true`:
 
 The booking form (`/book/`) has no backend, so there is nothing to host, configure or secure. "Send inquiry" validates the form and opens the visitor's own email app with a prefilled message; the visitor sends it themselves. The recipient address is a single value, `bookingRecipient` in `src/data/booking.ts`; change it there and redeploy. A managed form service is a post-launch decision (see [design-handoff/interior-implementation.md](design-handoff/interior-implementation.md), Phase 6). `npm run check:booking` tests the behaviour in CI-style runs.
 
+The full launch plan (homepage promotion, `SITE_LIVE`, redirects, DNS, rollback) is in [launch-readiness.md](launch-readiness.md).
+
 ## Moving to the custom domain later (not done yet)
 
 No code changes are needed. When approved:

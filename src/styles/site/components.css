@@ -245,8 +245,10 @@
 .menu::backdrop {
   background: var(--ground);
 }
-.menu[open] {
-  animation: menu-in var(--t-std) var(--ease-enter);
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] {
+    animation: menu-in var(--t-std) var(--ease-enter);
+  }
 }
 @keyframes menu-in {
   from {

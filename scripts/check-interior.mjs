@@ -104,6 +104,11 @@ for (const width of widths) {
     if (errors.length) fail(`${tag}: console errors: ${errors.join(' | ')}`);
 
     if (width === 1440 || width === 390) {
+      // reduced motion: nothing is animating or transitioning once the page has loaded
+      if (width === 1440) {
+        const running = await page.evaluate(() => document.getAnimations().length);
+        if (running) fail(`${tag}: ${running} animations run with prefers-reduced-motion: reduce`);
+      }
       // every image loads (scroll through so lazy images are requested)
       await page.evaluate(async () => {
         for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {

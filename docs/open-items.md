@@ -82,3 +82,16 @@ Fashion lookbook strips fixed; Dance & Tap, Modeling, Events & Press and Service
 5. **Booking.** The recipient is one value in `src/data/booking.ts`; confirm it is final. A managed form backend is a post-launch decision.
 6. **Follow.** "Follow for updates" still goes to the homepage preview's Follow section until a channels page exists.
 7. **Legacy pages.** `/epk/` (older press kit) is untouched and not linked; the older placeholder event, release, show and episode pages now redirect. Decide whether `/epk/` is retired or redesigned.
+
+## Phase 7: photography updates and launch readiness (2026-11-28)
+
+Modeling and Events now use the selected photographs; the unconfirmed Events date and the remaining internal notes are removed; indexing, metadata and checks are launch-ready. Full plan and blockers: [launch-readiness.md](launch-readiness.md). Still open:
+
+1. **Direct video URLs** for "Money Takers" and "S.H.I.T." (searched again; unverified). Set `href` and `where` in `src/data/interior.ts`.
+2. **Homepage promotion** from `/home-preview/` to `/`, then the `SITE_LIVE` switch (launch-readiness sections 2 and 4). Do not set `SITE_LIVE=true` first: it would index the earlier homepage and `/epk/`.
+3. **Redirect map** from the current production site's URLs (not documented in the repository).
+4. **`/epk/`** (earlier press-kit page): retire, redirect or redesign.
+5. **Factual confirmations**: see launch-readiness section 7 (release details and the S.H.I.T. spelling, Trap Tap Twins, legal names on About, address, handles, image provenance, press kit).
+6. **Verified upcoming events**: none is shown. Supply date, venue and status together before adding one.
+7. **Browser and device QA**: Safari/iOS, Firefox, real devices and screen readers (not testable in the build environment).
+8. **Design file**: update Figma to match the site (Events: remove the Listening Party block and the review-pending copy; Dance & Tap: caption).

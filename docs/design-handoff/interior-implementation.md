@@ -268,3 +268,67 @@ Reused unchanged: `SiteLayout`, `SiteHeader`, `SiteFooter`, `ArtHero` (Events, B
 | Confirm the booking recipient is final; it can be changed in one place (`src/data/booking.ts`)                               | Design lead         |
 | Whether a managed form backend is wanted after launch                                                                        | Design lead         |
 | Where "Follow for updates" should lead once a dedicated channels page exists                                                 | Design lead         |
+
+## Phase 7: photography updates and launch readiness (2026-11-28)
+
+Supersedes the Phase 6 notes on the Modeling and Events placeholders and on the proposed event date. The launch plan, blockers and rollback are in [../launch-readiness.md](../launch-readiness.md).
+
+### 1. Replacement photographs
+
+| Page     | Section            | Source (Figma)                                                                                                                                          | Result                                                                                                                                                                                                                                                          |
+| -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modeling | "Beyond the frame" | IMG_9555 outdoor duo, master 320:36 / layer 320:37, hash `887c066f33fc…` (verified: SHA-1 of the file used equals the hash), layouts 356:497 / 533:1564 | Original 1536 x 1024 file, `model-beyond-668/1336.webp`, 668 x 420 panel on desktop and 350 x 221 on phone with the design's 1 px `#5b554b` border, cover crop (both twins fully visible). Text, spacing and button unchanged. Placeholder label removed.       |
+| Events   | "Media resources"  | ALP05153 studio duo portrait, master 320:28 / layer 320:29, hash `448a25d6953e…` (verified), layouts 511:1436 / 511:1442 / 533:1844                     | Original 1616 x 1080 file, `ev-press-photo-660/1320.webp`, 660 x 440 panel with the same border; caption "Twin Chino and Twin Casso / Studio portrait" in Space Mono 13. The radio-setting caption and placeholder label are gone. Press panel and button kept. |
+
+The other Modeling and Events photographs are unchanged. The withdrawn-media guard passes. `check:interior` now fails if either page shows "placeholder", "to be selected" or the old radio caption, or if the new caption is missing.
+
+### 2. Events: unconfirmed date removed
+
+The "28 Nov 2026 / Proposed date" Moneytakers Listening Party block (and its photograph) is removed from the page, with no substitute date and no invented event. The page now reads: hero, the planned Trap Tap Twins production (marked "Planned", with "to be announced" for venue and auditions), past appearances (photographs only), media resources, closing CTA, with no visual gap. Historical appearances stay separate from the planned production. `check:interior` fails if "28 Nov", a 2026 date or "listening party" reappears. A verified upcoming event can be added later as a new block (date, venue and status all required).
+
+### 3. Placeholder and internal-note sweep
+
+Every page's rendered text, alt text and screen-reader-only text was dumped and read. Changed:
+
+| Was                                                                                  | Now                                                                                                        | Page            |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | --------------- |
+| "Press kit / review pending"; "Approved … materials will be available after review." | "Press requests"; "Send interview, media and press requests through our inquiry form and we'll follow up." | Events          |
+| "Tap performance / Actual stage footage" (a design note)                             | "Tap performance"                                                                                          | Dance & Tap     |
+| "… final garment details and availability to be confirmed"                           | "… Collection concepts in development." (no availability implied)                                          | Fashion         |
+| `<title>` suffix "(new design review)"                                               | removed                                                                                                    | Homepage review |
+| alt "still from supplied footage"                                                    | "still from a video"                                                                                       | Events          |
+
+Kept deliberately (real content, labelled honestly): "Planned" status and "to be announced" fields on the Trap Tap Twins production (owner-supplied; confirmation listed in launch-readiness), "Concept imagery. Collection in development." on Fashion, and the AI-generated disclosure in the Dance hero alt text. No page shows inventory, price, cart or availability language (`check:interior` guards Fashion), invented dates or credits, or a link to an unfinished or deprecated page.
+
+### 4. Moneytakers video links
+
+Still unresolved. Two more searches (Phase 7) for "Money Takers" and "S.H.I.T." by Moneytakers returned only unrelated artists (a Princess Nokia track of the same name, among others) and no channel or video page for Twin Chino and Twin Casso; YouTube itself is unreachable from the build environment. Nothing was changed: both cards open the Moneytakers channel's videos page, labelled as a channel link, with no embed and no autoplay. Outstanding launch content: two direct URLs (and the platform) for `src/data/interior.ts`.
+
+### 5. Site-wide visual QA
+
+Method: per-page Figma comparisons were done as each page was built (earlier phases and Phase 6). This phase added whole-site checks:
+
+- **Shared header and footer:** the header of all 11 pages (10 interior plus the homepage review) is pixel-identical at 390, 768, 1024 and 1440; footer content, spacing and links are identical (remaining pixel differences are sub-pixel anti-aliasing of the divider). One logo lockup, one favicon set, one nav component.
+- **Images:** every image on every page loads at 390 and 1440 (no broken or empty images, no 4xx/5xx requests). Hero and press photographs are cropped from the originals; the two past-appearance sources had letterbox bars and white bands removed at the source.
+- **Layout:** no horizontal overflow on any page at 320, 375, 390, 768, 1024, 1279, 1280, 1440 and 1920; one `h1` per page; no skipped heading levels.
+- **Fixed in this phase:** compact desktop link heights (24 px) were below touch size on tablets; touch devices (`pointer: coarse`) now get 44 px targets for footer links, text links and release links at 768 and up (desktop with a mouse is unchanged). The mobile menu's entrance animation ran under reduced motion; it is now gated.
+- No other visual defects were found; approved creative choices were not changed.
+
+### 6. Navigation and redirect audit
+
+`check:interior` (10 pages at 9 widths, plus the homepage review route) confirms: every header, mobile-menu and footer link resolves to its final route; every interior page links to every other; Our Work dropdown opens with Enter and closes with Escape on an interior page; the mobile menu opens and Escape closes it and routes About, Our Work, Moneytakers, TwinWay, It's True, Acting, Dance & Tap, Modeling, Events & Press and Services & Contact correctly; booking links carry only valid `?type=` values; no link goes to `/entertainment/`, `/contact/`, `/epk/` or an older placeholder page. `/our-work/` is canonical; `/entertainment/`, `/contact/` and the five older placeholder addresses redirect to their replacements, no destination is itself a redirect (no chains, no loops). `FINAL_ROUTES` is unchanged (`false`).
+
+### 7. Booking form QA
+
+`npm run check:booking` (also in CI): required-field and email validation, inquiry-type selection, consent, encoded subject and body to the configured recipient, `?type=` preselection, long-message handling, direct-email and copy fallbacks, no success message, no network request, and **new in Phase 7** a keyboard-only run (Tab order name, email, organization, phone, type, date, location, budget, details, consent, submit; visible focus ring on every control; arrow keys choose the type; Space ticks consent; Enter submits; focus moves to the status panel, or back to the first invalid field). 390 px layout is a single column with 44 px targets. The recipient remains the single value in `src/data/booking.ts`.
+
+### 8. Accessibility, performance and SEO results
+
+- **Accessibility:** axe (WCAG 2.2 AA plus best practice) on 14 pages at phone and desktop widths in light and dark: no violations. Keyboard, focus, touch-target and reduced-motion checks as above (`check:interior` now fails if anything is animating under `prefers-reduced-motion: reduce`). Alt text on every content image was reviewed in the text dump. Not done: screen-reader testing (see gaps).
+- **Performance (Chromium, cold cache, 390 and 1440):** no JavaScript files are requested (the few scripts are small inline blocks); total transfer per page 222 to 776 KB at 390 and 282 KB to 1.03 MB at 1440 (Moneytakers is heaviest because of nine cover images); images are responsive WebP with width and height set; lazy loading below the hero; 8 to 26 requests per page; no failed requests. No page needed changes.
+- **SEO and metadata (`npm run check:seo`, new):** pre-launch every page is `noindex, nofollow`, `robots.txt` disallows all, no sitemap. In a live build (`SITE_LIVE=true`): robots allows and names the sitemap; the sitemap lists exactly the ten public pages (plus the earlier homepage and `/epk/`, see blockers); the ten pages are indexable with a self-referencing canonical, unique titles under 70 characters, unique descriptions of 50 to 200 characters, Open Graph (title, description, URL, 1200 x 630 image) and Twitter card tags, `lang="en"`, favicon, Apple touch icon and manifest links; the manifest has the right start URL and icons; redirect stubs and the homepage review route stay `noindex`. Previously the new layout hard-coded `noindex`, which would have survived a launch; it now follows `SITE_LIVE`.
+- **Gaps:** only Chromium could be tested (Firefox and WebKit downloads are blocked here). Not tested: Safari and iOS Safari (including the `mailto:` handoff), Firefox, real phones and tablets, VoiceOver, NVDA, TalkBack, throttled-network timing and a Lighthouse run on the live domain.
+
+### 9. Remaining launch blockers
+
+See [../launch-readiness.md](../launch-readiness.md), section 1 (homepage promotion, direct video URLs, factual confirmations, production-site redirect map, `/epk/` decision, browser and device QA, domain and DNS).
