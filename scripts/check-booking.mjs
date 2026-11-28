@@ -60,9 +60,15 @@ for (const id of ['name', 'email', 'type', 'details', 'consent']) {
   ok(invalid === 'true', `empty submit: ${id} is not marked invalid`);
   ok((await page.textContent(`#e-${id}`))?.trim(), `empty submit: ${id} has no error text`);
 }
-ok(await page.evaluate(() => document.activeElement?.getAttribute('name') === 'name'), 'empty submit: focus did not move to the first invalid field');
+ok(
+  await page.evaluate(() => document.activeElement?.getAttribute('name') === 'name'),
+  'empty submit: focus did not move to the first invalid field',
+);
 ok((await page.getAttribute('#bstatus', 'role')) === 'alert', 'empty submit: the status region is not an alert');
-ok(await page.isHidden('#bstatus-body'), 'empty submit: the email instructions are shown although nothing was prepared');
+ok(
+  await page.isHidden('#bstatus-body'),
+  'empty submit: the email instructions are shown although nothing was prepared',
+);
 
 // 2. A bad email address is rejected; optional fields are not required.
 await page.fill('[name="name"]', 'Pat Example');
@@ -104,7 +110,10 @@ ok(await page.isVisible('#bstatus-body'), 'valid submit: the email instructions 
 ok((await page.getAttribute('#bstatus', 'role')) === 'status', 'valid submit: the status region is not a status');
 const statusText = (await page.textContent('#bstatus'))?.replace(/\s+/g, ' ') ?? '';
 ok(/Nothing has been sent yet/i.test(statusText), 'the page does not say nothing has been sent');
-ok(!/thank you|successfully|was sent|has been submitted|we.?ll be in touch/i.test(statusText), `a success message appeared: ${statusText}`);
+ok(
+  !/thank you|successfully|was sent|has been submitted|we.?ll be in touch/i.test(statusText),
+  `a success message appeared: ${statusText}`,
+);
 ok(page.url().includes('/book/'), 'the page navigated away');
 ok((await page.inputValue('#bstatus-text')).includes('Name: Pat Example'), 'the copy box does not hold the inquiry');
 
@@ -130,8 +139,13 @@ ok(!guide.includes(recipient), 'the private booking recipient is shown in the pu
 // 7. Phone width: no horizontal scroll, fields stack in one column.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${origin}/book/`, { waitUntil: 'networkidle' });
-ok((await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, 'horizontal scroll at 390');
-const xs = await page.$$eval('.bfield', (els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().left)))]);
+ok(
+  (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0,
+  'horizontal scroll at 390',
+);
+const xs = await page.$$eval('.bfield', (els) => [
+  ...new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))),
+]);
 ok(xs.length === 1, `fields are not in one column at 390: ${xs}`);
 
 ok(submissions.length === 0, `the form sent network requests: ${submissions.join(', ')}`);

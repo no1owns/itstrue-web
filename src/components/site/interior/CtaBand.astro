@@ -21,8 +21,20 @@ interface Props {
   action?: string;
   photo?: { name: string; widths: number[]; width: number; height: number; alt: string };
   id: string;
+  /** Where the action leads (default: the booking page). */
+  href?: string;
 }
-const { variant, page, eyebrow = 'Book the twins', lines, lede, photo, id, action = 'Book the twins' } = Astro.props;
+const {
+  variant,
+  page,
+  eyebrow = 'Book the twins',
+  lines,
+  lede,
+  photo,
+  id,
+  action = 'Book the twins',
+  href = nav.book.href,
+} = Astro.props;
 const textures = {
   film: { name: 'cta-film', widths: [640, 960, 1254], size: 1254 },
   print: { name: 'mt-print', widths: [960], size: 960 },
@@ -61,7 +73,7 @@ const texture = textures[variant];
       </div>
     )}
     <p class="band__lede reveal">{lede}</p>
-    <Button class="band__btn" href={nav.book.href} block>
+    <Button class="band__btn" href={href} block>
       {action}
     </Button>
   </div>

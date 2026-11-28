@@ -10,7 +10,7 @@ import ProfileCard from '../components/site/interior/ProfileCard.astro';
 import FaqList from '../components/site/interior/FaqList.astro';
 import CtaBand from '../components/site/interior/CtaBand.astro';
 import Img from '../components/site/Img.astro';
-import { nav } from '../data/site';
+import { bookingHref } from '../data/site';
 import { asset } from '../lib/paths';
 import { brand } from '../data/home';
 
@@ -43,7 +43,7 @@ const castingLine = (self: string, other: string) =>
       eyebrow="Acting"
       lines={['Built for', 'the screen.']}
       lede="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainments about film, screen and stage casting."
-      cta={{ label: 'Casting inquiries', href: nav.book.href }}
+      cta={{ label: 'Casting inquiries', href: bookingHref('acting') }}
     >
       <Img
         slot="art"

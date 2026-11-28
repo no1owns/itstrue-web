@@ -4,7 +4,7 @@
 // ./home.ts. Release titles, years and Apple Music links are as written in
 // Figma; they are not independently verified (see docs/open-items.md).
 import { channels } from './home';
-import { nav, previewSection } from './site';
+import { bookingHref } from './site';
 import { url } from '../lib/paths';
 
 /** Our Work, desktop 511:1390 / mobile 537:1511. Nine disciplines. */
@@ -16,8 +16,6 @@ export interface Discipline {
   /** "Explore" when the card leads to content, "Inquire" when it leads to booking. */
   action: 'Explore' | 'Inquire';
 }
-
-const inquire = nav.book.href;
 
 export const disciplines: Discipline[] = [
   {
@@ -35,10 +33,10 @@ export const disciplines: Discipline[] = [
   {
     title: 'Dance & Tap',
     text: 'Tap, hip-hop and live performance.',
-    href: previewSection('#musical'),
+    href: url('/dance/'),
     action: 'Explore',
   },
-  { title: 'Modeling', text: 'Individual and duo fashion portfolios.', href: inquire, action: 'Inquire' },
+  { title: 'Modeling', text: 'Individual and duo fashion portfolios.', href: url('/modeling/'), action: 'Explore' },
   {
     title: 'Fashion',
     text: 'It’s True / Spend Dat Bread lookbook.',
@@ -54,19 +52,19 @@ export const disciplines: Discipline[] = [
   {
     title: 'Production & Engineering',
     text: 'Music production and engineering inquiries.',
-    href: inquire,
+    href: bookingHref('production'),
     action: 'Inquire',
   },
   {
     title: 'Artist Development',
     text: 'Development and management inquiries.',
-    href: inquire,
+    href: bookingHref('production'),
     action: 'Inquire',
   },
   {
     title: 'Live Events & Hosting',
     text: 'Performances, hosting and appearances.',
-    href: inquire,
+    href: bookingHref('hosting'),
     action: 'Inquire',
   },
 ];

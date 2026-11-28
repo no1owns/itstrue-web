@@ -2,12 +2,13 @@
 // (Figma navigation 320:112 / 324:448 / 558:1571 / 558:1576, footer 508:3681).
 //
 // Routes are switched on one page at a time. A link is "live" once its page
-// is implemented (About, Our Work, Moneytakers, TwinWay, Fashion and Acting as of
-// Phase 5 batch 02); every
-// other link keeps a working interim destination, the matching section of the
-// homepage preview, written as an absolute path so it also works from the
-// interior pages. Nothing points at the old placeholder pages or a 404.
-// Set FINAL_ROUTES to true only when every interior page is approved.
+// is implemented. As of Phase 6 every interior page is live: About, Our Work
+// (/our-work/), Moneytakers, TwinWay, It's True fashion, Acting, Dance & Tap,
+// Modeling, Events & Press and Services & Booking. The interim mechanism (a link
+// to the matching section of the homepage preview, written as an absolute path)
+// remains for anything added later. Nothing points at the old placeholder pages
+// or a 404. Set FINAL_ROUTES to true only when the complete route map has been
+// validated (npm run check:interior) and approved.
 import { url } from '../lib/paths';
 
 export const FINAL_ROUTES = false;
@@ -31,10 +32,10 @@ export const nav = {
   work: {
     label: 'Our Work',
     items: [
-      { label: 'Our Work / Overview', href: to('/entertainment/', '#work', true) },
+      { label: 'Our Work / Overview', href: to('/our-work/', '#work', true) },
       { label: 'Acting', href: to('/acting/', '#work', true) },
-      { label: 'Dance & Tap', href: to('/dance/', '#musical') },
-      { label: 'Modeling', href: to('/modeling/', '#work') },
+      { label: 'Dance & Tap', href: to('/dance/', '#musical', true) },
+      { label: 'Modeling', href: to('/modeling/', '#work', true) },
     ] satisfies NavLink[],
   },
   brands: {
@@ -45,8 +46,8 @@ export const nav = {
       { label: 'It’s True / Fashion', href: to('/shop/', '#fashion', true) },
     ] satisfies NavLink[],
   },
-  events: { label: 'Events & Press', href: to('/events/', '#follow') },
-  book: { label: 'Book the Twins', href: to('/book/', '#services') },
+  events: { label: 'Events & Press', href: to('/events/', '#follow', true) },
+  book: { label: 'Book the Twins', href: to('/book/', '#services', true) },
 };
 
 /**
@@ -63,23 +64,23 @@ export const bookingHref = (type?: string) => {
 /** Mobile menu order, Figma 324:448. */
 export const mobileMenu: NavLink[] = [
   nav.about,
-  { label: 'Our Work', href: to('/entertainment/', '#work', true) },
+  { label: 'Our Work', href: to('/our-work/', '#work', true) },
   { label: 'Moneytakers', href: to('/music/', '#music', true) },
   { label: 'TwinWay Podcast', href: to('/podcasts/', '#podcast', true) },
   { label: 'It’s True', href: to('/shop/', '#fashion', true) },
-  { label: 'Services & Contact', href: to('/book/', '#services') },
+  { label: 'Services & Contact', href: to('/book/', '#services', true) },
   nav.events,
   { label: 'Acting', href: to('/acting/', '#work', true) },
-  { label: 'Dance & Tap', href: to('/dance/', '#musical') },
-  { label: 'Modeling', href: to('/modeling/', '#work') },
+  { label: 'Dance & Tap', href: to('/dance/', '#musical', true) },
+  { label: 'Modeling', href: to('/modeling/', '#work', true) },
 ];
 
 export const footerExplore: NavLink[] = [
   nav.about,
-  { label: 'Our Work', href: to('/entertainment/', '#work', true) },
+  { label: 'Our Work', href: to('/our-work/', '#work', true) },
   { label: 'Acting', href: to('/acting/', '#work', true) },
-  { label: 'Dance & Tap', href: to('/dance/', '#musical') },
-  { label: 'Modeling', href: to('/modeling/', '#work') },
+  { label: 'Dance & Tap', href: to('/dance/', '#musical', true) },
+  { label: 'Modeling', href: to('/modeling/', '#work', true) },
   nav.events,
 ];
 
@@ -87,5 +88,5 @@ export const footerBrands: NavLink[] = [
   { label: 'Moneytakers', href: to('/music/', '#music', true) },
   { label: 'TwinWay Podcast', href: to('/podcasts/', '#podcast', true) },
   { label: 'It’s True / Spend Dat Bread', href: to('/shop/', '#fashion', true) },
-  { label: 'Trap Tap Twins', href: to('/dance/', '#musical') },
+  { label: 'Trap Tap Twins', href: to('/dance/', '#musical', true) },
 ];

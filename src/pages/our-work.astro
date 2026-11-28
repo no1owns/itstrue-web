@@ -1,0 +1,44 @@
+---
+// Our Work (Figma 347:281 desktop, 533:1604 mobile, 566:2022 tablet hero).
+// /our-work/ is the canonical route. The earlier /entertainment/ address redirects here.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CollageHero from '../components/site/interior/CollageHero.astro';
+import DisciplineCard from '../components/site/interior/DisciplineCard.astro';
+import CtaBand from '../components/site/interior/CtaBand.astro';
+import { disciplines } from '../data/interior';
+import { brand } from '../data/home';
+---
+
+<SiteLayout
+  title={`Our Work | ${brand.name}`}
+  description="A multidisciplinary creative company spanning music, performance, fashion, media and production, from Twin Chino and Twin Casso."
+>
+  <CollageHero />
+  <section class="sec disc" aria-labelledby="disc-h">
+    <div class="wrap disc__inner">
+      <p class="eyebrow">Explore our work</p>
+      <h2 class="display disc__title reveal" id="disc-h">
+        The creative world.
+      </h2>
+      <ul class="disc__grid">
+        {disciplines.map((item, i) => (
+          <DisciplineCard item={item} index={i} />
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand
+    id="cta-h"
+    variant="film"
+    page="work"
+    lines={['Make something', 'true.']}
+    lede="Explore a discipline or bring the twins to your next project."
+    photo={{
+      name: 'about-portrait',
+      widths: [640, 960, 1280],
+      width: 1280,
+      height: 855,
+      alt: 'Twin Chino and Twin Casso in black clothing against a dark backdrop',
+    }}
+  />
+</SiteLayout>

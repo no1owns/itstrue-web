@@ -8,7 +8,7 @@ import ArtHero from '../components/site/interior/ArtHero.astro';
 import GoldBand from '../components/site/interior/GoldBand.astro';
 import Img from '../components/site/Img.astro';
 import Button from '../components/site/Button.astro';
-import { nav } from '../data/site';
+import { bookingHref } from '../data/site';
 import { brand } from '../data/home';
 
 const portrait = (name: string, alt: string, sizes: string) => ({ name, alt, sizes });
@@ -46,7 +46,7 @@ const gallery = [
     eyebrow="Modeling / Portfolio"
     lines={['Style', 'Without', 'Limits.']}
     lede="Two distinct personalities. One unmistakable presence."
-    cta={{ label: 'Request a quote', href: nav.book.href }}
+    cta={{ label: 'Request a quote', href: bookingHref('modeling') }}
   >
     <Img
       slot="art"
@@ -131,7 +131,7 @@ const gallery = [
       alt=""
     />
     <div class="wrap mbeyond__inner">
-      <div class="mbeyond__copy reveal">
+      <div class="mbeyond__copy">
         <p class="eyebrow">Modeling services</p>
         <h2 class="display mbeyond__title" id="beyond-h">
           <span>Beyond the</span>
@@ -139,7 +139,7 @@ const gallery = [
         </h2>
         <p class="mbeyond__lead">Campaigns, runway appearances, editorial shoots and brand collaborations.</p>
         <p class="mbeyond__text">Available for individual and duo modeling inquiries.</p>
-        <Button href={nav.book.href} block>
+        <Button href={bookingHref('modeling')} block>
           Request a quote
         </Button>
       </div>
@@ -150,5 +150,5 @@ const gallery = [
     </div>
   </section>
 
-  <GoldBand id="band-h" lines={['Twin way,', 'No other way.']} />
+  <GoldBand id="band-h" href={bookingHref('modeling')} lines={['Twin way,', 'No other way.']} />
 </SiteLayout>

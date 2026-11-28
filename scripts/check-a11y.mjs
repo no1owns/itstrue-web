@@ -2,7 +2,7 @@
 // Accessibility scan of the built site (dist/) with axe-core in Chromium.
 // Every page is checked at phone and desktop widths in light and dark mode
 // against WCAG 2.2 A/AA. Also fails on horizontal scrolling at phone width.
-// Run after `npm run build`. Third-party embeds are blocked: only this
+// Redirect pages are skipped. Run after `npm run build`. Third-party embeds are blocked: only this
 // site's own markup is audited.
 import { createServer } from 'node:http';
 import { readdir, readFile, stat } from 'node:fs/promises';
@@ -21,6 +21,8 @@ async function* pages(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) yield* pages(full);
     else if (entry.name.endsWith('.html')) {
+      // redirect stubs (meta refresh) have no content to audit and navigate away
+      if ((await readFile(full, 'utf8')).includes('http-equiv="refresh"')) continue;
       const rel = '/' + path.relative(dist, full).split(path.sep).join('/');
       yield rel.replace(/index\.html$/, '');
     }

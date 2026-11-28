@@ -11,7 +11,7 @@ import ArtHero from '../components/site/interior/ArtHero.astro';
 import CtaBand from '../components/site/interior/CtaBand.astro';
 import Musical from '../components/site/home/Musical.astro';
 import Img from '../components/site/Img.astro';
-import { nav, previewSection } from '../data/site';
+import { bookingHref, previewSection } from '../data/site';
 import { asset } from '../lib/paths';
 import { brand } from '../data/home';
 ---
@@ -27,7 +27,7 @@ import { brand } from '../data/home';
       eyebrow="Dance & Tap"
       lines={['Rhythm is', 'our story.']}
       lede="Twin Chino and Twin Casso bring tap and hip-hop dance to live performance, workshops and creative collaborations."
-      cta={{ label: 'Book a performance', href: nav.book.href }}
+      cta={{ label: 'Book a performance', href: bookingHref('performance') }}
     >
       <Img
         slot="art"
@@ -87,6 +87,7 @@ import { brand } from '../data/home';
     id="cta-h"
     variant="print"
     page="dance"
+    href={bookingHref('performance')}
     lines={['Bring the rhythm.']}
     lede="For performance, choreography and workshop inquiries, request a quote."
   />

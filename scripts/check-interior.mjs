@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Checks the interior pages (About, Our Work, Moneytakers, TwinWay, Fashion, Acting) and the navigation
-// that leads to them in the built site (dist/), in Chromium:
-//  - every nav, menu and footer link resolves: the three implemented pages at
-//    their routes, everything else to an existing section of the homepage preview
+// Checks the ten interior pages (About, Our Work, Moneytakers, TwinWay, Fashion, Acting, Dance & Tap,
+// Modeling, Events & Press, Services & Booking), the navigation that leads to them and the redirects
+// from the older addresses, in the built site (dist/), in Chromium:
+//  - every nav, menu and footer link resolves: each page at its final route, booking links with a
+//    valid ?type=, the rest to an existing section of the homepage preview
+//  - /entertainment/, /contact/ and the older placeholder pages redirect to their replacements
 //  - one h1 per page, no empty alt on content images, no autoplay, no embeds
 //  - no horizontal overflow from 320 to 1920 px, no console errors
 //  - header dropdown opens by keyboard on an interior page; mobile menu opens
@@ -44,12 +46,29 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const live = {
   about: `${base}/about/`,
-  work: `${base}/entertainment/`,
+  work: `${base}/our-work/`,
   music: `${base}/music/`,
   podcasts: `${base}/podcasts/`,
   shop: `${base}/shop/`,
   acting: `${base}/acting/`,
+  dance: `${base}/dance/`,
+  modeling: `${base}/modeling/`,
+  events: `${base}/events/`,
+  book: `${base}/book/`,
 };
+// older addresses and where they must redirect
+const redirects = {
+  '/entertainment/': '/our-work/',
+  '/contact/': '/book/',
+  '/events/placeholder-event/': '/events/',
+  '/music/releases/placeholder-release/': '/music/',
+  '/podcasts/placeholder-show/': '/podcasts/',
+  '/podcasts/placeholder-show/placeholder-episode-1/': '/podcasts/',
+  '/podcasts/placeholder-show/placeholder-episode-2/': '/podcasts/',
+};
+const inquiryValues = [...(await readFile('src/data/booking.ts', 'utf8')).matchAll(/value: '([a-z-]+)'/g)].map(
+  (m) => m[1],
+);
 const preview = `${base}/home-preview/`;
 const pages = Object.values(live);
 const problems = [];
@@ -90,10 +109,15 @@ for (const width of widths) {
       for (const href of hrefs) {
         if (/^(https:|mailto:|tel:)/.test(href)) continue;
         if (
-          /\/(dance|modeling|book|contact|epk|events)\//.test(href) ||
-          /(music\/releases|podcasts\/[^/]+)\//.test(href)
+          /\/(entertainment|contact|epk)\//.test(href) ||
+          /(music\/releases|podcasts\/[^/]+|events\/[^/]+)\//.test(href)
         )
-          fail(`${tag}: link to an unfinished or legacy page: ${href}`);
+          fail(`${tag}: link to a legacy page: ${href}`);
+        const type = href.match(new RegExp(`^${base}/book/\\?type=([^#]*)`))?.[1];
+        if (type !== undefined && !inquiryValues.includes(decodeURIComponent(type)))
+          fail(`${tag}: ${href} preselects an unknown inquiry type`);
+        if (/\/book\/\?/.test(href) && !href.startsWith(`${base}/book/?type=`))
+          fail(`${tag}: unexpected booking link ${href}`);
         if (href.startsWith('#')) {
           if (!(await page.$(href))) fail(`${tag}: in-page anchor ${href} has no target`);
         } else if (href.startsWith(preview + '#')) {
@@ -110,8 +134,27 @@ for (const width of widths) {
     }
     if (route !== preview && (width === 1440 || width === 390)) {
       const text = await page.evaluate(() => document.querySelector('main').innerText);
-      if (/exclusive|pending|coming soon|placeholder/i.test(text))
+      // Events and Modeling carry the design's own labelled photo placeholders and "pending
+      // confirmation" notes; nothing else may read as unfinished.
+      const allowed = {
+        [live.events]: /pending confirmation|review pending|placeholder\s+photograph to be selected/gi,
+        [live.modeling]: /placeholder\s+modeling photograph to be selected/gi,
+      }[route];
+      const checkedText = allowed ? text.replace(allowed, '') : text;
+      if (/exclusive|pending|coming soon|placeholder/i.test(checkedText))
         fail(`${tag}: placeholder or pending copy on the page`);
+      if (route === live.events) {
+        if (/radio setting|image credit and context/i.test(text)) fail(`${tag}: outdated image caption on Events`);
+        if (
+          /buy tickets|on sale|sold out|rsvp|doors open|as seen in|featured in|press coverage|in the news|headlin/i.test(
+            text,
+          )
+        )
+          fail(`${tag}: invented ticketing or press claims on Events`);
+        if ((await page.$$eval('main a[href*="ticket"]', (a) => a.length)) > 0) fail(`${tag}: ticket link on Events`);
+      }
+      if (route === live.book && /thank you|successfully|was sent|has been submitted/i.test(text))
+        fail(`${tag}: a success message on the booking page`);
       // content guards: nothing that implies a store, published episodes or unverified credits
       if (
         route === live.shop &&
@@ -170,12 +213,29 @@ for (const width of widths) {
     labels['Moneytakers'] !== live.music ||
     labels['TwinWay Podcast'] !== live.podcasts ||
     labels['It’s True'] !== live.shop ||
-    labels['Acting'] !== live.acting
+    labels['Acting'] !== live.acting ||
+    labels['Dance & Tap'] !== live.dance ||
+    labels['Modeling'] !== live.modeling ||
+    labels['Events & Press'] !== live.events ||
+    labels['Services & Contact'] !== live.book
   )
     fail(`about: mobile menu routes are wrong: ${JSON.stringify(labels)}`);
   await mp.keyboard.press('Escape');
   if (await mp.locator('#site-menu').evaluate((d) => d.open)) fail('about: Escape does not close the mobile menu');
   await mctx.close();
+}
+
+// redirects from the older addresses
+for (const [from, to] of Object.entries(redirects)) {
+  let html;
+  try {
+    html = await readFile(path.join(dist, from, 'index.html'), 'utf8');
+  } catch {
+    fail(`redirect: ${from} was not built`);
+    continue;
+  }
+  const target = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
+  if (target !== `${base}${to}`) fail(`redirect: ${from} goes to ${target}, expected ${base}${to}`);
 }
 
 await browser.close();
@@ -184,4 +244,6 @@ if (problems.length) {
   console.error(`Interior page problems (${problems.length}):\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`Interior pages OK (${pages.length} pages × ${widths.length} widths, navigation and interaction).`);
+console.log(
+  `Interior pages OK (${pages.length} pages × ${widths.length} widths, navigation, interaction and ${Object.keys(redirects).length} redirects).`,
+);

@@ -160,7 +160,13 @@ const jobs = [
     opts: { quality: 80 },
   },
   // Services & Booking hero ("image 6", 1672x941), nodes 507:1065 / 533:1710
-  { name: 'book-hero', src: 'figma_raw/7de33722.png', widths: [640, 960, 1280, 1672], opts: { quality: 80 }, flat: true },
+  {
+    name: 'book-hero',
+    src: 'figma_raw/7de33722.png',
+    widths: [640, 960, 1280, 1672],
+    opts: { quality: 80 },
+    flat: true,
+  },
   // Press and media resources background, node 507:1023 (hash ea3f1d79, near-black vignette)
   { name: 'ev-press-tex', src: 'figma_raw/ea3f1d79.png', widths: [640, 960, 1254], opts: { quality: 70 }, flat: true },
 ];
