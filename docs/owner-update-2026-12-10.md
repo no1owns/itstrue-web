@@ -19,7 +19,7 @@ Working interpretation: Julian asked to remove **Past Appearances** from Events 
 - GLA Soundstage, 6233 Kenwood Ave., Rosedale, MD 21237.
 - Late-night holiday party and album listening party; live guest artist, raffle drawing and dance contest.
 - Theo Bossed Up, guest comedian; Misty Blanco, special guest; DJ Duke Live, music.
-- Flyers advertise **$25 advance on Eventbrite / $30 at the door**, but no Eventbrite URL or start time was supplied. Do not invent them.
+- Flyers advertise **$25 advance on Eventbrite / $30 at the door**. Independent confirmation from the official organizer's Eventbrite listing: **9 PM–1 AM**, doors **8:40 PM**, ages **18+**, official ticket URL: https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037 .
 - Event information and reservations: Twin Chino **443-977-2750**, Twin Casso **443-801-7422**, It's True Entertainment **410-759-1385**; Instagram DM **@moneytakers_**.
 
 ### Owner media filenames
@@ -29,7 +29,7 @@ Working interpretation: Julian asked to remove **Past Appearances** from Events 
 - `IMG_0677.webp`, `IMG_0678.webp`, `IMG_0682.webp`: DJ Duke Live, Theo Bossed Up and Misty Blanco portrait flyer variants. These graphics include the old plural company spelling and need re-export before publication.
 - `IMG_0679.mp4`, `IMG_0680.mp4`, `IMG_0681.mp4`, `IMG_0683.mp4`: 18-second animated promotional flyers. They are not performance footage and also need corrected name artwork before publication.
 
-The uploaded media files are in the designer's conversation handoff, not yet committed to this repo. **Do not mark media import complete.** The Events page currently publishes the owner-confirmed facts as accessible text. Next media commit should upload the primary flyer and any corrected variants, then add responsive HTML imagery without replacing text with images.
+The uploaded media files are in the designer's conversation handoff, not yet committed to this repo. The event has a verified official Eventbrite ticket URL and the site now links to it. **Do not mark media import complete.** The Events page currently publishes the owner-confirmed facts as accessible text. Next media commit should upload the primary flyer and any corrected variants, then add responsive HTML imagery without replacing text with images.
 
 ## Launch safeguards
 
