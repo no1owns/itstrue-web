@@ -162,8 +162,12 @@ for (const width of widths) {
         if (/radio setting|image credit and context/i.test(text)) fail(`${tag}: outdated image caption on Events`);
         if (!text.includes('Twin Chino and Twin Casso / Studio portrait'))
           fail(`${tag}: the Events media caption is missing`);
-        if (/\b28 nov|\b2026\b|listening party/i.test(text))
-          fail(`${tag}: the unconfirmed event date or listening party is shown`);
+        if (/\\b28 nov|\\bproposed date/i.test(text))
+          fail(`${tag}: the superseded proposed November date is shown`);
+        if (!text.includes('December 19, 2026') || !text.includes('GLA Soundstage'))
+          fail(`${tag}: the owner-confirmed December event is missing`);
+        if (/Past appearances/i.test(text))
+          fail(`${tag}: the removed Past Appearances section was restored`);
         if (
           /buy tickets|on sale|sold out|rsvp|doors open|as seen in|featured in|press coverage|in the news|headlin/i.test(
             text,
