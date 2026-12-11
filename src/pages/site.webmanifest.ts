@@ -5,7 +5,7 @@ import { url } from '../lib/paths';
 
 export const GET: APIRoute = () => {
   const manifest = {
-    name: 'It’s True Entertainments',
+    name: 'It’s True Entertainment',
     short_name: 'It’s True',
     description:
       'Acting, modeling, dance, music, hosting, production, podcast and fashion from Twin Chino and Twin Casso.',
