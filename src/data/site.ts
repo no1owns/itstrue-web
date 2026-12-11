@@ -1,4 +1,4 @@
-// Navigation and shared link data for the It's True Entertainments site
+// Navigation and shared link data for the It's True Entertainment site
 // (Figma navigation 320:112 / 324:448 / 558:1571 / 558:1576, footer 508:3681).
 //
 // Every interior page is implemented and the complete route map is validated
