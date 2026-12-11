@@ -1,5 +1,7 @@
 # Launch readiness (Phase 8, 2026-11-28)
 
+> **Owner update, December 10, 2026:** Julian has superseded the October plural company name. The active public identity is **It’s True Entertainment** (singular). The December 19, 2026 Moneytakers Birthday Bash is now announced with an official Eventbrite listing and has been added in text to /events/. The uploaded flyer assets and corrected singular-name logo graphic have **not yet** been imported or re-exported. See [owner-update-2026-12-10.md](owner-update-2026-12-10.md). Publication/indexing and domain cutover are still separate decisions.
+
 **State:** the approved homepage is promoted to the staging root (`https://no1owns.github.io/itstrue-web/`), all ten interior pages are built and linked at their final routes, and `FINAL_ROUTES` is `true`. `SITE_LIVE` is still `false` (every page is `noindex`, `robots.txt` disallows crawling, no sitemap). The custom domain and DNS are untouched. Public indexing and the DNS cutover are separate, explicitly authorized steps (section 4). Route and redirect details: [routes-and-redirects.md](routes-and-redirects.md).
 
 ## 1. Outstanding launch dependencies
@@ -24,7 +26,7 @@ Status for these, as selected in the website and Figma: **Design-lead confirmed 
 - The public business address, phone numbers and business email (footer and Services & Booking; spelling `Itstrueentertaiment@gmail.com` as supplied)
 - Official social media and streaming destinations
 
-No upcoming event is shown. A verified event (date, venue and status together) can be added later.
+**December 10 update:** An owner-announced December 19, 2026 Moneytakers Birthday Bash is shown on /events/, with the verified official Eventbrite listing. The previous proposed November event remains removed.
 
 ## 3. Launch checklist
 
