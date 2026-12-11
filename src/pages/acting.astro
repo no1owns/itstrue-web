@@ -25,16 +25,16 @@ const faq = [
   },
   {
     q: 'How can I contact the twins about casting?',
-    a: 'Use the Book the Twins inquiry to reach It’s True Entertainments. Include the project, roles, proposed dates and location so the team can review your request.',
+    a: 'Use the Book the Twins inquiry to reach It’s True Entertainment. Include the project, roles, proposed dates and location so the team can review your request.',
   },
 ];
 const castingLine = (self: string, other: string) =>
-  `${self} is available for casting inquiries individually or alongside ${other}. Screen and stage opportunities can be discussed through It’s True Entertainments.`;
+  `${self} is available for casting inquiries individually or alongside ${other}. Screen and stage opportunities can be discussed through It’s True Entertainment.`;
 ---
 
 <SiteLayout
   title={`Acting | ${brand.name}`}
-  description="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainments about film, screen and stage casting."
+  description="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainment about film, screen and stage casting."
 >
   <div class="tiled" style={`--tile:url(${asset('/images/site/mt-print-960.webp')})`}>
     <ArtHero
@@ -42,7 +42,7 @@ const castingLine = (self: string, other: string) =>
       page="acting"
       eyebrow="Acting"
       lines={['Built for', 'the screen.']}
-      lede="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainments about film, screen and stage casting."
+      lede="Twin Chino and Twin Casso are twin actors and performers with New York roots and a Baltimore foundation. Contact It’s True Entertainment about film, screen and stage casting."
       cta={{ label: 'Casting inquiries', href: bookingHref('acting') }}
     >
       <Img
@@ -122,6 +122,6 @@ const castingLine = (self: string, other: string) =>
     variant="print"
     page="acting"
     lines={['Let’s talk casting.']}
-    lede="For screen, stage and other acting opportunities, contact It’s True Entertainments."
+    lede="For screen, stage and other acting opportunities, contact It’s True Entertainment."
   />
 </SiteLayout>
