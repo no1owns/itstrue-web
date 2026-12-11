@@ -1,12 +1,12 @@
-// Homepage content for the It's True Entertainments owner-review preview
+// Homepage content for the It's True Entertainment owner-review preview
 // (handoff "Homepage Work 1", 2026-10-31). Copy comes from the handoff's
 // content/homepage_copy.md with internal review labels removed, and every
 // link follows content/navigation_map.md: interior pages don't exist yet, so
 // links point at sections on this page.
 
 export const brand = {
-  /** Parent name, always with the final S. */
-  name: 'It’s True Entertainments',
+  /** Parent name, owner-corrected to singular on 2026-12-10. */
+  name: 'It’s True Entertainment',
   tagline: 'Twin Way. No Other Way.',
   /** Owner spelling, preserved on purpose. */
   email: 'Itstrueentertaiment@gmail.com',
