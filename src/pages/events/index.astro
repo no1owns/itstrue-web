@@ -14,6 +14,7 @@ import Button from '../../components/site/Button.astro';
 import Img from '../../components/site/Img.astro';
 import { nav, bookingHref, homeSection } from '../../data/site';
 import { brand } from '../../data/home';
+import { asset } from '../../lib/paths';
 
 // Mosaic photographs, in Figma layer order (the first is the large one on mobile).
 const mosaic = [
@@ -34,6 +35,7 @@ const mosaic = [
 <SiteLayout
   title={`Events & Press | ${brand.name}`}
   description="Moneytakers Scorpio Twins Birthday Bash on December 19, 2026, plus performances and media inquiries."
+  image="/images/site/og-events.jpg"
 >
   <ArtHero
     id="ev-h1"
@@ -75,6 +77,41 @@ const mosaic = [
         Late-night holiday party and album listening party with special guests, live comedy, music, a dance contest and
         a raffle drawing.
       </p>
+      <figure class="party__flyer">
+        <a
+          class="party__flyerlink"
+          href={asset('/images/site/ev-flyer-1536.webp')}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <Img
+            name="ev-flyer"
+            widths={[640, 960, 1536]}
+            width={1536}
+            height={569}
+            sizes="(min-width: 1280px) 1312px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+            alt=""
+          />
+        </a>
+        <figcaption>
+          <span
+            role="img"
+            aria-label="Flyer for the Moneytakers Birthday Bash with Twin Chino and Twin Casso: holiday party and album listening party, Saturday, December 19, 2026, GLA Soundstage, $25 advance on Eventbrite, $30 at the door"
+          >
+            Official event flyer.
+          </span>
+          <a
+            class="party__flyerfull"
+            href={asset('/images/site/ev-flyer-1536.webp')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View the flyer full size<span class="vh"> (opens in a new tab)</span>
+          </a>
+        </figcaption>
+      </figure>
       <dl class="party__facts">
         <div>
           <dt>Date and time</dt>
@@ -180,6 +217,36 @@ const mosaic = [
     }
     .party__title {
       max-width: 18ch;
+    }
+    .party__flyer {
+      margin: 10px 0 6px;
+    }
+    .party__flyerlink {
+      display: block;
+      border: 1px solid var(--border-proposal);
+    }
+    .party__flyerlink:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+    .party__flyer :global(img) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .party__flyerfull {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-left: 6px;
+      color: var(--gold-primary);
+    }
+    .party__flyer figcaption {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--support-muted-proposal);
     }
     .party__sub {
       font-family: var(--font-mono);

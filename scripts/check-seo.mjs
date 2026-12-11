@@ -83,7 +83,9 @@ try {
       'og:title': /property="og:title" content="[^"]+"/,
       'og:description': /property="og:description" content="[^"]+"/,
       'og:url': new RegExp(`property="og:url" content="${site}${route(p)}"`),
-      'og:image': new RegExp(`property="og:image" content="${site}/images/site/og-default.jpg"`),
+      'og:image': new RegExp(
+        `property="og:image" content="${site}/images/site/${p === 'events' ? 'og-events' : 'og-default'}.jpg"`,
+      ),
       'twitter:card': /name="twitter:card" content="summary_large_image"/,
       lang: /<html lang="en"/,
     })) {

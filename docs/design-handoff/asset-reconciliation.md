@@ -149,3 +149,12 @@ Both selected photographs are the design lead's Phase 7 choices; neither withdra
 | Superseded plural exports (not published) | the previous files of the same names                                     | `archive/brand-logo-plural-2026-11/`     |
 
 Pipeline unchanged: `tools/logos/render.cjs` (SVG to transparent PNG, with the board background rectangles removed) then `tools/logos/build.mjs`.
+
+## December 19 event media (2026-12-11)
+
+| Use                                        | Source (archived, unmodified)                                 | Files                                                             |
+| ------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Primary event flyer on `/events/`          | `archive/event-2026-12-19/originals/IMG_0731.webp` (1536x569) | `public/images/site/ev-flyer-640.webp`, `-960.webp`, `-1536.webp` |
+| Events social sharing image (1200 x 630)   | `archive/event-2026-12-19/originals/IMG_0730.webp` (1536x768) | `public/images/site/og-events.jpg`                                |
+| Guest flyers IMG_0677 / 0678 / 0682        | `archive/event-2026-12-19/originals/`                         | Not published (plural spelling)                                   |
+| Promo videos IMG_0679 / 0680 / 0681 / 0683 | Not in the supplied zip                                       | Not published                                                     |

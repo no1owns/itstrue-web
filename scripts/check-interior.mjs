@@ -183,6 +183,26 @@ for (const width of widths) {
           )
         )
           fail(`${tag}: invented ticketing or press claims on Events`);
+        // The flyer is supporting artwork: it must be present, loaded, and the facts must stay in HTML.
+        const flyer = await page
+          .$eval('.party__flyer', (fig) => {
+            const img = fig.querySelector('img');
+            const full = fig.querySelector('figcaption a');
+            return {
+              loaded: !!img && img.complete && img.naturalWidth > 0,
+              fullHref: full ? full.getAttribute('href') : '',
+              fullRel: full ? full.getAttribute('rel') : '',
+              label: fig.querySelector('figcaption [aria-label]')?.getAttribute('aria-label') ?? '',
+            };
+          })
+          .catch(() => null);
+        if (!flyer || !flyer.loaded) fail(`${tag}: the December 19 flyer image is missing or did not load`);
+        else if (
+          !/ev-flyer-1536\.webp$/.test(flyer.fullHref) ||
+          !/noopener/.test(flyer.fullRel) ||
+          !flyer.label.includes('December 19')
+        )
+          fail(`${tag}: the flyer needs a full-size link (noopener) and a text description`);
         const eventTickets = await page.$$eval('main a[href*="ticket"]', (links) => links.map((a) => a.href));
         if (
           eventTickets.length !== 1 ||

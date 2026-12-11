@@ -170,6 +170,14 @@ const jobs = [
   { name: 'model-beyond', src: 'figma_raw/887c066f.png', widths: [668, 1336], opts: { quality: 82 }, flat: true },
   // Events "Media resources": ALP05153 studio duo portrait (448a25d6, 1616 x 1080), Figma 320:28 / 511:1442 / 533:1844
   { name: 'ev-press-photo', src: 'figma_raw/448a25d6.jpeg', widths: [660, 1320], opts: { quality: 82 } },
+  // December 19, 2026 event flyers (owner handoff 2026-12-10; originals kept in archive/event-2026-12-19/originals).
+  // Primary flyer IMG_0731 (1536 x 569): venue, date, guests and prices; shown in /events/ with the facts also in HTML.
+  {
+    name: 'ev-flyer',
+    src: 'event-2026-12-19/originals/IMG_0731.webp',
+    widths: [640, 960, 1536],
+    opts: { quality: 86 },
+  },
   // Press and media resources background, node 507:1023 (hash ea3f1d79, near-black vignette)
   { name: 'ev-press-tex', src: 'figma_raw/ea3f1d79.png', widths: [640, 960, 1254], opts: { quality: 70 }, flat: true },
 ];
@@ -206,6 +214,16 @@ for (const j of jobs) {
     .rotate()
     .resize(1200, 630, { fit: 'cover', position: 'north' })
     .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(OUT + file);
+  report.push(`${file}\t1200x630\topaque\t${((await stat(OUT + file)).size / 1024).toFixed(0)} KB`);
+}
+// Event sharing image for /events/ (1200 x 630 JPEG): the supporting banner IMG_0730 (1536 x 768), cropped a little at
+// the sides to the card ratio; its headline, date and prices stay legible at this size.
+{
+  const file = 'og-events.jpg';
+  await sharp(path.join(SRC, 'event-2026-12-19/originals/IMG_0730.webp'))
+    .resize(1200, 630, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 84, mozjpeg: true })
     .toFile(OUT + file);
   report.push(`${file}\t1200x630\topaque\t${((await stat(OUT + file)).size / 1024).toFixed(0)} KB`);
 }
