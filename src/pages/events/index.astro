@@ -2,12 +2,10 @@
 // Events & Press (Figma 350:623 desktop, 533:1785 mobile).
 // Only information the design lead has supplied is shown, and each kind is kept apart:
 //  - the planned Trap Tap Twins production (shared with Dance & Tap), marked as planned
-//  - "Past appearances": photographs only, with no invented captions or coverage
+//  - 19 December 2026 Moneytakers birthday event: owner-supplied flyer facts
 //  - "Press & media": an inquiry pathway with the selected studio portrait; no press
 //    coverage, quotes or press kit is listed because none has been supplied.
-// No upcoming date is shown: the earlier "proposed" Listening Party date was not confirmed
-// for publication (Phase 7) and nothing replaces it until a verified date, venue and status
-// are supplied.
+// The previous proposed November event is superseded by the 19 December 2026 flyer.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ArtHero from '../../components/site/interior/ArtHero.astro';
 import CtaBand from '../../components/site/interior/CtaBand.astro';
@@ -35,7 +33,7 @@ const mosaic = [
 
 <SiteLayout
   title={`Events & Press | ${brand.name}`}
-  description="Where to find Twin Chino and Twin Casso: planned events, past appearances and media and press inquiries."
+  description="Moneytakers Scorpio Twins Birthday Bash on December 19, 2026, plus performances and media inquiries."
 >
   <ArtHero
     id="ev-h1"
@@ -66,38 +64,28 @@ const mosaic = [
     </div>
   </ArtHero>
 
-  <Musical followHref={homeSection('#follow')} />
-
-  <section class="sec evpast" aria-labelledby="past-h">
-    <div class="wrap evpast__inner">
-      <p class="eyebrow">Past appearances</p>
-      <h2 class="display evpast__title reveal" id="past-h">
-        Past appearances.
-      </h2>
-      <ul class="evpast__row reveal">
-        <li class="evpast__item evpast__item--street">
-          <Img
-            name="ev-past-street"
-            widths={[455, 678]}
-            width={678}
-            height={420}
-            sizes="(min-width: 1280px) 646px, (min-width: 768px) 46vw, 169px"
-            alt="Two men in dark jackets standing on a city street beside a parked car, still from a video"
-          />
-        </li>
-        <li class="evpast__item evpast__item--dj">
-          <Img
-            name="ev-past-dj"
-            widths={[455, 910]}
-            width={910}
-            height={563}
-            sizes="(min-width: 1280px) 646px, (min-width: 768px) 46vw, 169px"
-            alt="Two men posing beside DJ equipment in front of a printed backdrop"
-          />
-        </li>
-      </ul>
+  <section class="sec party" id="birthday-bash" aria-labelledby="party-h">
+    <div class="wrap party__inner">
+      <p class="eyebrow">Upcoming event · December 19, 2026</p>
+      <h2 class="display party__title reveal" id="party-h">Scorpio Twins Birthday Bash.</h2>
+      <p class="party__sub">Moneytakers · Twin Chino &amp; Twin Casso</p>
+      <p class="party__intro">Late-night holiday party and album listening party with special guests, live comedy, music, a dance contest and a raffle drawing.</p>
+      <dl class="party__facts">
+        <div><dt>Date</dt><dd><time datetime="2026-12-19">Saturday, December 19, 2026</time></dd></div>
+        <div><dt>Venue</dt><dd>GLA Soundstage<br />6233 Kenwood Ave., Rosedale, MD 21237</dd></div>
+        <div><dt>Featured guests</dt><dd>Comedian Theo Bossed Up, Misty Blanco and DJ Duke Live</dd></div>
+        <div><dt>Admission advertised</dt><dd>$25 advance / $30 at the door</dd></div>
+      </dl>
+      <p class="party__note">For event information and reservations, contact the organizers. An Eventbrite ticket link has not yet been supplied.</p>
+      <div class="party__actions">
+        <a href="tel:4439772750">Twin Chino · 443-977-2750</a>
+        <a href="tel:4438017422">Twin Casso · 443-801-7422</a>
+        <a href="https://www.instagram.com/moneytakers_/" target="_blank" rel="noopener noreferrer">DM @moneytakers_</a>
+      </div>
     </div>
   </section>
+
+  <Musical followHref={homeSection('#follow')} />
 
   <section class="press" aria-labelledby="press-h">
     <Img class="press__tex" name="ev-press-tex" widths={[314]} width={314} height={314} sizes="100vw" alt="" />
@@ -107,7 +95,7 @@ const mosaic = [
         Media resources.
       </h2>
       <p class="press__lede reveal">
-        Contact It’s True Entertainments for interviews, media requests and press inquiries.
+        Contact It’s True Entertainment for interviews, media requests and press inquiries.
       </p>
       <div class="press__row">
         <figure class="press__fig reveal">
@@ -143,4 +131,20 @@ const mosaic = [
     lede="For media and event inquiries, request a quote."
     action="Request a quote"
   />
+
+<style>
+  .party { background: var(--surface); }
+  .party__inner { display: flex; flex-direction: column; gap: 18px; }
+  .party__title { max-width: 18ch; }
+  .party__sub { font-family: var(--font-mono); color: var(--gold-primary); text-transform: uppercase; font-weight: 700; }
+  .party__intro { max-width: 760px; font-size: clamp(18px, 2vw, 24px); line-height: 1.45; }
+  .party__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 12px 0; }
+  .party__facts div { border-top: 1px solid var(--border-proposal); padding-top: 16px; min-width: 0; }
+  .party__facts dt { font: 700 13px/1.35 var(--font-mono); text-transform: uppercase; color: var(--gold-primary); margin-bottom: 8px; }
+  .party__facts dd { margin: 0; font-size: 18px; line-height: 1.45; }
+  .party__note { max-width: 760px; font-size: 15px; color: var(--support-muted-proposal); }
+  .party__actions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  .party__actions a { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-primary); text-underline-offset: 5px; text-decoration: underline; }
+  @media (max-width: 767px) { .party__facts { grid-template-columns: 1fr; } .party__actions { flex-direction: column; } }
+</style>
 </SiteLayout>
