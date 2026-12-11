@@ -106,6 +106,17 @@ for (const width of widths) {
     if (errors.length) fail(`${tag}: console errors: ${errors.join(' | ')}`);
 
     if (width === 1440 || width === 390) {
+      // the parent company name is singular: It's True Entertainment (page text, titles, alt text, metadata)
+      const nameText = await page.evaluate(() =>
+        [
+          document.title,
+          document.querySelector('meta[name="description"]')?.content ?? '',
+          document.body.innerText,
+          ...[...document.images].map((i) => i.alt),
+          ...[...document.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')),
+        ].join('\n'),
+      );
+      if (/it[\u2019']?s true entertainments\b/i.test(nameText)) fail(`${tag}: the plural company name appears`);
       // every image loads (scroll through so lazy images are requested)
       await page.evaluate(async () => {
         for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
@@ -162,12 +173,10 @@ for (const width of widths) {
         if (/radio setting|image credit and context/i.test(text)) fail(`${tag}: outdated image caption on Events`);
         if (!text.includes('Twin Chino and Twin Casso / Studio portrait'))
           fail(`${tag}: the Events media caption is missing`);
-        if (/\\b28 nov|\\bproposed date/i.test(text))
-          fail(`${tag}: the superseded proposed November date is shown`);
+        if (/\\b28 nov|\\bproposed date/i.test(text)) fail(`${tag}: the superseded proposed November date is shown`);
         if (!text.includes('December 19, 2026') || !text.includes('GLA Soundstage'))
           fail(`${tag}: the owner-confirmed December event is missing`);
-        if (/Past appearances/i.test(text))
-          fail(`${tag}: the removed Past Appearances section was restored`);
+        if (/Past appearances/i.test(text)) fail(`${tag}: the removed Past Appearances section was restored`);
         if (
           /buy tickets|on sale|sold out|rsvp|doors open|as seen in|featured in|press coverage|in the news|headlin/i.test(
             text,
@@ -175,7 +184,11 @@ for (const width of widths) {
         )
           fail(`${tag}: invented ticketing or press claims on Events`);
         const eventTickets = await page.$$eval('main a[href*="ticket"]', (links) => links.map((a) => a.href));
-        if (eventTickets.length !== 1 || eventTickets[0] !== 'https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037')
+        if (
+          eventTickets.length !== 1 ||
+          eventTickets[0] !==
+            'https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037'
+        )
           fail(`${tag}: missing or unexpected official Eventbrite ticket destination`);
       }
       if (route === live.book && /thank you|successfully|was sent|has been submitted/i.test(text))

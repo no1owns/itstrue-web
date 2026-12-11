@@ -30,3 +30,8 @@ Updated 2026-11-28 (Phase 8). The authoritative launch list and checklist are in
 - **Media:** usage rights and publication approval for all selected website media (cleared by the design lead, 2026-11-27); the two withdrawn photographs stay excluded ([design-handoff/withdrawn-images-removal.md](design-handoff/withdrawn-images-removal.md)). The Modeling and Events replacement photographs (IMG_9555, ALP05153) are selected and implemented.
 - **Brand and visual direction:** logo, favicon, typography, colors, static smoke texture and the approved homepage and interior designs.
 - **Navigation and routes:** ten interior pages plus the homepage, `FINAL_ROUTES = true`, `/our-work/` canonical, retired addresses redirect.
+
+## Phase 9 (2026-12-11)
+
+- **December 19 event media:** supply the original `IMG_0731.webp` (primary flyer) and `IMG_0730.webp` (supporting) so they can be imported (plan in [owner-update-2026-12-10.md](owner-update-2026-12-10.md)). The guest flyers (`IMG_0677`, `0678`, `0682`) and promo videos (`IMG_0679`, `0680`, `0681`, `0683`) need their company name corrected in the source artwork before they can be published; keep the originals untouched.
+- **Figma raster logo masters** show the corrected artwork as a vector layer above the preserved raster. If a raster-only master is wanted, upload corrected PNGs to `302:74`, `302:76`, `302:78` (needs access to `mcp.figma.com` from the build session, or a manual upload).

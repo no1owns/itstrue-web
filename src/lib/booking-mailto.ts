@@ -41,7 +41,7 @@ export function inquiryText(v: InquiryValues, details = v.details) {
     '',
     'Contact consent: I agree to be contacted about this inquiry.',
     'This is an inquiry, not a confirmed booking.',
-    'Written on the It’s True Entertainments website booking form.',
+    'Written on the It’s True Entertainment website booking form.',
   ]
     .join('\n')
     .replace(/\n/g, NL);

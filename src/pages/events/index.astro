@@ -67,22 +67,57 @@ const mosaic = [
   <section class="sec party" id="birthday-bash" aria-labelledby="party-h">
     <div class="wrap party__inner">
       <p class="eyebrow">Upcoming event · December 19, 2026</p>
-      <h2 class="display party__title reveal" id="party-h">Scorpio Twins Birthday Bash.</h2>
+      <h2 class="display party__title reveal" id="party-h">
+        Scorpio Twins Birthday Bash.
+      </h2>
       <p class="party__sub">Moneytakers · Twin Chino &amp; Twin Casso</p>
-      <p class="party__intro">Late-night holiday party and album listening party with special guests, live comedy, music, a dance contest and a raffle drawing.</p>
+      <p class="party__intro">
+        Late-night holiday party and album listening party with special guests, live comedy, music, a dance contest and
+        a raffle drawing.
+      </p>
       <dl class="party__facts">
-        <div><dt>Date and time</dt><dd><time datetime="2026-12-19T21:00:00-05:00">Saturday, December 19, 2026 · 9 PM</time>–1 AM</dd></div>
-        <div><dt>Venue</dt><dd>GLA Soundstage<br />6233 Kenwood Ave., Rosedale, MD 21237</dd></div>
-        <div><dt>Featured guests</dt><dd>Comedian Theo Bossed Up, Misty Blanco and DJ Duke Live</dd></div>
-        <div><dt>Admission</dt><dd>$25 advance / $30 at the door · Ages 18+</dd></div>
+        <div>
+          <dt>Date and time</dt>
+          <dd>
+            <time datetime="2026-12-19T21:00:00-05:00">Saturday, December 19, 2026 · 9 PM</time>–1 AM
+          </dd>
+        </div>
+        <div>
+          <dt>Venue</dt>
+          <dd>
+            GLA Soundstage
+            <br />
+            6233 Kenwood Ave., Rosedale, MD 21237
+          </dd>
+        </div>
+        <div>
+          <dt>Featured guests</dt>
+          <dd>Comedian Theo Bossed Up, Misty Blanco and DJ Duke Live</dd>
+        </div>
+        <div>
+          <dt>Admission</dt>
+          <dd>$25 advance / $30 at the door · Ages 18+</dd>
+        </div>
       </dl>
-      <p class="party__note">Doors at 8:40 PM. Advance tickets are available from the event organizer on Eventbrite. For reservations and event information, contact the organizers below.</p>
-      <a class="party__ticket" href="https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037" target="_blank" rel="noopener noreferrer">View tickets on Eventbrite <span class="vh">(opens in a new tab)</span></a>
+      <p class="party__note">
+        Doors at 8:40 PM. Advance tickets are available from the event organizer on Eventbrite. For reservations and
+        event information, contact the organizers below.
+      </p>
+      <a
+        class="party__ticket"
+        href="https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View tickets on Eventbrite <span class="vh">(opens in a new tab)</span>
+      </a>
       <div class="party__actions">
         <a href="tel:4439772750">Twin Chino · 443-977-2750</a>
         <a href="tel:4438017422">Twin Casso · 443-801-7422</a>
         <a href="tel:4107591385">It's True Entertainment · 410-759-1385</a>
-        <a href="https://www.instagram.com/moneytakers_/" target="_blank" rel="noopener noreferrer">DM @moneytakers_</a>
+        <a href="https://www.instagram.com/moneytakers_/" target="_blank" rel="noopener noreferrer">
+          DM @moneytakers_
+        </a>
       </div>
     </div>
   </section>
@@ -134,21 +169,92 @@ const mosaic = [
     action="Request a quote"
   />
 
-<style>
-  .party { background: var(--surface); }
-  .party__inner { display: flex; flex-direction: column; gap: 18px; }
-  .party__title { max-width: 18ch; }
-  .party__sub { font-family: var(--font-mono); color: var(--gold-primary); text-transform: uppercase; font-weight: 700; }
-  .party__intro { max-width: 760px; font-size: clamp(18px, 2vw, 24px); line-height: 1.45; }
-  .party__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 12px 0; }
-  .party__facts div { border-top: 1px solid var(--border-proposal); padding-top: 16px; min-width: 0; }
-  .party__facts dt { font: 700 13px/1.35 var(--font-mono); text-transform: uppercase; color: var(--gold-primary); margin-bottom: 8px; }
-  .party__facts dd { margin: 0; font-size: 18px; line-height: 1.45; }
-  .party__note { max-width: 760px; font-size: 15px; color: var(--support-muted-proposal); }
-  .party__ticket { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; background: var(--gold-primary); color: var(--on-gold); font: 20px/1.2 var(--font-button); text-decoration: none; text-transform: uppercase; }
-  .party__ticket:focus-visible { outline: 3px solid var(--ink-ivory); outline-offset: 3px; }
-  .party__actions { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .party__actions a { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-primary); text-underline-offset: 5px; text-decoration: underline; }
-  @media (max-width: 767px) { .party__facts { grid-template-columns: 1fr; } .party__actions { flex-direction: column; } }
-</style>
+  <style>
+    .party {
+      background: var(--surface);
+    }
+    .party__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .party__title {
+      max-width: 18ch;
+    }
+    .party__sub {
+      font-family: var(--font-mono);
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .party__intro {
+      max-width: 760px;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.45;
+    }
+    .party__facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin: 12px 0;
+    }
+    .party__facts div {
+      border-top: 1px solid var(--border-proposal);
+      padding-top: 16px;
+      min-width: 0;
+    }
+    .party__facts dt {
+      font: 700 13px/1.35 var(--font-mono);
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+    .party__facts dd {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .party__note {
+      max-width: 760px;
+      font-size: 15px;
+      color: var(--support-muted-proposal);
+    }
+    .party__ticket {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      background: var(--gold-primary);
+      color: var(--on-gold);
+      font: 20px/1.2 var(--font-button);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .party__ticket:focus-visible {
+      outline: 3px solid var(--ink-ivory);
+      outline-offset: 3px;
+    }
+    .party__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .party__actions a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--gold-primary);
+      text-underline-offset: 5px;
+      text-decoration: underline;
+    }
+    @media (max-width: 767px) {
+      .party__facts {
+        grid-template-columns: 1fr;
+      }
+      .party__actions {
+        flex-direction: column;
+      }
+    }
+  </style>
 </SiteLayout>

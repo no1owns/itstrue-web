@@ -105,6 +105,7 @@ for (const expect of [
 }
 ok(!/\nPhone:|\nLocation:|\nEstimated budget:/.test(body ?? ''), 'empty optional fields were included');
 ok(/\r\n/.test(body ?? ''), 'body does not use CRLF line breaks');
+ok(!/it[\u2019']?s true entertainments\b/i.test(body ?? ''), 'the email body uses the plural company name');
 ok(!href.includes(' ') && !/[\r\n]/.test(href), 'the link is not percent-encoded');
 ok(await page.isVisible('#bstatus-body'), 'valid submit: the email instructions are not shown');
 ok((await page.getAttribute('#bstatus', 'role')) === 'status', 'valid submit: the status region is not a status');

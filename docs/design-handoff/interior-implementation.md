@@ -354,3 +354,13 @@ Reference frames re-read: Events desktop `350:623` (3,990 px tall; Listening Par
 ### 4. Validation
 
 `npm run validate` passes: lint, Prettier, `astro check`, inventory, build, links, withdrawn media, favicons, interior (11 pages at nine widths, 9 redirects), booking, SEO (11 pages, both launch states) and axe. See the launch-readiness QA section for gaps (Safari, Firefox, real devices, screen readers).
+
+## Phase 9: singular company name, logo correction and the December 19 event (2026-12-11)
+
+Builds on the owner's confirmation that the parent company is **It’s True Entertainment** (singular) and the direct GitHub edits of 2026-12-10 (active text, manifest, Events section and Eventbrite link). See [../owner-update-2026-12-10.md](../owner-update-2026-12-10.md).
+
+- **Logo:** corrected in Figma (vector masters `321:4`, `321:40`, `321:76`; raster family `302:73/75/77` now shows the corrected vector artwork) and re-exported as `public/images/brand/logo-wide-640.webp`, `logo-square-512.webp`, `logo-stacked-512.webp` (transparent, 28 to 53 KB). Method: the traced wordmark's tagline letters were identified geometrically, the trailing S removed and the 13 remaining letters re-spaced to the original line length from their original shapes. Everything else in the lockup is pixel-identical to the previous export. Header and footer use the wide file; the favicon set is a microphone mark and was not touched. Originals are archived (`archive/brand-logo-plural-2026-11/` and Figma section `659:3070`).
+- **Plural spelling in the build:** three public places had been missed (About hero sentence, Our Work hero eyebrow, the footer line of the booking email). Fixed; `check:interior` (page text, titles, descriptions, alt text, ARIA labels) and `check:booking` (email body) now fail on the plural spelling.
+- **Events:** the December 19 section (text, facts, Eventbrite link opening in a new tab with `rel="noopener noreferrer"`, organizer contacts) and the removal of Past Appearances stay as committed by the owner update; the source assets for Past Appearances (`ev-past-street`, `ev-past-dj`, their Figma sources) are preserved. **Flyer and promo media are not imported** (files unavailable to this session); the guest flyers and videos stay unpublished because they carry the plural spelling.
+- **Figma:** Events desktop `350:623` and mobile `533:1785` carry the December 19 section and ticket CTA; Past Appearances is archived in place; company-name text corrected on all working pages (about 50 text layers, masters first so instances follow) and in component descriptions.
+- **Validation:** `npm run format` then `npm run validate` pass (see launch-readiness for the check list).

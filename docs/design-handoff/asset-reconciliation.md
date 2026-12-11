@@ -138,3 +138,14 @@ The two withdrawn photographs are not used (`check:withdrawn` passes). Rights ar
 | Removed                                            | the Events "Upcoming" photograph (`907e1caf`, video poster IMG_0499) left the page with the Listening Party block | `ev-upcoming-*` deleted        |
 
 Both selected photographs are the design lead's Phase 7 choices; neither withdrawn photograph is used (`check:withdrawn` passes).
+
+## Logo exports, singular wordmark (2026-12-11)
+
+| Use                                       | Source                                                                   | Files                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------- |
+| Header and footer (wide)                  | Figma board `580:2705` (master `321:4`), rendered at 640 px, transparent | `public/images/brand/logo-wide-640.webp` |
+| Square lockup                             | board `580:2744` (master `321:40`), 512 px                               | `logo-square-512.webp`                   |
+| Stacked lockup                            | board `580:2783` (master `321:76`), 512 px                               | `logo-stacked-512.webp`                  |
+| Superseded plural exports (not published) | the previous files of the same names                                     | `archive/brand-logo-plural-2026-11/`     |
+
+Pipeline unchanged: `tools/logos/render.cjs` (SVG to transparent PNG, with the board background rectangles removed) then `tools/logos/build.mjs`.
