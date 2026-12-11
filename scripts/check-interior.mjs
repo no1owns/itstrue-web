@@ -174,7 +174,9 @@ for (const width of widths) {
           )
         )
           fail(`${tag}: invented ticketing or press claims on Events`);
-        if ((await page.$$eval('main a[href*="ticket"]', (a) => a.length)) > 0) fail(`${tag}: ticket link on Events`);
+        const eventTickets = await page.$$eval('main a[href*="ticket"]', (links) => links.map((a) => a.href));
+        if (eventTickets.length !== 1 || eventTickets[0] !== 'https://www.eventbrite.com/e/moneytakers-birthday-bash-album-listening-party-tickets-2006005696037')
+          fail(`${tag}: missing or unexpected official Eventbrite ticket destination`);
       }
       if (route === live.book && /thank you|successfully|was sent|has been submitted/i.test(text))
         fail(`${tag}: a success message on the booking page`);
