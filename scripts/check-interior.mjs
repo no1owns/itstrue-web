@@ -230,8 +230,35 @@ for (const width of widths) {
       if (h1 !== 1) fail(`${tag}: ${h1} h1 elements`);
       const noAlt = await page.$$eval('img:not([alt])', (is) => is.length);
       if (noAlt) fail(`${tag}: ${noAlt} images without alt`);
-      const media = await page.$$eval('iframe, video, audio[autoplay], [autoplay]', (e) => e.length);
+      // No embeds or autoplay anywhere. The one exception: the owner-cleared Events promo clip, which must be a
+      // single native video with controls, no autoplay or loop, preload="none", a poster and a text description.
+      const media = await page.$$eval('iframe, audio[autoplay], [autoplay]', (e) => e.length);
       if (media) fail(`${tag}: embeds or autoplay media`);
+      const videos = await page.$$eval('video', (vs) =>
+        vs.map((v) => ({
+          controls: v.hasAttribute('controls'),
+          loop: v.hasAttribute('loop'),
+          preload: v.getAttribute('preload'),
+          poster: !!v.getAttribute('poster'),
+          described: !!document.getElementById(v.getAttribute('aria-describedby') || ''),
+          captions: !!v.querySelector('track[kind="captions"]'),
+        })),
+      );
+      if (route === live.events) {
+        const v = videos[0];
+        if (
+          videos.length !== 1 ||
+          !v.controls ||
+          v.loop ||
+          v.preload !== 'none' ||
+          !v.poster ||
+          !v.described ||
+          !v.captions
+        )
+          fail(
+            `${tag}: the Events promo video must be one controlled, non-autoplay, non-looping video with a poster, a captions track and a description`,
+          );
+      } else if (videos.length) fail(`${tag}: unexpected video`);
       const audioPreload = await page.$$eval('audio:not([preload="none"])', (e) => e.length);
       if (audioPreload) fail(`${tag}: audio without preload="none"`);
       const extNoRel = await page.$$eval('a[target="_blank"]:not([rel~="noopener"])', (e) => e.length);

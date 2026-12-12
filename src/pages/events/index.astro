@@ -156,6 +156,32 @@ const mosaic = [
           DM @moneytakers_
         </a>
       </div>
+      <figure class="party__promo">
+        <video
+          controls
+          preload="none"
+          playsinline
+          width="512"
+          height="640"
+          poster={asset('/videos/ev-promo-0683-poster.jpg')}
+          aria-describedby="promo-desc"
+        >
+          <source src={asset('/videos/ev-promo-0683-web.mp4')} type="video/mp4" />
+          <track
+            kind="captions"
+            srclang="en"
+            label="English"
+            src={asset('/videos/ev-promo-0683-captions.vtt')}
+            default
+          />
+          <a href={asset('/videos/ev-promo-0683-web.mp4')}>Download the promo video (MP4, 18 seconds)</a>
+        </video>
+        <figcaption id="promo-desc">
+          <strong>Promo video, 18 seconds.</strong> An animated flyer for the Scorpio Twins Birthday Bash: Twin Chino
+          and Twin Casso in silver and gold jackets, Saturday, December 19, 2026, with DJ Duke Live, Misty Blanco and
+          Theo Bossed Up. It is promotional artwork, not performance footage. Every detail in it is also listed above.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -233,6 +259,24 @@ const mosaic = [
       display: block;
       width: 100%;
       height: auto;
+    }
+    .party__promo {
+      margin: 28px 0 0;
+      max-width: 360px;
+    }
+    .party__promo video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 512 / 640;
+      background: #000;
+      border: 1px solid var(--border-proposal);
+    }
+    .party__promo figcaption {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--support-muted-proposal);
     }
     .party__flyerfull {
       display: inline-flex;

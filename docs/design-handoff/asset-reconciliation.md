@@ -152,9 +152,10 @@ Pipeline unchanged: `tools/logos/render.cjs` (SVG to transparent PNG, with the b
 
 ## December 19 event media (2026-12-11)
 
-| Use                                        | Source (archived, unmodified)                                 | Files                                                             |
-| ------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Primary event flyer on `/events/`          | `archive/event-2026-12-19/originals/IMG_0731.webp` (1536x569) | `public/images/site/ev-flyer-640.webp`, `-960.webp`, `-1536.webp` |
-| Events social sharing image (1200 x 630)   | `archive/event-2026-12-19/originals/IMG_0730.webp` (1536x768) | `public/images/site/og-events.jpg`                                |
-| Guest flyers IMG_0677 / 0678 / 0682        | `archive/event-2026-12-19/originals/`                         | Not published (plural spelling)                                   |
-| Promo videos IMG_0679 / 0680 / 0681 / 0683 | Not in the supplied zip                                       | Not published                                                     |
+| Use                                      | Source (archived, unmodified)                                 | Files                                                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Primary event flyer on `/events/`        | `archive/event-2026-12-19/originals/IMG_0731.webp` (1536x569) | `public/images/site/ev-flyer-640.webp`, `-960.webp`, `-1536.webp`                                        |
+| Events social sharing image (1200 x 630) | `archive/event-2026-12-19/originals/IMG_0730.webp` (1536x768) | `public/images/site/og-events.jpg`                                                                       |
+| Guest flyers IMG_0677 / 0678 / 0682      | `archive/event-2026-12-19/originals/`                         | Not published (plural spelling)                                                                          |
+| Promo video IMG_0683                     | `archive/event-2026-12-19/promo-videos/IMG_0683.mp4` (7.3 MB) | `public/videos/ev-promo-0683-web.mp4` (544 KB), `ev-promo-0683-poster.jpg`, `ev-promo-0683-captions.vtt` |
+| Promo videos IMG_0679 / 0680 / 0681      | `archive/event-2026-12-19/promo-videos/`                      | Not published (plural spelling)                                                                          |
