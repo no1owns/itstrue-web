@@ -112,6 +112,25 @@ const mosaic = [
           </a>
         </figcaption>
       </figure>
+      <figure class="party__flyer party__flyer--secondary">
+        <a
+          class="party__flyerlink"
+          href={asset('/images/site/ev-flyer-secondary.webp')}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open alternate Moneytakers Birthday Bash flyer full size in a new tab"
+        >
+          <img
+            src={asset('/images/site/ev-flyer-secondary.webp')}
+            width="1536"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            alt="Alternate Moneytakers Birthday Bash holiday party promotional artwork for Saturday, December 19, 2026"
+          />
+        </a>
+        <figcaption>Alternate event flyer.</figcaption>
+      </figure>
       <dl class="party__facts">
         <div>
           <dt>Date and time</dt>
@@ -246,6 +265,10 @@ const mosaic = [
     }
     .party__flyer {
       margin: 10px 0 6px;
+    }
+    .party__flyer--secondary {
+      max-width: 960px;
+      margin-top: 4px;
     }
     .party__flyerlink {
       display: block;
