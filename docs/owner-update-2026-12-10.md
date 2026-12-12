@@ -55,3 +55,12 @@ The uploaded media files are in the designer's conversation handoff, not yet com
 2. Add jobs to `tools/images/build.mjs` for `IMG_0731.webp` (primary flyer) and `IMG_0730.webp` (supporting), with widths up to the source size; keep the date, venue, price and ticket facts in HTML (already on the page), so the flyer is supporting artwork with a descriptive `alt`, not the only source of the information.
 3. Render the flyer in `/events/` beside or under the facts, before the Eventbrite button, and use it as the page's social sharing image if its legibility at 1200 x 630 is good; otherwise keep the studio portrait.
 4. For each guest flyer or video, correct the company name in the source artwork first, export, then publish the corrected variant only. Videos are poster-plus-link or a plain `<video controls preload="none">`; no autoplay.
+
+## December 12: guest flyer source corrections and publication
+
+Three approved guest flyers are displayed as a Featured Guests gallery on `/events/`:
+- `IMG_0677.webp` DJ Duke Live -> `ev-guest-dj-duke.webp`
+- `IMG_0678.webp` Theo Bossed Up -> `ev-guest-theo.webp`
+- `IMG_0682.webp` Misty Blanco -> `ev-guest-misty.webp`
+
+The first two originals print the superseded plural company name. The third does not contain the company-name line and is published unchanged. `scripts/prepare-event-guest-flyers.mjs` reproduces the narrowly corrected web exports on every Astro build. The original assets remain unchanged under `archive/event-2026-12-19/originals/` and are not served by the website. Generated web assets are served from `public/images/site/`. Do not reintroduce the plural name by publishing original flyer files. The video archive and the published video remain unchanged.

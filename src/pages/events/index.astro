@@ -175,6 +175,42 @@ const mosaic = [
           DM @moneytakers_
         </a>
       </div>
+      <section class="party__guests" aria-labelledby="party-guests-h">
+        <h3 class="party__guests-heading" id="party-guests-h">Featured guests.</h3>
+        <div class="party__guest-grid">
+          {[
+            {
+              image: 'ev-guest-dj-duke.webp',
+              name: 'DJ Duke Live',
+              alt: 'DJ Duke Live birthday event flyer with Twin Chino, Twin Casso and the December 19 date',
+            },
+            {
+              image: 'ev-guest-theo.webp',
+              name: 'Theo Bossed Up',
+              alt: 'Comedian Theo Bossed Up birthday event flyer with Twin Chino, Twin Casso and the December 19 date',
+            },
+            {
+              image: 'ev-guest-misty.webp',
+              name: 'Misty Blanco',
+              alt: 'Misty Blanco special guest birthday event flyer for December 19',
+            },
+          ].map((guest) => (
+            <figure class="party__guest">
+              <a href={asset(`/images/site/${guest.image}`)} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={asset(`/images/site/${guest.image}`)}
+                  width="1122"
+                  height="1402"
+                  loading="lazy"
+                  decoding="async"
+                  alt={guest.alt}
+                />
+              </a>
+              <figcaption>{guest.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
       <figure class="party__promo">
         <video
           controls
@@ -282,6 +318,49 @@ const mosaic = [
       display: block;
       width: 100%;
       height: auto;
+    }
+    .party__guests {
+      margin: 18px 0 0;
+    }
+    .party__guests-heading {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .party__guest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .party__guest {
+      min-width: 0;
+      margin: 0;
+    }
+    .party__guest a {
+      display: block;
+      border: 1px solid var(--border-proposal);
+    }
+    .party__guest a:focus-visible {
+      outline: 3px solid var(--ink-ivory);
+      outline-offset: 3px;
+    }
+    .party__guest img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .party__guest figcaption {
+      margin-top: 10px;
+      color: var(--ink-ivory);
+      font-size: 16px;
+    }
+    @media (max-width: 767px) {
+      .party__guest-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
     }
     .party__promo {
       margin: 28px 0 0;
