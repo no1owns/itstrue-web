@@ -16,33 +16,30 @@ async function correctCompanyName(input, output) {
     throw new Error('Unexpected event flyer dimensions: ' + input);
   }
 
-  // Surgical correction: cover only the last S in the final ENTERTAINMENTS
-  // contact row, sampling the neighboring dark background. No other artwork
-  // or type is redrawn, preserving the owner's approved design.
-  const { width, height, channels } = info;
+  // Remove only the terminal S in ENTERTAINMENTS, not the final T or
+  // the contact number above it. Both source flyers have different text
+  // baselines, so use their individually inspected letter bounds.
+  const { width, channels } = info;
+  const isTheo = path.basename(input) === 'IMG_0678.webp';
+  const [x0, x1, y0, y1] = isTheo ? [656, 682, 1255, 1285] : [658, 683, 1243, 1273];
   const original = Buffer.from(data);
-  const x0 = 653;
-  const x1 = 694;
-  const y0 = 1229;
-  const y1 = 1275;
-  for (let y = y0 - 4; y < y1 + 4; y++) {
-    if (y < 0 || y >= height) continue;
+
+  for (let y = y0; y < y1; y++) {
     const samples = [[], [], []];
-    for (let sy = y - 2; sy <= y + 2; sy++) {
-      for (let sx = 694; sx < 699; sx++) {
+    // Sample clean dark background on the right of the removed S.
+    for (let sy = y - 1; sy <= y + 1; sy++) {
+      for (let sx = 686; sx < 698; sx++) {
         const offset = (sy * width + sx) * channels;
-        for (let c = 0; c < channels; c++) samples[c].push(original[offset + c]);
+        for (let c = 0; c < channels; c++) {
+          samples[c].push(original[offset + c]);
+        }
       }
     }
-    const medians = samples.map((values) => values.sort((a, b) => a - b)[12]);
-    for (let x = x0 - 4; x < x1 + 4; x++) {
-      const alpha = Math.max(
-        0,
-        Math.min(1, (x - (x0 - 4)) / 6, (x1 + 4 - x) / 6, (y - (y0 - 4)) / 6, (y1 + 4 - y) / 6),
-      );
+    const medians = samples.map((values) => values.sort((a, b) => a - b)[18]);
+    for (let x = x0; x < x1; x++) {
       const offset = (y * width + x) * channels;
       for (let c = 0; c < channels; c++) {
-        data[offset + c] = Math.round(original[offset + c] * (1 - alpha) + medians[c] * alpha);
+        data[offset + c] = medians[c];
       }
     }
   }
