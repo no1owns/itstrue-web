@@ -17,3 +17,6 @@ npm-debug.log*
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Generated at build by scripts/prepare-event-guest-flyers.mjs (npm prebuild) from archive/event-2026-12-19/originals/
+public/images/site/ev-guest-*.webp
