@@ -3,6 +3,7 @@
 Before editing the site, **read [docs/SHARED_DECISIONS.md](docs/SHARED_DECISIONS.md)** for the current owner-confirmed decisions, design-lead approvals, implementation status and known blockers. This file is the shared coordination record for Claude Code and ChatGPT.
 
 Also read the latest relevant sources:
+
 - [Owner correction and December event](docs/owner-update-2026-12-10.md)
 - [Launch readiness](docs/launch-readiness.md)
 - [Open items](docs/open-items.md)

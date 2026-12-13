@@ -55,13 +55,7 @@ async function correctCompanyName(input, output) {
 }
 
 await mkdir(outputDir, { recursive: true });
-await correctCompanyName(
-  path.join(source, 'IMG_0677.webp'),
-  path.join(outputDir, 'ev-guest-dj-duke.webp'),
-);
-await correctCompanyName(
-  path.join(source, 'IMG_0678.webp'),
-  path.join(outputDir, 'ev-guest-theo.webp'),
-);
+await correctCompanyName(path.join(source, 'IMG_0677.webp'), path.join(outputDir, 'ev-guest-dj-duke.webp'));
+await correctCompanyName(path.join(source, 'IMG_0678.webp'), path.join(outputDir, 'ev-guest-theo.webp'));
 await copyFile(path.join(source, 'IMG_0682.webp'), path.join(outputDir, 'ev-guest-misty.webp'));
 console.log('Prepared guest flyer: ev-guest-misty.webp (source has no company-name text)');
