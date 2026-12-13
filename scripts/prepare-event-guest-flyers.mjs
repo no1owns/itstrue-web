@@ -19,7 +19,7 @@ async function correctCompanyName(input, output) {
   // Remove only the terminal S in ENTERTAINMENTS, not the final T or
   // the contact number above it. Both source flyers have different text
   // baselines, so use their individually inspected letter bounds.
-  const { width, channels } = info;
+  const { width, height, channels } = info;
   const isTheo = path.basename(input) === 'IMG_0678.webp';
   const [x0, x1, y0, y1] = isTheo ? [656, 682, 1255, 1285] : [658, 683, 1243, 1273];
   const original = Buffer.from(data);
